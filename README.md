@@ -1,2 +1,99 @@
-# axivor-intelligence-hub
-Analytical API tools and integrated workflows for AI agents and developers. REST, MCP and native x402 payments. Intelligence suites by Axivor.
+# Axivor Intelligence Hub
+
+**Turn evidence into decisions. Give your agents the tools to check, reconcile and explain.**
+
+[Axivor](https://axivor.eu) · [Live tool catalog](https://ax-x201-vgd7cd74bq-ew.a.run.app/) · [Developer quickstart](axivor-kit/README.md) · [OpenAPI](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json)
+
+![161 operations](https://img.shields.io/badge/operations-161-00BCD4)
+![36 workflows](https://img.shields.io/badge/workflows-36-8B5CF6)
+![REST](https://img.shields.io/badge/API-REST-1677FF)
+![MCP](https://img.shields.io/badge/protocol-MCP-333333)
+![x402](https://img.shields.io/badge/payments-x402%20%2F%20USDC-2775CA)
+
+Axivor Intelligence comprises six analytical suites for AI agents, developers and teams. Use a narrow check when you have one question, or an integrated workflow when you need an evidence-linked decision. Every operation in this repository has a synthetic request and expected result you can inspect before purchasing.
+
+## Choose a suite
+
+| Intelligence suite | Operations | Workflows | Example decision |
+| --- | ---: | ---: | --- |
+| [Web](CATALOG.md#web-intelligence) | 32 | 5 | Is a website ready for launch? |
+| [Data](CATALOG.md#data-intelligence) | 34 | 6 | Which records failed a migration? |
+| [API](CATALOG.md#api-intelligence) | 21 | 5 | Which client could a release break? |
+| [Commerce](CATALOG.md#commerce-intelligence) | 22 | 6 | Why did product margin fall? |
+| [Crypto](CATALOG.md#crypto-intelligence) | 19 | 5 | What changed in a portfolio or payment history? |
+| [Research](CATALOG.md#research-intelligence) | 33 | 9 | What does the available evidence support? |
+| **Total** | **161** | **36** | |
+
+## Try a sample before paying
+
+Clone this public repository and inspect one synthetic example offline:
+
+```bash
+git clone https://github.com/0xSkipper81/axivor-intelligence-hub.git
+cd axivor-intelligence-hub/axivor-kit
+python3 -c 'from quote import RECIPES; print(RECIPES["verify_claim"]["expected"]["markdown"])'
+```
+
+This reads the bundled example only. It does not call any endpoint or use a wallet.
+
+Request an **unsigned x402 quote** on Base using standard Python 3.10+ or Node.js 22+:
+
+```bash
+python3 quote.py reconcile_datasets cdp
+node quote.mjs audit_api_release payai
+```
+
+The clients expect HTTP 402, verify the offer against the bundled price, resource, network, asset and recipient fingerprint, and stop before payment. If any offer changes, they stop for review. A quote is not a new analytical result.
+
+## Six workflows worth exploring
+
+| Workflow | Example insight (synthetic) |
+| --- | --- |
+| `website_health_audit` | Two findings to review before release. |
+| `reconcile_datasets` | Five violations across three affected rows. |
+| `audit_api_release` | A release change blocks the ledger client. |
+| `review_product_profitability` | One SKU misses its target by EUR 4. |
+| `review_portfolio_change` | A USD 70 increase comprises a negative 20 price effect and positive 90 quantity effect. |
+| `verify_claim` | Two eligible records conflict; the verdict remains partial. |
+
+See the [full catalog](CATALOG.md) for all operations and indicative CDP/PayAI prices. The current live quote is authoritative.
+
+## Integrate with your agent
+
+- **REST / OpenAPI:** [live specification](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json). Inspect the selected operation's input schema before submitting authorized data.
+- **Local MCP:** the [offline MCP recipe server](axivor-kit/recipes_mcp.py) exposes one read-only tool for browsing synthetic examples. [Setup instructions](axivor-kit/README.md#local-mcp-client).
+- **Agent skill:** [operation-selection guidance](axivor-kit/SKILL.md) with explicit quote and payment boundaries.
+- **x402:** [Python and JavaScript quote clients](axivor-kit/README.md#try-it-in-a-minute) plus an [optional single-purchase example](axivor-kit/README.md#optional-paid-integration-for-developers). No signer or wallet is bundled.
+- **Machine-readable discovery:** [161 recipes](axivor-kit/recipes.json) and [agent-readable index](llms.txt).
+
+## Find Axivor
+
+| Channel | Destination |
+| --- | --- |
+| Axivor | [Product website](https://axivor.eu) |
+| Coinbase Agentic Market | [Axivor listing](https://agentic.market/services/ax-x201-vgd7cd74bq-ew-a-run-app) |
+| x402scan | [Axivor server](https://www.x402scan.com/server/172c712d-7497-426e-ab7c-741792c19fe5) |
+| Agent402 | [Indexed tools](https://agent402.tools/marketplace/tools?q=ax-x201-vgd7cd74bq-ew.a.run.app) |
+| Direct | [Full buyer catalog and developer kit](https://ax-x201-vgd7cd74bq-ew.a.run.app/#developers) |
+
+Use one purchasing channel per intended invocation. Marketplace plans and prices may differ.
+
+## Safety and evidence
+
+All bundled records and results are synthetic, not live assessments. Never pass secrets, payment credentials, or unauthorized personal/customer records. Live source availability varies by operation. General web search, unrestricted blockchain acquisition, and trading execution are not offered by this kit.
+
+A paid request requires separate buyer approval. Settlement can precede execution, so a failed request may still be charged. Reconcile an uncertain payment or missing result before any retry. Verify evidence coverage, assumptions and limitations even on HTTP 200.
+
+## Verify the bundled examples
+
+Run from the repository root:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The checks are offline and never send payments or requests.
+
+## Support and licensing
+
+Questions about an integration? Use [Axivor contact](https://axivor.eu/contact/). This repository provides public integration documentation and examples, not the proprietary analytical engines. No open-source license has been selected yet; public visibility is not a grant of rights to the underlying services or source code.

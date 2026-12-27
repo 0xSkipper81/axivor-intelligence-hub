@@ -1,0 +1,14 @@
+# Axivor Intelligence Hub
+
+> 161 analytical API operations and 36 integrated workflows across Web, Data, API, Commerce, Crypto and Research Intelligence. Evidence-linked results, REST, MCP integrations and native x402 payment offers.
+
+This repository includes synthetic request/response examples. Inspect them before buying. The local MCP server is offline and does not execute commercial operations. A quote is not a paid result. Never submit secrets or unauthorized data. Obtain explicit buyer consent before a real payment and reconcile uncertain delivery before retrying.
+
+## Start here
+- [Developer quickstart](https://github.com/0xSkipper81/axivor-intelligence-hub/blob/main/axivor-kit/README.md)
+- [Operation catalog](https://github.com/0xSkipper81/axivor-intelligence-hub/blob/main/CATALOG.md)
+- [Synthetic recipe inventory](https://raw.githubusercontent.com/0xSkipper81/axivor-intelligence-hub/main/axivor-kit/recipes.json)
+- [Live OpenAPI](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json)
+- [Buyer catalog](https://ax-x201-vgd7cd74bq-ew.a.run.app/#developers)
+- [Agent selection skill](https://github.com/0xSkipper81/axivor-intelligence-hub/blob/main/axivor-kit/SKILL.md)
+- [Axivor](https://axivor.eu)

@@ -1,0 +1,1 @@
+{"servers":{"axivor-recipes":{"type":"stdio","command":"python3","args":["-B","${workspaceFolder}/axivor-kit/recipes_mcp.py"]}}}
