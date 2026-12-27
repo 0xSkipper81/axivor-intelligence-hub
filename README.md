@@ -9,6 +9,7 @@
 ![REST](https://img.shields.io/badge/API-REST-1677FF)
 ![MCP](https://img.shields.io/badge/protocol-MCP-333333)
 ![x402](https://img.shields.io/badge/payments-x402%20%2F%20USDC-2775CA)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Axivor Intelligence comprises six analytical suites for AI agents, developers and teams. Use a narrow check when you have one question, or an integrated workflow when you need an evidence-linked decision. Every operation in this repository has a synthetic request and expected result you can inspect before purchasing.
 
@@ -97,4 +98,6 @@ The checks are offline and never send payments or requests.
 
 ## Support and licensing
 
-Questions about an integration? Use [Axivor contact](https://axivor.eu/contact/). This repository provides public integration documentation and examples, not the proprietary analytical engines. No open-source license has been selected yet; public visibility is not a grant of rights to the underlying services or source code.
+Questions about an integration? Use [Axivor contact](https://axivor.eu/contact/).
+
+The public integration examples, code, documentation and agent skill in this repository are available under the [MIT License](LICENSE). The proprietary Axivor analytical engines, private implementation, hosted services and commercial APIs are not part of this repository or this license. Hosted usage continues to follow the applicable service and marketplace pricing and terms. Axivor branding and trademarks are not granted under the software license.
