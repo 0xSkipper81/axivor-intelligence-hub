@@ -22,3 +22,19 @@ PY
 | Is the fee claim supported? | verify_claim | Show both conflicting records. A partial verdict leaves the dispute open. |
 
 Use [the selection skill](skills/axivor-intelligence/SKILL.md) to identify missing inputs. All results here are synthetic. Buying a live operation is separate and optional.
+
+## Reproduce the migration discrepancy
+
+From the repository root, compare the input with the narrative below. First predict whether the count of violations should equal the count of affected rows. Then inspect the report and identify the EUR 0.01 discrepancy and distinguish dataset-level balance checks from row-level findings.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import json
+sample = json.loads(Path("axivor-kit/recipes.json").read_text(encoding="utf-8"))["reconcile_datasets"]
+print(json.dumps(sample["body"], indent=2))
+print(sample["expected"]["markdown"])
+PY
+```
+
+For an agent, request the same sample via `axivor_recipe` with `{"operation":"reconcile_datasets"}`. Ask the agent to separate evidence in the response from its suggested next steps. Only use the live service after reviewing the data and price.

@@ -17,3 +17,11 @@ python3 -IB mcp/build.py axivor-recipes.mcpb
 ```
 
 The build checks the registered digest. Running the tests requires no wallet, installation or internet access.
+
+## Verify version 1.0.0
+
+The [official Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.0xSkipper81%2Faxivor-recipes/versions/latest) identifies the latest available bundle. For [version 1.0.0](https://github.com/0xSkipper81/axivor-intelligence-hub/releases/tag/recipes-v1.0.0) the SHA-256 is `c9fcb30b37e35df024ad403b46cb36c1dd51ce44efa489d44554517c6e8a0e69`. From the download directory, run the following command and compare the entire digest before opening the file.
+
+```sh
+python3 -c 'import hashlib, pathlib; print(hashlib.sha256(pathlib.Path("axivor-recipes.mcpb").read_bytes()).hexdigest())'
+```

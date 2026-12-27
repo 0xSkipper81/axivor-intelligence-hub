@@ -89,7 +89,8 @@ Try asking “Which supplied records would I need to compare two datasets by key
 | Axivor | [Product website](https://axivor.eu) |
 | Coinbase Agentic Market | [Axivor listing](https://agentic.market/services/ax-x201-vgd7cd74bq-ew-a-run-app) |
 | x402scan | [Axivor server](https://www.x402scan.com/server/172c712d-7497-426e-ab7c-741792c19fe5) |
-| Agent402 | [Indexed tools](https://agent402.tools/marketplace/tools?q=ax-x201-vgd7cd74bq-ew.a.run.app) |
+| Offline MCP | [Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.0xSkipper81%2Faxivor-recipes/versions/latest) · [Download version 1.0.0](https://github.com/0xSkipper81/axivor-intelligence-hub/releases/tag/recipes-v1.0.0) |
+| Agent402 | [Machine-readable inventory](https://agent402.tools/api/index?seller=ax-x201-vgd7cd74bq-ew.a.run.app) · [Directory search](https://agent402.tools/marketplace/tools?q=ax-x201-vgd7cd74bq-ew.a.run.app) |
 | Direct | [Full buyer catalog and developer kit](https://ax-x201-vgd7cd74bq-ew.a.run.app/#developers) |
 
 Use one purchasing channel per intended invocation. Marketplace plans and prices may differ.
