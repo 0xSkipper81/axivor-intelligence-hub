@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.0xSkipper81/axivor-recipes",
+  "title": "Axivor Recipes (offline examples)",
+  "description": "Browse 161 synthetic API examples offline. No live analytics, network calls or payments.",
+  "version": "1.0.0",
+  "repository": {"url":"https://github.com/0xSkipper81/axivor-intelligence-hub","source":"github"},
+  "websiteUrl": "https://github.com/0xSkipper81/axivor-intelligence-hub",
+  "packages": [{
+    "registryType":"mcpb",
+    "identifier":"https://github.com/0xSkipper81/axivor-intelligence-hub/releases/download/recipes-v1.0.0/axivor-recipes.mcpb",
+    "fileSha256":"c9fcb30b37e35df024ad403b46cb36c1dd51ce44efa489d44554517c6e8a0e69",
+    "transport":{"type":"stdio"}
+  }]
+}

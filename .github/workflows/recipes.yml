@@ -1,0 +1,50 @@
+name: Publish offline recipe bundle
+on:
+  push:
+    tags: ['recipes-v1.0.0']
+  workflow_dispatch:
+permissions: {}
+concurrency: axivor-recipes-1
+jobs:
+  release:
+    if: github.repository == '0xSkipper81/axivor-intelligence-hub' && github.ref == 'refs/tags/recipes-v1.0.0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -IB -m unittest discover -s tests -v
+          python3 -IB mcp/build.py axivor-recipes.mcpb
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" axivor-recipes.mcpb --verify-tag \
+              --title 'Axivor Recipes 1.0.0 · Offline MCP examples' \
+              --notes 'MIT. Python 3.10+ as python3. One offline tool, 161 synthetic examples. No network calls, live analytics, keys or payments. Verify SHA-256 against server.json on this tag.'
+          fi
+          mkdir check
+          gh release download "$GITHUB_REF_NAME" --dir check --pattern axivor-recipes.mcpb
+          cmp axivor-recipes.mcpb check/axivor-recipes.mcpb
+  registry:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.45/mcp-publisher_linux_amd64.tar.gz -o pub.tgz
+          echo 'bc5788bfe84a5766eaed844a17116c12dc4ea1e90d840fa2fa723f7561d05a83  pub.tgz' | sha256sum -c
+          tar -xzf pub.tgz mcp-publisher
+          ./mcp-publisher validate server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

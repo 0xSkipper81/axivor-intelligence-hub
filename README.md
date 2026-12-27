@@ -59,14 +59,28 @@ The clients expect HTTP 402, verify the offer against the bundled price, resourc
 
 See the [full catalog](CATALOG.md) for all operations and indicative CDP/PayAI prices. The current live quote is authoritative.
 
+## Start small
+
+For CSV syntax try [inspect_delimited_text](CATALOG.md#data-intelligence) at 0.005 USDC. For HTML conversion use [html_to_markdown](CATALOG.md#web-intelligence) at 0.006. For API surface differences use [compare_api_surface](CATALOG.md#api-intelligence) at 0.020. These prices apply to direct Base CDP and PayAI offers. Check the unsigned quote first. See [decision examples](DECISIONS.md) before choosing a broader workflow.
+
 ## Integrate with your agent
 
 - **REST / OpenAPI:** [live specification](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json). Inspect the selected operation's input schema before submitting authorized data.
-- **Local MCP:** the [offline MCP recipe server](axivor-kit/recipes_mcp.py) exposes one read-only tool for browsing synthetic examples. [Setup instructions](axivor-kit/README.md#local-mcp-client).
+- **Local MCP:** the [offline MCP recipe server and bundle](mcp/README.md) exposes one read-only tool for browsing synthetic examples. [Setup instructions](axivor-kit/README.md#local-mcp-client).
 - **Agent skill:** [Axivor Intelligence](skills/axivor-intelligence/SKILL.md), a self-contained operation-selection guide with explicit quote and payment boundaries. Review it before installing.
   - Preview available skills: `npx skills add 0xSkipper81/axivor-intelligence-hub --list` (runs the third-party skills CLI; does not install the skill).
 - **x402:** [Python and JavaScript quote clients](axivor-kit/README.md#try-it-in-a-minute) plus an [optional single-purchase example](axivor-kit/README.md#optional-paid-integration-for-developers). No signer or wallet is bundled.
 - **Machine-readable discovery:** [161 recipes](axivor-kit/recipes.json) and [agent-readable index](llms.txt).
+
+### Use the skill with a compatible agent
+
+After reviewing the [skill](skills/axivor-intelligence/SKILL.md), run this command only if you want to install it. Choose your target agent and review its permissions. The [Skills CLI](https://skills.sh/docs/cli) may report installation telemetry.
+
+```sh
+npx skills@1.12.2 add 0xSkipper81/axivor-intelligence-hub --skill axivor-intelligence
+```
+
+Try asking “Which supplied records would I need to compare two datasets by key? Show a synthetic example without making a network request.” Use a local checkout for offline examples.
 
 ## Find Axivor
 

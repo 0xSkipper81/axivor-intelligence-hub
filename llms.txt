@@ -12,3 +12,5 @@ This repository includes synthetic request/response examples. Inspect them befor
 - [Buyer catalog](https://ax-x201-vgd7cd74bq-ew.a.run.app/#developers)
 - [Agent selection skill](https://github.com/0xSkipper81/axivor-intelligence-hub/blob/main/skills/axivor-intelligence/SKILL.md)
 - [Axivor](https://axivor.eu)
+- [Offline MCP setup and reproduction](https://github.com/0xSkipper81/axivor-intelligence-hub/blob/main/mcp/README.md)
+- [Standalone checks versus integrated decisions](https://github.com/0xSkipper81/axivor-intelligence-hub/blob/main/DECISIONS.md)

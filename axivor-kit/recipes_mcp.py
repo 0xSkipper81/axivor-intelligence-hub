@@ -1,6 +1,7 @@
 """Local stdio MCP. No network, file writes, signing or arbitrary URL parameters."""
 import json,sys
-from quote import RECIPES
+from pathlib import Path
+RECIPES = json.loads(Path(__file__).with_name("recipes.json").read_text(encoding="utf-8"))
 
 versions=['2025-11-25','2025-06-18','2025-03-26','2024-11-05']
 def handle(msg):
