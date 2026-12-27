@@ -56,3 +56,5 @@ Substitute any name in the [161-operation catalog](../CATALOG.md). Always identi
 Run `python tutorials/run.py migration` first. If it works, check the selected environment with `python -m pip check` and start the adapter from the repository root. Try a second operation in the same process, for example `python frameworks/recipes.py langchain reconcile_datasets audit_api_release`. Each lookup closes its own session.
 
 The adapter expects one text block from this server. It stops on tool errors or additional blocks instead of silently showing a partial answer. Other servers can legitimately return multiple blocks. Inspect those according to their own schema. Run `python -m unittest discover -s tests -p test_adapter_shapes.py` without any framework packages to isolate response parsing. See the [offline payment rehearsal](../tutorials/consent.md) before connecting a buyer.
+
+For direct LangChain calls we set `handle_tool_errors=False` on `load_mcp_tools`. With version 0.3.2, a direct call with plain arguments can otherwise return error content to the caller. Raising a tool exception keeps even a plausible-looking error payload out of the sample comparison.

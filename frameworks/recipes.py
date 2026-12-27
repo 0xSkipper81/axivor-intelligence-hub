@@ -52,7 +52,7 @@ async def langchain_recipe(operation):
     client = MultiServerMCPClient({"recipes": {
         "command": sys.executable, "args": ARGS, "transport": "stdio"}})
     async with client.session("recipes") as session:
-        tool, = await load_mcp_tools(session)
+        tool, = await load_mcp_tools(session, handle_tool_errors=False)
         if tool.name != TOOL:
             raise ValueError("Unexpected server")
         result = await tool.ainvoke({"operation": operation})
