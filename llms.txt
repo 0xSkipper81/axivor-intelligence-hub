@@ -10,5 +10,5 @@ This repository includes synthetic request/response examples. Inspect them befor
 - [Synthetic recipe inventory](https://raw.githubusercontent.com/0xSkipper81/axivor-intelligence-hub/main/axivor-kit/recipes.json)
 - [Live OpenAPI](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json)
 - [Buyer catalog](https://ax-x201-vgd7cd74bq-ew.a.run.app/#developers)
-- [Agent selection skill](https://github.com/0xSkipper81/axivor-intelligence-hub/blob/main/axivor-kit/SKILL.md)
+- [Agent selection skill](https://github.com/0xSkipper81/axivor-intelligence-hub/blob/main/skills/axivor-intelligence/SKILL.md)
 - [Axivor](https://axivor.eu)

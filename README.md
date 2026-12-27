@@ -62,7 +62,8 @@ See the [full catalog](CATALOG.md) for all operations and indicative CDP/PayAI p
 
 - **REST / OpenAPI:** [live specification](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json). Inspect the selected operation's input schema before submitting authorized data.
 - **Local MCP:** the [offline MCP recipe server](axivor-kit/recipes_mcp.py) exposes one read-only tool for browsing synthetic examples. [Setup instructions](axivor-kit/README.md#local-mcp-client).
-- **Agent skill:** [operation-selection guidance](axivor-kit/SKILL.md) with explicit quote and payment boundaries.
+- **Agent skill:** [Axivor Intelligence](skills/axivor-intelligence/SKILL.md), a self-contained operation-selection guide with explicit quote and payment boundaries. Review it before installing.
+  - Preview available skills: `npx skills add 0xSkipper81/axivor-intelligence-hub --list` (runs the third-party skills CLI; does not install the skill).
 - **x402:** [Python and JavaScript quote clients](axivor-kit/README.md#try-it-in-a-minute) plus an [optional single-purchase example](axivor-kit/README.md#optional-paid-integration-for-developers). No signer or wallet is bundled.
 - **Machine-readable discovery:** [161 recipes](axivor-kit/recipes.json) and [agent-readable index](llms.txt).
 
