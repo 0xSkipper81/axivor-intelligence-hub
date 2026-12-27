@@ -37,17 +37,20 @@ Clone this public repository and inspect one synthetic example offline:
 
 ```bash
 git clone https://github.com/0xSkipper81/axivor-intelligence-hub.git
-cd axivor-intelligence-hub/axivor-kit
-python3 -c 'from quote import RECIPES; print(RECIPES["verify_claim"]["expected"]["markdown"])'
+cd axivor-intelligence-hub
+python3 tutorials/run.py migration
+python3 tutorials/run.py migration --show input
 ```
 
-This reads the bundled example only. It does not call any endpoint or use a wallet.
+Expect `Missing B, unexpected C. A changed by EUR 0.01. Hold cutover.` Compare that decision with the two input tables. Keep this terminal at the repository root for the commands below.
+
+**Stay offline** · [See the seven decisions](tutorials/README.md) or [rehearse a buyer refusing an x402 charge](tutorials/consent.md). Both use synthetic data without a wallet.
 
 Request an **unsigned x402 quote** on Base using standard Python 3.10+ or Node.js 22+:
 
 ```bash
-python3 quote.py reconcile_datasets cdp
-node quote.mjs audit_api_release payai
+python3 axivor-kit/quote.py reconcile_datasets cdp
+node axivor-kit/quote.mjs audit_api_release payai
 ```
 
 The clients expect HTTP 402, verify the offer against the bundled price, resource, network, asset and recipient fingerprint, and stop before payment. If any offer changes, they stop for review. A quote is not a new analytical result.
@@ -56,12 +59,12 @@ The clients expect HTTP 402, verify the offer against the bundled price, resourc
 
 | Workflow | Example insight (synthetic) |
 | --- | --- |
-| `website_health_audit` | Two findings to review before release. |
-| `reconcile_datasets` | Five violations across three affected rows. |
-| `audit_api_release` | A release change blocks the ledger client. |
-| `review_product_profitability` | One SKU misses its target by EUR 4. |
-| `review_portfolio_change` | A USD 70 increase comprises a negative 20 price effect and positive 90 quantity effect. |
-| `verify_claim` | Two eligible records conflict; the verdict remains partial. |
+| [`website_health_audit`](tutorials/web.md) | Two findings to review before release. |
+| [`reconcile_datasets`](tutorials/migration.md) | Five violations across three affected rows. |
+| [`audit_api_release`](tutorials/api.md) | A release change blocks the ledger client. |
+| [`review_product_profitability`](tutorials/commerce.md) | One SKU misses its target by EUR 4. |
+| [`review_portfolio_change`](tutorials/portfolio.md) | A USD 70 increase comprises a negative 20 price effect and positive 90 quantity effect. |
+| [`verify_claim`](tutorials/research.md) | Two eligible records conflict; the verdict remains partial. |
 
 See the [full catalog](CATALOG.md) for all operations and indicative CDP/PayAI prices. The current live quote is authoritative.
 
@@ -87,6 +90,10 @@ npx skills@1.12.2 add 0xSkipper81/axivor-intelligence-hub --skill axivor-intelli
 ```
 
 Try asking “Which supplied records would I need to compare two datasets by key? Show a synthetic example without making a network request.” Use a local checkout for offline examples.
+
+## Inspect the offline server on Glama
+
+Browse the tool schema and quality score on [Glama](https://glama.ai/mcp/servers/0xSkipper81/axivor-intelligence-hub). In [MCP Inspector](https://glama.ai/mcp/inspector), try `axivor_recipe` with `{"operation":"reconcile_datasets"}`. Use only public sample names in hosted tools. The server looks up a saved example and cannot buy analysis. For local-only use, follow the [framework guide](frameworks/README.md).
 
 ## Find Axivor
 

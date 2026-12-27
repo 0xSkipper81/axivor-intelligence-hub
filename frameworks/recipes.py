@@ -11,6 +11,29 @@ RECIPES = json.loads((KIT / "recipes.json").read_text(encoding="utf-8"))
 TOOL = "axivor_recipe"
 
 
+def one_text(result):
+    """This recipe server promises exactly one text block. Never discard extras."""
+    if isinstance(result, dict):
+        if result.get("isError") or result.get("is_error"):
+            raise ValueError("MCP tool failed")
+        result = result.get("content")
+    elif hasattr(result, "content"):
+        if getattr(result, "isError", False):
+            raise ValueError("MCP tool failed")
+        result = result.content
+    if isinstance(result, str) and result.strip():
+        return result
+    if isinstance(result, list) and len(result) == 1:
+        block = result[0]
+        if isinstance(block, dict):
+            kind, text = block.get("type"), block.get("text")
+        else:
+            kind, text = getattr(block, "type", None), getattr(block, "text", None)
+        if kind == "text" and isinstance(text, str) and text.strip():
+            return text
+    raise ValueError("Expected one nonempty MCP text block")
+
+
 async def openai_recipe(operation):
     from agents.mcp import MCPServerStdio
 
@@ -19,7 +42,7 @@ async def openai_recipe(operation):
         if tool.name != TOOL:
             raise ValueError("Unexpected server")
         result = await server.call_tool(TOOL, {"operation": operation})
-        return result.content[0].text
+        return one_text(result)
 
 
 async def langchain_recipe(operation):
@@ -33,7 +56,7 @@ async def langchain_recipe(operation):
         if tool.name != TOOL:
             raise ValueError("Unexpected server")
         result = await tool.ainvoke({"operation": operation})
-        return result if isinstance(result, str) else result[0]["text"]
+        return one_text(result)
 
 
 async def google_recipe(operation):
@@ -47,7 +70,7 @@ async def google_recipe(operation):
         if tool.name != TOOL:
             raise ValueError("Unexpected server")
         result = await tool.run_async(args={"operation": operation}, tool_context=None)
-        return result["content"][0]["text"]
+        return one_text(result)
     finally:
         await toolset.close()
 
