@@ -13,6 +13,12 @@
 
 Axivor Intelligence comprises six analytical suites for AI agents, developers and teams. Use a narrow check when you have one question, or an integrated workflow when you need an evidence-linked decision. Every operation in this repository has a synthetic request and expected result you can inspect before purchasing.
 
+[![Axivor Recipes on Glama](https://glama.ai/mcp/servers/0xSkipper81/axivor-intelligence-hub/badges/score.svg)](https://glama.ai/mcp/servers/0xSkipper81/axivor-intelligence-hub)
+
+**Start free** · [Six executable tutorials](tutorials/README.md) · [OpenAI Agents, LangChain and Google ADK](frameworks/README.md) · [Glama listing](https://glama.ai/mcp/servers/0xSkipper81/axivor-intelligence-hub) · [Request a quote and review a purchase](tutorials/README.md#authorize-one-call)
+
+From the repository root run `python3 tutorials/run.py migration` to see why two equal row counts can hide a broken migration. The offline checks need no API key or wallet.
+
 ## Choose a suite
 
 | Intelligence suite | Operations | Workflows | Example decision |

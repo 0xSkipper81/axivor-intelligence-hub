@@ -16,3 +16,6 @@ This repository includes synthetic request/response examples. Inspect them befor
 - [Standalone checks versus integrated decisions](https://github.com/0xSkipper81/axivor-intelligence-hub/blob/main/DECISIONS.md)
 - [Official MCP Registry metadata for the offline server](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.0xSkipper81%2Faxivor-recipes/versions/latest)
 - [Agent402 seller inventory](https://agent402.tools/api/index?seller=ax-x201-vgd7cd74bq-ew.a.run.app)
+- [Six local decision tutorials](https://github.com/0xSkipper81/axivor-intelligence-hub/tree/main/tutorials)
+- [OpenAI Agents SDK, LangChain and Google ADK adapters](https://github.com/0xSkipper81/axivor-intelligence-hub/tree/main/frameworks)
+- [Glama listing for the offline tool](https://glama.ai/mcp/servers/0xSkipper81/axivor-intelligence-hub)
