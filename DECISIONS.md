@@ -1,5 +1,18 @@
 # Which check answers the question?
 
+For a first evaluation, try [migration reconciliation](tutorials/migration.md) if you have two tables, [API release review](tutorials/api.md) if you know the affected consumer, or [claim verification](tutorials/research.md) if you have dated sources. [See all seven local examples](README.md#first-run-in-a-terminal).
+
+## When a smaller check is enough
+
+- Two API files and no consumer profile? Use `compare_api_surface` for 0.020 USDC. Choose the 0.05 release review when you can identify a client and need to assess its exposure.
+- Need contradictions in supplied records? Start with `detect_claim_conflicts` for 0.010 USDC. Choose the 0.05 claim workflow for a verdict tied to a specific claim, date and question.
+- Need one position explained? Use `explain_position_change` for 0.02 USDC. Use the 0.05 portfolio review to attribute changes across holdings.
+- If the broader decision is already clear, inspect the workflow first. Separate calls are priced individually and do not credit a later purchase.
+
+Prices above refer to bundled Base offers. Check the actual quote before buying. Never infer that a narrower operation accepts the workflow body unchanged.
+
+## Inspect any catalog sample
+
 Use a local checkout. Run this from the repository root. Change the name to any operation in the [catalog](CATALOG.md). No credentials or calls are required.
 
 ```sh

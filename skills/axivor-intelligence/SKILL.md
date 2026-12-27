@@ -9,14 +9,17 @@ Use this skill when a user needs structured evidence analysis, not generic prose
 
 ## Select a task
 
-| User objective | Recommended starting operation |
-| --- | --- |
-| Review website release readiness | `website_health_audit` |
-| Reconcile a data migration by key | `reconcile_datasets` |
-| Assess breaking API changes for a client | `audit_api_release` |
-| Explain product profitability or margin gaps | `review_product_profitability` |
-| Attribute a portfolio change | `review_portfolio_change` |
-| Check whether evidence supports a claim | `verify_claim` |
+| Decision | Recipe key | Sample evidence | Choose a narrower check for |
+|---|---|---|---|
+| Review website performance before release | `website_health_audit` | sampled pages and delivery timings | HTTP timing alone · `analyze_http_delivery` (0.05 USDC) |
+| Reconcile a database migration | `reconcile_datasets` | two exports, key and comparison policy | missing or extra keys only · `compare_key_sets` (0.05 USDC) |
+| Check API compatibility for a client | `audit_api_release` | old and new specifications, consumers and test cases | surface changes without client impact · `compare_api_surface` (0.020 USDC) |
+| Explain a product margin shortfall | `review_product_profitability` | sales, returns, cost context and target | return impact only · `measure_return_drag` (0.05 USDC) |
+| Explain crypto portfolio changes | `review_portfolio_change` | dated positions, marks and previous balances | one position · `explain_position_change` (0.02 USDC) |
+| Verify a claim against conflicting evidence | `verify_claim` | dated claims, question and sources | conflict detection alone · `detect_claim_conflicts` (0.010 USDC) |
+| Reconcile agent payments with job delivery | `audit_agent_payments` | dated payment, job and delivery records | job matching only · `reconcile_paid_jobs` (0.02 USDC) |
+
+These seven workflows have an indicative direct price of 0.05 USDC each on Base (eip155:8453). In a reviewed Hub checkout, `python3 tutorials/run.py all --show plan` prints their selection details offline. Match the exact CDP POST path in OpenAPI. Use the **recipe key** for local MCP and quotes, even when operationId differs. Check required fields across schema branches. Keep each sample input with its own expected output. Bazaar can show a different or abbreviated example. Never use a sample as a live verdict.
 
 For other tasks, consult the [full catalog](https://github.com/0xSkipper81/axivor-intelligence-hub/blob/main/CATALOG.md). The [synthetic recipes](https://raw.githubusercontent.com/0xSkipper81/axivor-intelligence-hub/main/axivor-kit/recipes.json) include 161 operations and their sample requests, expected responses, and payment routes. Use the [current OpenAPI](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json) to validate the input shape. The [developer guide](https://github.com/0xSkipper81/axivor-intelligence-hub/blob/main/axivor-kit/README.md) explains the available integrations.
 

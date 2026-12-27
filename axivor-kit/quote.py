@@ -37,5 +37,12 @@ if __name__ == '__main__':
     args = sys.argv[1:] or ['reconcile_datasets']
     if args[0] not in RECIPES or len(args)>2 or (len(args)==2 and args[1] not in ('cdp','payai')):
         sys.exit('Usage: python3 quote.py OPERATION [cdp|payai]')
-    offer = quote(*args)
+    try:
+        offer = quote(*args)
+    except RuntimeError as error:
+        sys.exit(f'{error}. Check the operation, route and request schema. No payment sent.')
+    except (OSError, http.client.HTTPException):
+        sys.exit('Quote connection failed. Check connectivity. No payment sent.')
+    except (ValueError, KeyError, TypeError, IndexError, AttributeError):
+        sys.exit('Incomplete or changed offer. Stop and compare the live catalog. No payment sent.')
     print('402 verified · Base USDC', RECIPES[args[0]]['usdc'], offer['resource']['url'], '· no payment sent')

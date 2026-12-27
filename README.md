@@ -17,7 +17,35 @@ Axivor Intelligence comprises six analytical suites for AI agents, developers an
 
 **Start free** · [Six executable tutorials](tutorials/README.md) · [OpenAI Agents, LangChain and Google ADK](frameworks/README.md) · [Glama listing](https://glama.ai/mcp/servers/0xSkipper81/axivor-intelligence-hub) · [Request a quote and review a purchase](tutorials/README.md#authorize-one-call)
 
-From the repository root run `python3 tutorials/run.py migration` to see why two equal row counts can hide a broken migration. The offline checks need no API key or wallet.
+## First run in a terminal
+
+Use Git and Python 3.10+ in a fresh directory. On Windows substitute `py -3` for `python3`. No package install, API key or wallet is needed.
+
+```sh
+git clone --depth 1 https://github.com/0xSkipper81/axivor-intelligence-hub.git
+cd axivor-intelligence-hub
+python3 tutorials/run.py
+```
+
+Choose one local check. It recomputes selected facts from a bundled sample. Each workflow below is listed at **0.05 USDC on Base** for a real call via CDP or PayAI. The local check is free.
+
+| Customer decision | Free local check | Workflow | Narrower task |
+|---|---|---|---|
+| [Review website performance before release](tutorials/web.md) | `python3 tutorials/run.py web` | `website_health_audit` | HTTP timing alone · `analyze_http_delivery` (0.05 USDC) |
+| [Reconcile a database migration](tutorials/migration.md) | `python3 tutorials/run.py migration` | `reconcile_datasets` | missing or extra keys only · `compare_key_sets` (0.05 USDC) |
+| [Check API compatibility for a client](tutorials/api.md) | `python3 tutorials/run.py api` | `audit_api_release` | surface changes without client impact · `compare_api_surface` (0.020 USDC) |
+| [Explain a product margin shortfall](tutorials/commerce.md) | `python3 tutorials/run.py commerce` | `review_product_profitability` | return impact only · `measure_return_drag` (0.05 USDC) |
+| [Explain crypto portfolio changes](tutorials/portfolio.md) | `python3 tutorials/run.py portfolio` | `review_portfolio_change` | one position · `explain_position_change` (0.02 USDC) |
+| [Verify a claim against conflicting evidence](tutorials/research.md) | `python3 tutorials/run.py research` | `verify_claim` | conflict detection alone · `detect_claim_conflicts` (0.010 USDC) |
+| [Reconcile agent payments with job delivery](tutorials/portfolio.md) | `python3 tutorials/run.py payments` | `audit_agent_payments` | job matching only · `reconcile_paid_jobs` (0.02 USDC) |
+
+For migration expect **Missing B, unexpected C. A changed by EUR 0.01. Hold cutover.** Compare `python3 tutorials/run.py migration --show input` with `python3 tutorials/run.py migration --show expected`. Use `--show plan` for the recipe key, OpenAPI identifier, evidence limits and unsigned quote command in JSON.
+
+### Optional online step
+
+Only run a printed quote command if you agree to send the synthetic sample. For migration use `python3 axivor-kit/quote.py reconcile_datasets cdp`. A verified HTTP 402 confirms the offer. No analysis or payment occurs. If verification fails, stop and compare the latest [catalog](CATALOG.md). Never sign a changed offer automatically.
+
+[Rehearse consent offline](tutorials/consent.md) before [authorizing one purchase](tutorials/README.md#authorize-one-call). Choose one channel. Settlement can precede delivery. Reconcile uncertain outcomes before retrying.
 
 ## Choose a suite
 
@@ -30,41 +58,6 @@ From the repository root run `python3 tutorials/run.py migration` to see why two
 | [Crypto](CATALOG.md#crypto-intelligence) | 19 | 5 | What changed in a portfolio or payment history? |
 | [Research](CATALOG.md#research-intelligence) | 33 | 9 | What does the available evidence support? |
 | **Total** | **161** | **36** | |
-
-## Try a sample before paying
-
-Clone this public repository and inspect one synthetic example offline:
-
-```bash
-git clone https://github.com/0xSkipper81/axivor-intelligence-hub.git
-cd axivor-intelligence-hub
-python3 tutorials/run.py migration
-python3 tutorials/run.py migration --show input
-```
-
-Expect `Missing B, unexpected C. A changed by EUR 0.01. Hold cutover.` Compare that decision with the two input tables. Keep this terminal at the repository root for the commands below.
-
-**Stay offline** · [See the seven decisions](tutorials/README.md) or [rehearse a buyer refusing an x402 charge](tutorials/consent.md). Both use synthetic data without a wallet.
-
-Request an **unsigned x402 quote** on Base using standard Python 3.10+ or Node.js 22+:
-
-```bash
-python3 axivor-kit/quote.py reconcile_datasets cdp
-node axivor-kit/quote.mjs audit_api_release payai
-```
-
-The clients expect HTTP 402, verify the offer against the bundled price, resource, network, asset and recipient fingerprint, and stop before payment. If any offer changes, they stop for review. A quote is not a new analytical result.
-
-## Six workflows worth exploring
-
-| Workflow | Example insight (synthetic) |
-| --- | --- |
-| [`website_health_audit`](tutorials/web.md) | Two findings to review before release. |
-| [`reconcile_datasets`](tutorials/migration.md) | Five violations across three affected rows. |
-| [`audit_api_release`](tutorials/api.md) | A release change blocks the ledger client. |
-| [`review_product_profitability`](tutorials/commerce.md) | One SKU misses its target by EUR 4. |
-| [`review_portfolio_change`](tutorials/portfolio.md) | A USD 70 increase comprises a negative 20 price effect and positive 90 quantity effect. |
-| [`verify_claim`](tutorials/research.md) | Two eligible records conflict; the verdict remains partial. |
 
 See the [full catalog](CATALOG.md) for all operations and indicative CDP/PayAI prices. The current live quote is authoritative.
 

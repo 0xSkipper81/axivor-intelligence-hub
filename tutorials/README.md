@@ -2,6 +2,8 @@
 
 From a local [Hub checkout](../README.md), use Python 3.10+ to inspect synthetic inputs and recompute selected facts in each report. No account, payment or external packages are required. Run all seven demonstrations across six tutorials with `python3 tutorials/run.py all`. The checks explain the fixtures. They do not reproduce the proprietary engines.
 
+Run `python3 tutorials/run.py` for the local menu. For one machine-readable decision, run `python3 tutorials/run.py api --show plan`. This prints synthetic Markdown, evidence needs, limitations, the OpenAPI ID, a narrower check and the unsigned command. It never runs the command. Use the same case with `--show expected` for the complete synthetic JSON.
+
 | Problem | Local command | Decision |
 |---|---|---|
 | [Database migration](migration.md) | `python3 tutorials/run.py migration` | Hold cutover for missing and unexpected keys |

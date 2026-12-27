@@ -123,11 +123,44 @@ CASES = {
 }
 
 
+GUIDE = {
+    'web': ('Review website performance before release', 'sampled pages and delivery timings', 'One observation cannot establish typical speed. No crawl.', 'analyze_http_delivery', 'HTTP timing alone', 'web_website_health_audit'),
+    'migration': ('Reconcile a database migration', 'two exports, key and comparison policy', 'Only supplied rows and selected fields are compared.', 'compare_key_sets', 'missing or extra keys only', 'data_reconcile_datasets'),
+    'api': ('Check API compatibility for a client', 'old and new specifications, consumers and test cases', 'Unlisted consumers can still break.', 'compare_api_surface', 'surface changes without client impact', 'api_audit_api_release'),
+    'commerce': ('Explain a product margin shortfall', 'sales, returns, cost context and target', 'Keep periods, currencies and cost assumptions consistent.', 'measure_return_drag', 'return impact only', 'commerce_review_product_profitability'),
+    'portfolio': ('Explain crypto portfolio changes', 'dated positions, marks and previous balances', 'Uses supplied snapshots. No wallet access or trading advice.', 'explain_position_change', 'one position', 'crypto_review_portfolio_change'),
+    'research': ('Verify a claim against conflicting evidence', 'dated claims, question and sources', 'Missing or conflicting evidence can leave a claim unresolved.', 'detect_claim_conflicts', 'conflict detection alone', 'verify_claim'),
+    'payments': ('Reconcile agent payments with job delivery', 'dated payment, job and delivery records', 'A payment alone cannot establish successful delivery.', 'reconcile_paid_jobs', 'job matching only', 'crypto_audit_agent_payments'),
+}
+
+
+def plan(case):
+    name = CASES[case][0]
+    task, evidence, limit, short, why, operation_id = GUIDE[case]
+    r = RECIPES[name]
+    return dict(task=task, operation=name, operationId=operation_id,
+                sample_evidence=evidence, limitation=limit,
+                synthetic_result=r["expected"]["markdown"],
+                narrower=dict(operation=short, use_for=why, usdc=RECIPES[short]["usdc"]),
+                usdc=r["usdc"], network="eip155:8453", routes=r["routes"],
+                unsigned_example=f"python3 axivor-kit/quote.py {name} cdp",
+                warning="Synthetic input only. A 402 is a quote. Require explicit payment approval.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case", choices=[*CASES, "all"])
-    parser.add_argument("--show", choices=["input", "expected", "markdown", "routes"])
+    parser.add_argument("case", nargs="?", choices=[*CASES, "all"])
+    parser.add_argument("--show", choices=["input", "expected", "markdown", "routes", "plan"])
     opts = parser.parse_args()
+    if opts.case is None:
+        if opts.show:
+            parser.error("Choose a case or all before --show")
+        for key, details in GUIDE.items():
+            print(f"{details[0]} → python3 tutorials/run.py {key}")
+        return
+    if opts.show == "plan":
+        print(json.dumps([plan(k) for k in GUIDE] if opts.case == "all" else plan(opts.case), indent=2))
+        return
     for case in CASES if opts.case == "all" else [opts.case]:
         name, calculate = CASES[case]
         r = RECIPES[name]
@@ -138,6 +171,12 @@ def main():
             print(json.dumps(r["body" if opts.show == "input" else opts.show], indent=2))
         else:
             print(f"{name} · synthetic · {result}")
+            if opts.case != "all":
+                guide = plan(case)
+                print("Sample evidence ·", guide["sample_evidence"])
+                print(guide["limitation"])
+                print(f"Bundled price · {r['usdc']} USDC on Base · no network activity")
+                print("Optional unsigned quote sends the sample ·", guide["unsigned_example"])
 
 
 if __name__ == "__main__":
