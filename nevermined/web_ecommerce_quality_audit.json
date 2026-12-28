@@ -1,0 +1,523 @@
+{
+  "operationId": "web_ecommerce_quality_audit",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "additionalProperties": false,
+          "examples": [
+            {
+              "options": {
+                "feed": "{\"version\": 1, \"coverage\": \"complete\", \"rows\": [{\"row\": \"one\", \"sku\": \"Item\", \"title\": \"Example\", \"target\": \"a\", \"price\": \"24.90\", \"currency\": \"EUR\", \"availability\": \"in_stock\"}]}",
+                "selected": {
+                  "one": "a"
+                }
+              },
+              "sample": {
+                "pages": {
+                  "a": {
+                    "html": "<html lang=\"en\"><head><title>Home</title><link rel=\"canonical\" href=\"/a\"><meta name=\"description\" content=\"Info\"><meta property=\"og:title\" content=\"Home\"><meta property=\"og:description\" content=\"Info\"><meta property=\"og:image\" content=\"https://audit.test/a\"><meta property=\"og:url\" content=\"https://audit.test/a\"><meta property=\"twitter:card\" content=\"summary\"><meta property=\"twitter:title\" content=\"Home\"><meta property=\"twitter:description\" content=\"Info\"><meta property=\"twitter:image\" content=\"https://audit.test/a\"></head><body><h1>Home</h1><script type=\"application/ld+json\">[{\"@type\": \"Organization\", \"name\": \"Example\", \"@id\": \"https://audit.test/a\", \"url\": \"https://audit.test/a\"}, {\"@type\": \"Product\", \"name\": \"Example\", \"sku\": \"Item\", \"datePublished\": \"2024-02-29\", \"dateModified\": \"2024-03-01T00:00:00Z\", \"offers\": {\"@type\": \"Offer\", \"price\": \"19.90\", \"priceCurrency\": \"EUR\", \"availability\": \"InStock\"}}]</script></body></html>",
+                    "location": null,
+                    "path": "/a"
+                  },
+                  "r": {
+                    "html": "User-agent: *\nAllow: /",
+                    "location": null,
+                    "path": "/r"
+                  },
+                  "s": {
+                    "html": "<urlset><url><loc>https://audit.test/a</loc></url></urlset>",
+                    "location": null,
+                    "path": "/s"
+                  }
+                },
+                "request": {
+                  "budget": {
+                    "bytes": 65536,
+                    "fetch": 16,
+                    "resolve": 16
+                  },
+                  "checks": [
+                    "status"
+                  ],
+                  "resolver": {
+                    "a": "allow",
+                    "r": "allow",
+                    "s": "allow"
+                  },
+                  "scope": "shop",
+                  "targets": [
+                    "a",
+                    "r",
+                    "s"
+                  ],
+                  "transport": {
+                    "a": {
+                      "bytes": 939,
+                      "evidence": "ea",
+                      "facts": {
+                        "status": 200
+                      }
+                    },
+                    "r": {
+                      "bytes": 22,
+                      "evidence": "er",
+                      "facts": {
+                        "status": 200
+                      }
+                    },
+                    "s": {
+                      "bytes": 59,
+                      "evidence": "es",
+                      "facts": {
+                        "status": 200
+                      }
+                    }
+                  },
+                  "origin": "https://audit.test"
+                },
+                "robots": "r",
+                "root": "a",
+                "sitemap": "s"
+              },
+              "version": 1
+            }
+          ],
+          "properties": {
+            "options": {
+              "additionalProperties": false,
+              "properties": {
+                "feed": {
+                  "type": "string"
+                },
+                "selected": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "feed",
+                "selected"
+              ],
+              "type": "object"
+            },
+            "sample": {
+              "additionalProperties": false,
+              "properties": {
+                "pages": {
+                  "additionalProperties": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "html": {
+                        "type": "string"
+                      },
+                      "location": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "path": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string",
+                        "maxLength": 2048,
+                        "description": "Absolute page URL matching path. Used to infer one site origin."
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "html",
+                      "location"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "object"
+                },
+                "request": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "budget": {
+                      "type": "object"
+                    },
+                    "checks": {
+                      "const": [
+                        "status"
+                      ]
+                    },
+                    "resolver": {
+                      "type": "object"
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "targets": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 16,
+                      "type": "array"
+                    },
+                    "transport": {
+                      "type": "object"
+                    },
+                    "origin": {
+                      "type": "string",
+                      "maxLength": 2048,
+                      "description": "Optional HTTP(S) site origin such as https://axivor.eu. Exact scheme, host and effective port. Offline only."
+                    }
+                  },
+                  "required": [
+                    "scope",
+                    "targets",
+                    "checks",
+                    "resolver",
+                    "transport",
+                    "budget"
+                  ],
+                  "type": "object"
+                },
+                "robots": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "root": {
+                  "type": "string"
+                },
+                "sitemap": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "root",
+                "pages",
+                "request",
+                "robots",
+                "sitemap"
+              ],
+              "type": "object"
+            },
+            "version": {
+              "const": 1
+            },
+            "synthetic_demo": {
+              "type": "boolean",
+              "description": "Set true only for a synthetic demonstration. Default false."
+            }
+          },
+          "required": [
+            "version",
+            "sample",
+            "options"
+          ],
+          "type": "object"
+        },
+        "example": {
+          "version": 1,
+          "sample": {
+            "root": "a",
+            "pages": {
+              "a": {
+                "path": "/a",
+                "html": "<html lang=\"en\"><title>Home</title><h1>Home</h1></html>",
+                "location": null
+              },
+              "r": {
+                "path": "/r",
+                "html": "User-agent: *\nAllow: /",
+                "location": null
+              },
+              "s": {
+                "path": "/s",
+                "html": "<urlset><url><loc>https://audit.test/a</loc></url></urlset>",
+                "location": null
+              }
+            },
+            "request": {
+              "scope": "shop",
+              "targets": [
+                "a",
+                "r",
+                "s"
+              ],
+              "checks": [
+                "status"
+              ],
+              "budget": {
+                "resolve": 16,
+                "fetch": 16,
+                "bytes": 65536
+              },
+              "resolver": {
+                "a": "allow",
+                "r": "allow",
+                "s": "allow"
+              },
+              "transport": {
+                "a": {
+                  "bytes": 55,
+                  "evidence": "ea",
+                  "facts": {
+                    "status": 200
+                  }
+                },
+                "r": {
+                  "bytes": 22,
+                  "evidence": "er",
+                  "facts": {
+                    "status": 200
+                  }
+                },
+                "s": {
+                  "bytes": 59,
+                  "evidence": "es",
+                  "facts": {
+                    "status": 200
+                  }
+                }
+              },
+              "origin": "https://audit.test"
+            },
+            "robots": "r",
+            "sitemap": "s"
+          },
+          "options": {
+            "feed": "{\"version\": 1, \"coverage\": \"complete\", \"rows\": [{\"row\": \"one\", \"sku\": \"Item\", \"title\": \"Example\", \"target\": \"a\", \"price\": \"24.90\", \"currency\": \"EUR\", \"availability\": \"in_stock\"}]}",
+            "selected": {
+              "one": "a"
+            }
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "additionalProperties": false,
+            "description": "Example result excerpt (selected fields only) {\"summary\":{\"unique\":1,\"byPriority\":{\"P1\":1,\"P2\":0,\"P3\":0,\"review\":0},\"byCoverage\":{\"complete\":1,\"partial\":0},\"returned\":1,\"omitted\":0},\"findings\":[{\"rule\":\"offer\",\"priority\":\"P1\",\"observed\":[\"mismatch\"],\"evidence\":[\"ea\",\"row.one\"],\"action\":\"Reconcile this row and the exact selected offer field.\"}]}",
+            "properties": {
+              "coverage": {
+                "type": "string"
+              },
+              "findings": {
+                "maxItems": 500,
+                "type": "array"
+              },
+              "markdown": {
+                "type": "string"
+              },
+              "private": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "scope": {
+                "type": "string"
+              },
+              "sections": {
+                "type": "object"
+              },
+              "summary": {
+                "type": "object"
+              },
+              "usage": {
+                "type": "object"
+              },
+              "version": {
+                "const": 1
+              },
+              "workflow": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "version",
+              "scope",
+              "usage",
+              "sections",
+              "summary",
+              "private",
+              "workflow",
+              "coverage",
+              "findings",
+              "markdown"
+            ],
+            "type": "object"
+          },
+          "example": {
+            "version": 1,
+            "workflow": "ecommerce_quality_audit",
+            "scope": "shop",
+            "coverage": "partial",
+            "usage": {
+              "resolve": 3,
+              "fetch": 3,
+              "bytes": 136
+            },
+            "sections": {
+              "APAI-019": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "APAI-021": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "APAI-023": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R01": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R06": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R07": {
+                "version": 1,
+                "coverage": "unknown",
+                "eligible": 1,
+                "observed": 0,
+                "omitted": 1,
+                "reasons": [
+                  "a:insufficient"
+                ]
+              },
+              "WEB-R15": {
+                "version": 1,
+                "coverage": "unknown",
+                "eligible": 1,
+                "observed": 0,
+                "omitted": 1,
+                "reasons": [
+                  "row.one:missing"
+                ]
+              },
+              "WEB-R18": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              }
+            },
+            "findings": [
+              {
+                "id": "4:shop1:a11:description1:14:page",
+                "rule": "description",
+                "ruleVersion": 1,
+                "subject": "a",
+                "location": "page",
+                "priority": "P3",
+                "coverage": "complete",
+                "observed": [
+                  "missing"
+                ],
+                "expected": "one description",
+                "evidence": [
+                  "ea"
+                ],
+                "sources": [
+                  "APAI-019"
+                ],
+                "explanation": "Description metadata needs review.",
+                "action": "Write one accurate description.",
+                "limitation": "Supplied snapshot only."
+              },
+              {
+                "id": "4:shop1:a9:canonical1:14:page",
+                "rule": "canonical",
+                "ruleVersion": 1,
+                "subject": "a",
+                "location": "page",
+                "priority": "P3",
+                "coverage": "complete",
+                "observed": [
+                  "missing"
+                ],
+                "expected": "self",
+                "evidence": [
+                  "ea"
+                ],
+                "sources": [
+                  "APAI-019",
+                  "WEB-R01"
+                ],
+                "explanation": "The canonical signal needs review.",
+                "action": "Verify the preferred inventory destination.",
+                "limitation": "Supplied snapshot only."
+              }
+            ],
+            "summary": {
+              "unique": 2,
+              "byPriority": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 2,
+                "review": 0
+              },
+              "byCoverage": {
+                "complete": 2,
+                "partial": 0
+              },
+              "returned": 2,
+              "omitted": 0
+            },
+            "markdown": "# Audit `ecommerce_quality_audit`\nScope `shop` · partial · 2 returned · 0 omitted\n\n## Coverage\n- `APAI-019` complete 1/1\n- `APAI-021` complete 1/1\n- `APAI-023` complete 1/1\n- `WEB-R01` complete 1/1\n- `WEB-R06` complete 1/1\n- `WEB-R07` unknown 0/1 · `a:insufficient`\n- `WEB-R15` unknown 0/1 · `row.one:missing`\n- `WEB-R18` complete 1/1\n\n## Checklist\n- [ ] **P3** `4:shop1:a11:description1:14:page` · complete · missing → one description · Description metadata needs review. Write one accurate description. Supplied snapshot only. · evidence `ea` · sources `APAI-019`\n- [ ] **P3** `4:shop1:a9:canonical1:14:page` · complete · missing → self · The canonical signal needs review. Verify the preferred inventory destination. Supplied snapshot only. · evidence `ea` · sources `APAI-019,WEB-R01`\n",
+            "private": null
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Ecommerce website audit before launch"
+}

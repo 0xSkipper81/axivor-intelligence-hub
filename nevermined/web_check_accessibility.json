@@ -1,0 +1,367 @@
+{
+  "operationId": "web_check_accessibility",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "additionalProperties": false,
+          "examples": [
+            {
+              "pages": {
+                "a": {
+                  "html": "<html lang=\"en\"><body><h1>Contact</h1><input type=\"email\"><img src=\"/map.png\"></body></html>",
+                  "location": null,
+                  "path": "/a"
+                },
+                "r": {
+                  "html": "User-agent: *\nAllow: /",
+                  "location": null,
+                  "path": "/r"
+                },
+                "s": {
+                  "html": "<urlset><url><loc>https://audit.test/a</loc></url></urlset>",
+                  "location": null,
+                  "path": "/s"
+                }
+              },
+              "request": {
+                "budget": {
+                  "bytes": 65536,
+                  "fetch": 16,
+                  "resolve": 16
+                },
+                "checks": [
+                  "status"
+                ],
+                "resolver": {
+                  "a": "allow",
+                  "r": "allow",
+                  "s": "allow"
+                },
+                "scope": "shop",
+                "targets": [
+                  "a",
+                  "r",
+                  "s"
+                ],
+                "transport": {
+                  "a": {
+                    "bytes": 92,
+                    "evidence": "ea",
+                    "facts": {
+                      "status": 200
+                    }
+                  },
+                  "r": {
+                    "bytes": 22,
+                    "evidence": "er",
+                    "facts": {
+                      "status": 200
+                    }
+                  },
+                  "s": {
+                    "bytes": 59,
+                    "evidence": "es",
+                    "facts": {
+                      "status": 200
+                    }
+                  }
+                },
+                "origin": "https://audit.test"
+              },
+              "robots": "r",
+              "root": "a",
+              "sitemap": "s"
+            }
+          ],
+          "properties": {
+            "pages": {
+              "additionalProperties": {
+                "additionalProperties": false,
+                "properties": {
+                  "html": {
+                    "type": "string"
+                  },
+                  "location": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "path": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string",
+                    "maxLength": 2048,
+                    "description": "Absolute page URL matching path. Used to infer one site origin."
+                  }
+                },
+                "required": [
+                  "path",
+                  "html",
+                  "location"
+                ],
+                "type": "object"
+              },
+              "type": "object"
+            },
+            "request": {
+              "additionalProperties": false,
+              "properties": {
+                "budget": {
+                  "type": "object"
+                },
+                "checks": {
+                  "const": [
+                    "status"
+                  ]
+                },
+                "resolver": {
+                  "type": "object"
+                },
+                "scope": {
+                  "type": "string"
+                },
+                "targets": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 16,
+                  "type": "array"
+                },
+                "transport": {
+                  "type": "object"
+                },
+                "origin": {
+                  "type": "string",
+                  "maxLength": 2048,
+                  "description": "Optional HTTP(S) site origin such as https://axivor.eu. Exact scheme, host and effective port. Offline only."
+                }
+              },
+              "required": [
+                "scope",
+                "targets",
+                "checks",
+                "resolver",
+                "transport",
+                "budget"
+              ],
+              "type": "object"
+            },
+            "robots": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "root": {
+              "type": "string"
+            },
+            "sitemap": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "root",
+            "pages",
+            "request",
+            "robots",
+            "sitemap"
+          ],
+          "type": "object"
+        },
+        "example": {
+          "root": "a",
+          "pages": {
+            "a": {
+              "path": "/a",
+              "html": "<html lang=\"en\"><body><h1>Contact</h1><input type=\"email\"><img src=\"/map.png\"></body></html>",
+              "location": null
+            },
+            "r": {
+              "path": "/r",
+              "html": "User-agent: *\nAllow: /",
+              "location": null
+            },
+            "s": {
+              "path": "/s",
+              "html": "<urlset><url><loc>https://audit.test/a</loc></url></urlset>",
+              "location": null
+            }
+          },
+          "request": {
+            "scope": "shop",
+            "targets": [
+              "a",
+              "r",
+              "s"
+            ],
+            "checks": [
+              "status"
+            ],
+            "budget": {
+              "resolve": 16,
+              "fetch": 16,
+              "bytes": 65536
+            },
+            "resolver": {
+              "a": "allow",
+              "r": "allow",
+              "s": "allow"
+            },
+            "transport": {
+              "a": {
+                "bytes": 92,
+                "evidence": "ea",
+                "facts": {
+                  "status": 200
+                }
+              },
+              "r": {
+                "bytes": 22,
+                "evidence": "er",
+                "facts": {
+                  "status": 200
+                }
+              },
+              "s": {
+                "bytes": 59,
+                "evidence": "es",
+                "facts": {
+                  "status": 200
+                }
+              }
+            },
+            "origin": "https://audit.test"
+          },
+          "robots": "r",
+          "sitemap": "s"
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "additionalProperties": false,
+            "description": "Example result excerpt (selected fields only) {\"pages\":{\"a\":{\"state\":\"complete\",\"evidence\":\"ea\",\"accessibility\":{\"issues\":[[0,\"title_missing\"],[4,\"name_missing\"]],\"names\":[[4,\"control\",\"missing\"]]},\"alternatives\":[[5,\"missing\"]]}}}",
+            "properties": {
+              "audit": {
+                "type": "object"
+              },
+              "pages": {
+                "type": "object"
+              },
+              "status": {
+                "const": "ok"
+              },
+              "version": {
+                "const": 1
+              }
+            },
+            "required": [
+              "status",
+              "version",
+              "audit",
+              "pages"
+            ],
+            "type": "object"
+          },
+          "example": {
+            "status": "ok",
+            "version": 1,
+            "audit": {
+              "usage": {
+                "resolve": 3,
+                "fetch": 3,
+                "bytes": 173
+              },
+              "ledger": [
+                {
+                  "target": "a",
+                  "state": "complete",
+                  "evidence": "ea"
+                },
+                {
+                  "target": "r",
+                  "state": "complete",
+                  "evidence": "er"
+                },
+                {
+                  "target": "s",
+                  "state": "complete",
+                  "evidence": "es"
+                }
+              ],
+              "snapshot": {
+                "schema": 1,
+                "scope": "shop",
+                "coverage": "complete",
+                "rules": {
+                  "status": 1
+                },
+                "findings": []
+              },
+              "remediation": {}
+            },
+            "pages": {
+              "a": {
+                "state": "complete",
+                "evidence": "ea",
+                "accessibility": {
+                  "issues": [
+                    [
+                      0,
+                      "title_missing"
+                    ],
+                    [
+                      4,
+                      "name_missing"
+                    ]
+                  ],
+                  "names": [
+                    [
+                      4,
+                      "control",
+                      "missing"
+                    ]
+                  ]
+                },
+                "alternatives": [
+                  [
+                    5,
+                    "missing"
+                  ]
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Page accessibility checks"
+}

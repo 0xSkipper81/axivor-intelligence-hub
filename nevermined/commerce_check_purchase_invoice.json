@@ -1,0 +1,567 @@
+{
+  "operationId": "commerce_check_purchase_invoice",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "type": "object",
+          "description": "Decompose invoiced excess versus accepted receipts into price and quantity effects by order line.",
+          "properties": {
+            "context": {
+              "type": "object",
+              "description": "Shared scope. Normalize units and dates before submitting.",
+              "properties": {
+                "currency": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$",
+                  "description": "Single uppercase currency code, no conversion."
+                },
+                "scale": {
+                  "type": "integer",
+                  "description": "Fractional digits per amount.",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "unit": {
+                  "type": "string",
+                  "description": "Common quantity unit after pack conversion.",
+                  "minLength": 1,
+                  "maxLength": 96,
+                  "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                },
+                "tax": {
+                  "type": "string",
+                  "enum": [
+                    "excluded"
+                  ],
+                  "description": "Supply amounts excluding tax."
+                },
+                "zone": {
+                  "type": "string",
+                  "enum": [
+                    "UTC"
+                  ],
+                  "description": "Dates aligned to UTC."
+                },
+                "start": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                  "description": "Inclusive first sales date."
+                },
+                "end": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                  "description": "Exclusive end of the sales period."
+                },
+                "as_of": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                  "description": "Exclusive evidence cutoff."
+                },
+                "return_days": {
+                  "type": "integer",
+                  "description": "Attribution days from each sale, including sale day.",
+                  "minimum": 1,
+                  "maximum": 366
+                }
+              },
+              "required": [
+                "currency",
+                "scale",
+                "unit",
+                "tax",
+                "zone",
+                "start",
+                "end",
+                "as_of",
+                "return_days"
+              ],
+              "additionalProperties": false
+            },
+            "orders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "Effective purchase order lines. One record.",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Unique opaque row identifier. Preserve leading zeros.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "sku": {
+                    "type": "string",
+                    "description": "Stable item key.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "supplier": {
+                    "type": "string",
+                    "description": "Supplier key.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "due": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "Inclusive promised date."
+                  },
+                  "qty": {
+                    "type": "integer",
+                    "description": "Ordered units.",
+                    "minimum": 1,
+                    "maximum": 1000000000
+                  },
+                  "price": {
+                    "type": "string",
+                    "description": "Agreed unit price. Decimal text at context scale or coarser.",
+                    "x-commerce-money": true,
+                    "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "supplier",
+                  "sku",
+                  "due",
+                  "qty",
+                  "price"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 10000,
+              "description": "Effective purchase order lines."
+            },
+            "receipts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "Accepted receipts through cutoff. One record.",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Unique opaque row identifier. Preserve leading zeros.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "order": {
+                    "type": "string",
+                    "description": "Order line ID.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "Acceptance date."
+                  },
+                  "qty": {
+                    "type": "integer",
+                    "description": "Accepted units.",
+                    "minimum": 1,
+                    "maximum": 1000000000
+                  }
+                },
+                "required": [
+                  "id",
+                  "order",
+                  "date",
+                  "qty"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 10000,
+              "description": "Accepted receipts through cutoff."
+            },
+            "bills": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "Posted invoice lines. One record.",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Unique opaque row identifier. Preserve leading zeros.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "order": {
+                    "type": "string",
+                    "description": "Order line ID.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "price": {
+                    "type": "string",
+                    "description": "Invoiced unit price. Decimal text at context scale or coarser.",
+                    "x-commerce-money": true,
+                    "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                  },
+                  "qty": {
+                    "type": "integer",
+                    "description": "Billed units.",
+                    "minimum": 1,
+                    "maximum": 1000000000
+                  }
+                },
+                "required": [
+                  "id",
+                  "order",
+                  "qty",
+                  "price"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 10000,
+              "description": "Posted invoice lines."
+            },
+            "tolerance": {
+              "type": "string",
+              "description": "Absolute variance reporting threshold, default zero. Decimal text at context scale or coarser.",
+              "x-commerce-money": true,
+              "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+            }
+          },
+          "required": [
+            "context",
+            "orders",
+            "receipts",
+            "bills"
+          ],
+          "additionalProperties": false,
+          "examples": [
+            {
+              "context": {
+                "currency": "EUR",
+                "scale": 2,
+                "unit": "each",
+                "tax": "excluded",
+                "zone": "UTC",
+                "start": "2026-09-01",
+                "end": "2026-09-11",
+                "as_of": "2026-09-21",
+                "return_days": 10
+              },
+              "orders": [
+                {
+                  "id": "P1",
+                  "supplier": "V",
+                  "sku": "A",
+                  "due": "2026-09-07",
+                  "qty": 10,
+                  "price": "5.00"
+                }
+              ],
+              "receipts": [
+                {
+                  "id": "G1",
+                  "order": "P1",
+                  "date": "2026-09-06",
+                  "qty": 6
+                },
+                {
+                  "id": "G2",
+                  "order": "P1",
+                  "date": "2026-09-09",
+                  "qty": 3
+                }
+              ],
+              "bills": [
+                {
+                  "id": "I1",
+                  "order": "P1",
+                  "qty": 10,
+                  "price": "5.50"
+                }
+              ]
+            }
+          ]
+        },
+        "example": {
+          "context": {
+            "currency": "EUR",
+            "scale": 2,
+            "unit": "each",
+            "tax": "excluded",
+            "zone": "UTC",
+            "start": "2026-09-01",
+            "end": "2026-09-11",
+            "as_of": "2026-09-21",
+            "return_days": 10
+          },
+          "orders": [
+            {
+              "id": "P1",
+              "supplier": "V",
+              "sku": "A",
+              "due": "2026-09-07",
+              "qty": 10,
+              "price": "5.00"
+            }
+          ],
+          "receipts": [
+            {
+              "id": "G1",
+              "order": "P1",
+              "date": "2026-09-06",
+              "qty": 6
+            },
+            {
+              "id": "G2",
+              "order": "P1",
+              "date": "2026-09-09",
+              "qty": 3
+            }
+          ],
+          "bills": [
+            {
+              "id": "I1",
+              "order": "P1",
+              "qty": 10,
+              "price": "5.50"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "description": "Decompose invoiced excess versus accepted receipts into price and quantity effects by order line.",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "check_purchase_invoice"
+                ]
+              },
+              "version": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "complete",
+                  "partial",
+                  "indeterminate"
+                ],
+                "description": "Evidence status."
+              },
+              "metrics": {
+                "type": "object",
+                "description": "Eligible results only. Rates are fractions and money is decimal text. Multi-row breakdowns are in rows.",
+                "properties": {
+                  "price_variance": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Price variance. Null when undefined."
+                  },
+                  "quantity_variance": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Quantity variance. Null when undefined."
+                  },
+                  "excess_vs_receipts": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Excess vs receipts. Null when undefined."
+                  },
+                  "unreceived_units": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Unreceived units. Null when undefined."
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "coverage": {
+                "type": "object"
+              },
+              "assumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "priority": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "action": {
+                "type": "string"
+              },
+              "markdown": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "version",
+              "status",
+              "metrics",
+              "coverage",
+              "rows",
+              "assumptions",
+              "limitations",
+              "findings"
+            ],
+            "additionalProperties": false
+          },
+          "example": {
+            "operation": "check_purchase_invoice",
+            "version": "1.0.0-beta.1",
+            "status": "complete",
+            "metrics": {
+              "price_variance": "5.00",
+              "quantity_variance": "5.00",
+              "excess_vs_receipts": "10.00",
+              "unreceived_units": 1
+            },
+            "coverage": {
+              "scope": {
+                "currency": "EUR",
+                "scale": 2,
+                "unit": "each",
+                "tax": "excluded",
+                "zone": "UTC",
+                "start": "2026-09-01",
+                "end": "2026-09-11",
+                "as_of": "2026-09-21",
+                "return_days": 10
+              },
+              "invoiced": {
+                "supplied": 1,
+                "eligible": 1,
+                "excluded": 0,
+                "reasons": {
+                  "unbilled": 0
+                }
+              },
+              "details": {
+                "rows": 1,
+                "findings": 1,
+                "limit_each": 200
+              }
+            },
+            "rows": [
+              {
+                "order": "P1",
+                "supplier": "V",
+                "ordered": 10,
+                "received": 9,
+                "open_units": 1,
+                "over_received": 0,
+                "receipts": [
+                  "G1",
+                  "G2"
+                ],
+                "bills": [
+                  "I1"
+                ],
+                "billed_units": 10,
+                "unreceived_units": 1,
+                "price_variance": "5.00",
+                "quantity_variance": "5.00",
+                "excess_vs_receipts": "10.00"
+              }
+            ],
+            "findings": [
+              {
+                "code": "invoice_variance",
+                "records": [
+                  "P1",
+                  "I1",
+                  "G1",
+                  "G2"
+                ],
+                "pointers": [
+                  "/orders/0"
+                ],
+                "formula": "Price variance plus quantity variance",
+                "operands": {
+                  "price": "5.00",
+                  "quantity": "5.00",
+                  "excess": "10.00"
+                },
+                "next_check": "Verify invoice and acceptance records.",
+                "priority": "review"
+              }
+            ],
+            "assumptions": [
+              "EUR excluding tax. Quantity unit `each`. UTC, end and cutoff exclusive.",
+              "Results reflect supplied evidence only. No causal or forecast inference."
+            ],
+            "limitations": []
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Supplier invoice reconciliation by order line"
+}

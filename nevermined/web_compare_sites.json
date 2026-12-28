@@ -1,0 +1,401 @@
+{
+  "operationId": "web_compare_sites",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "additionalProperties": false,
+          "examples": [
+            {
+              "sites": {
+                "groups": {
+                  "a": {
+                    "authorized": true,
+                    "pages": {
+                      "a": {
+                        "observation": {
+                          "evidence": "ea",
+                          "site": "a",
+                          "timing": {
+                            "first_byte_ms": 300,
+                            "state": "observed",
+                            "total_ms": 1000
+                          }
+                        },
+                        "page": {
+                          "html": "<title>Example</title><h1>Title</h1>",
+                          "location": null,
+                          "path": "/"
+                        }
+                      }
+                    },
+                    "primary": "a",
+                    "profile": 1,
+                    "window": [
+                      10,
+                      20
+                    ]
+                  },
+                  "b": {
+                    "authorized": true,
+                    "pages": {
+                      "b": {
+                        "observation": {
+                          "evidence": "eb",
+                          "site": "b",
+                          "timing": {
+                            "first_byte_ms": 300,
+                            "state": "observed",
+                            "total_ms": 1000
+                          }
+                        },
+                        "page": {
+                          "html": "<title>Example</title><h1>Title</h1>",
+                          "location": null,
+                          "path": "/"
+                        }
+                      }
+                    },
+                    "primary": "b",
+                    "profile": 1,
+                    "window": [
+                      10,
+                      20
+                    ]
+                  }
+                },
+                "request": {
+                  "budget": {
+                    "bytes": 65536,
+                    "fetch": 16,
+                    "resolve": 16
+                  },
+                  "checks": [
+                    "status"
+                  ],
+                  "resolver": {
+                    "a": "allow",
+                    "b": "allow"
+                  },
+                  "scope": "batch",
+                  "targets": [
+                    "a",
+                    "b"
+                  ],
+                  "transport": {
+                    "a": {
+                      "bytes": 1,
+                      "evidence": "ea",
+                      "facts": {
+                        "status": 200
+                      }
+                    },
+                    "b": {
+                      "bytes": 1,
+                      "evidence": "eb",
+                      "facts": {
+                        "status": 200
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "sites": {
+              "additionalProperties": false,
+              "properties": {
+                "groups": {
+                  "type": "object"
+                },
+                "request": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "budget": {
+                      "type": "object"
+                    },
+                    "checks": {
+                      "const": [
+                        "status"
+                      ]
+                    },
+                    "resolver": {
+                      "type": "object"
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "targets": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 16,
+                      "type": "array"
+                    },
+                    "transport": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "scope",
+                    "targets",
+                    "checks",
+                    "resolver",
+                    "transport",
+                    "budget"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "request",
+                "groups"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "sites"
+          ],
+          "type": "object"
+        },
+        "example": {
+          "sites": {
+            "request": {
+              "scope": "batch",
+              "targets": [
+                "a",
+                "b"
+              ],
+              "checks": [
+                "status"
+              ],
+              "budget": {
+                "resolve": 16,
+                "fetch": 16,
+                "bytes": 65536
+              },
+              "resolver": {
+                "a": "allow",
+                "b": "allow"
+              },
+              "transport": {
+                "a": {
+                  "bytes": 1,
+                  "evidence": "ea",
+                  "facts": {
+                    "status": 200
+                  }
+                },
+                "b": {
+                  "bytes": 1,
+                  "evidence": "eb",
+                  "facts": {
+                    "status": 200
+                  }
+                }
+              }
+            },
+            "groups": {
+              "a": {
+                "authorized": true,
+                "profile": 1,
+                "window": [
+                  10,
+                  20
+                ],
+                "primary": "a",
+                "pages": {
+                  "a": {
+                    "page": {
+                      "html": "<title>Example</title><h1>Title</h1>",
+                      "path": "/",
+                      "location": null
+                    },
+                    "observation": {
+                      "site": "a",
+                      "evidence": "ea",
+                      "timing": {
+                        "state": "observed",
+                        "first_byte_ms": 300,
+                        "total_ms": 1000
+                      }
+                    }
+                  }
+                }
+              },
+              "b": {
+                "authorized": true,
+                "profile": 1,
+                "window": [
+                  10,
+                  20
+                ],
+                "primary": "b",
+                "pages": {
+                  "b": {
+                    "page": {
+                      "html": "<title>Example</title><h1>Title</h1>",
+                      "path": "/",
+                      "location": null
+                    },
+                    "observation": {
+                      "site": "b",
+                      "evidence": "eb",
+                      "timing": {
+                        "state": "observed",
+                        "first_byte_ms": 300,
+                        "total_ms": 1000
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "additionalProperties": false,
+            "description": "Example result excerpt (selected fields only) {\"sites\":{\"matrix\":{\"a\":{\"primary\":\"a\",\"profile\":1,\"pages\":{\"a\":{\"state\":\"complete\",\"evidence\":\"ea\",\"fields\":{\"first\":\"low\",\"heading\":true,\"status\":200,\"text\":true,\"title\":true,\"total\":\"low\"}}}},\"b\":{\"primary\":\"b\",\"profile\":1,\"pages\":{\"b\":{\"state\":\"complete\",\"evidence\":\"eb\",\"fields\":{\"first\":\"low\",\"heading\":true,\"status\":200,\"text\":true,\"title\":true,\"total\":\"low\"}}}}},\"pairs\":[{\"left\":\"a\",\"right\":\"b\",\"state\":\"complete\",\"compared\":[\"first\",\"heading\",\"status\",\"text\",\"title\",\"total\"],\"different\":[]}]}}",
+            "properties": {
+              "audit": {
+                "type": "object"
+              },
+              "sites": {
+                "type": "object"
+              },
+              "status": {
+                "const": "ok"
+              },
+              "version": {
+                "const": 1
+              }
+            },
+            "required": [
+              "status",
+              "version",
+              "audit",
+              "sites"
+            ],
+            "type": "object"
+          },
+          "example": {
+            "status": "ok",
+            "version": 1,
+            "audit": {
+              "usage": {
+                "resolve": 2,
+                "fetch": 2,
+                "bytes": 2
+              },
+              "ledger": [
+                {
+                  "target": "a",
+                  "state": "complete",
+                  "evidence": "ea"
+                },
+                {
+                  "target": "b",
+                  "state": "complete",
+                  "evidence": "eb"
+                }
+              ],
+              "snapshot": {
+                "schema": 1,
+                "scope": "batch",
+                "coverage": "complete",
+                "rules": {
+                  "status": 1
+                },
+                "findings": []
+              },
+              "remediation": {}
+            },
+            "sites": {
+              "matrix": {
+                "a": {
+                  "primary": "a",
+                  "profile": 1,
+                  "pages": {
+                    "a": {
+                      "state": "complete",
+                      "evidence": "ea",
+                      "fields": {
+                        "first": "low",
+                        "heading": true,
+                        "status": 200,
+                        "text": true,
+                        "title": true,
+                        "total": "low"
+                      }
+                    }
+                  }
+                },
+                "b": {
+                  "primary": "b",
+                  "profile": 1,
+                  "pages": {
+                    "b": {
+                      "state": "complete",
+                      "evidence": "eb",
+                      "fields": {
+                        "first": "low",
+                        "heading": true,
+                        "status": 200,
+                        "text": true,
+                        "title": true,
+                        "total": "low"
+                      }
+                    }
+                  }
+                }
+              },
+              "pairs": [
+                {
+                  "left": "a",
+                  "right": "b",
+                  "state": "complete",
+                  "compared": [
+                    "first",
+                    "heading",
+                    "status",
+                    "text",
+                    "title",
+                    "total"
+                  ],
+                  "different": []
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Website comparison from supplied snapshots"
+}

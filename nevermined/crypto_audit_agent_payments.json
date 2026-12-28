@@ -1,0 +1,967 @@
+{
+  "operationId": "crypto_audit_agent_payments",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "additionalProperties": false,
+          "examples": [
+            {
+              "as_of": "2026-12-25T10:00:00Z",
+              "evidence": {
+                "assets": [
+                  {
+                    "asset": "S",
+                    "chain": "synthetic:1",
+                    "contract": "contract-S",
+                    "decimals": 2,
+                    "id": "asset-S",
+                    "slug": "fiction-s",
+                    "source": "synthetic",
+                    "ticker": "S",
+                    "time": "2026-12-25T10:00:00Z"
+                  }
+                ],
+                "deliveries": [
+                  {
+                    "http": 200,
+                    "id": "d1",
+                    "job": "job1",
+                    "outcome": "success",
+                    "schema_valid": true,
+                    "source": "synthetic",
+                    "time": "2026-12-25T10:00:00Z"
+                  },
+                  {
+                    "http": 200,
+                    "id": "d2",
+                    "job": "job2",
+                    "outcome": "error",
+                    "schema_valid": false,
+                    "source": "synthetic",
+                    "time": "2026-12-25T10:00:00Z"
+                  }
+                ],
+                "events": [
+                  {
+                    "amount_atomic": "5",
+                    "asset": "S",
+                    "block": "block1",
+                    "chain": "synthetic:1",
+                    "finality": "final",
+                    "from": "agent",
+                    "height": 100,
+                    "id": "tx1",
+                    "index": 0,
+                    "receipt": "success",
+                    "source": "synthetic",
+                    "time": "2026-12-25T10:00:00Z",
+                    "to": "merchant",
+                    "tx": "tx1"
+                  },
+                  {
+                    "amount_atomic": "5",
+                    "asset": "S",
+                    "block": "block1",
+                    "chain": "synthetic:1",
+                    "finality": "final",
+                    "from": "agent",
+                    "height": 100,
+                    "id": "tx2",
+                    "index": 0,
+                    "receipt": "success",
+                    "source": "synthetic",
+                    "time": "2026-12-25T10:00:00Z",
+                    "to": "merchant",
+                    "tx": "tx2"
+                  }
+                ],
+                "orders": [
+                  {
+                    "amount_atomic": "5",
+                    "asset": "S",
+                    "chain": "synthetic:1",
+                    "end": "2026-12-25T10:00:00Z",
+                    "id": "job1",
+                    "payer": "agent",
+                    "recipient": "merchant",
+                    "source": "synthetic",
+                    "start": "2026-12-24T10:00:00Z",
+                    "time": "2026-12-25T10:00:00Z",
+                    "transfer_key": [
+                      "synthetic:1",
+                      "tx1",
+                      0
+                    ]
+                  },
+                  {
+                    "amount_atomic": "5",
+                    "asset": "S",
+                    "chain": "synthetic:1",
+                    "end": "2026-12-25T10:00:00Z",
+                    "id": "job2",
+                    "payer": "agent",
+                    "recipient": "merchant",
+                    "source": "synthetic",
+                    "start": "2026-12-24T10:00:00Z",
+                    "time": "2026-12-25T10:00:00Z",
+                    "transfer_key": [
+                      "synthetic:1",
+                      "tx2",
+                      0
+                    ]
+                  }
+                ]
+              },
+              "mode": "supplied"
+            }
+          ],
+          "properties": {
+            "as_of": {
+              "description": "UTC cutoff for supplied mode only.",
+              "maxLength": 128,
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+              "type": "string"
+            },
+            "evidence": {
+              "additionalProperties": false,
+              "description": "Authorized records. Supply marks or stress offline only.",
+              "properties": {
+                "assets": {
+                  "description": "Declared assets evidence.",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "asset": {
+                        "description": "Local ID from assets, not a symbol lookup.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "chain": {
+                        "description": "Chain namespace and network ID.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "contract": {
+                        "description": "Chain-local contract identifier or native sentinel.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "decimals": {
+                        "description": "Atomic decimal places, 0 through 36.",
+                        "maximum": 36,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "id": {
+                        "description": "Unique row reference. Use nonidentifying aliases.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "proxy": {
+                        "description": "Explicitly accept a market reference proxy for this chain instrument.",
+                        "type": "boolean"
+                      },
+                      "slug": {
+                        "description": "Canonical market slug, distinct from chain identity.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "source": {
+                        "description": "Local source label, never a credential.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "ticker": {
+                        "description": "Exact provider ticker. Always pair with slug.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "time": {
+                        "description": "UTC observation or event time ending in Z.",
+                        "maxLength": 128,
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "time",
+                      "source",
+                      "asset",
+                      "ticker",
+                      "slug"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 100,
+                  "type": "array"
+                },
+                "deliveries": {
+                  "description": "Declared deliveries evidence.",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "http": {
+                        "description": "Observed HTTP status code, 100 through 599.",
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "id": {
+                        "description": "Unique row reference. Use nonidentifying aliases.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "job": {
+                        "description": "Order row ID.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "outcome": {
+                        "description": "Application outcome separate from HTTP.",
+                        "enum": [
+                          "success",
+                          "error",
+                          "pending"
+                        ],
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "refund_key": {
+                        "description": "Finalized reverse transfer key, never a refund request.",
+                        "maxItems": 3,
+                        "minItems": 3,
+                        "prefixItems": [
+                          {
+                            "maxLength": 128,
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                            "type": "string"
+                          },
+                          {
+                            "maxLength": 128,
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                            "type": "string"
+                          },
+                          {
+                            "maximum": 9007199254740991,
+                            "minimum": 0,
+                            "type": "integer"
+                          }
+                        ],
+                        "type": "array"
+                      },
+                      "schema_valid": {
+                        "description": "Whether the delivered payload passed the expected analytical schema.",
+                        "type": "boolean"
+                      },
+                      "source": {
+                        "description": "Local source label, never a credential.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "time": {
+                        "description": "UTC observation or event time ending in Z.",
+                        "maxLength": 128,
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "time",
+                      "source",
+                      "job",
+                      "http",
+                      "outcome",
+                      "schema_valid"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 5000,
+                  "type": "array"
+                },
+                "events": {
+                  "description": "Declared events evidence.",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "amount_atomic": {
+                        "description": "Positive unsigned integer string, smallest units.",
+                        "maxLength": 128,
+                        "pattern": "^[1-9][0-9]{0,77}$",
+                        "type": "string"
+                      },
+                      "asset": {
+                        "description": "Local ID from assets, not a symbol lookup.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "block": {
+                        "description": "Block hash or immutable block alias.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "chain": {
+                        "description": "Chain namespace and network ID.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "finality": {
+                        "description": "Declared final, pending or removed.",
+                        "enum": [
+                          "final",
+                          "pending",
+                          "removed"
+                        ],
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "from": {
+                        "description": "From.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "height": {
+                        "description": "Height as a nonnegative integer.",
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "id": {
+                        "description": "Unique row reference. Use nonidentifying aliases.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "index": {
+                        "description": "Nonnegative event index within the transaction.",
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "receipt": {
+                        "description": "Transaction outcome, success or failed.",
+                        "enum": [
+                          "success",
+                          "failed"
+                        ],
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "source": {
+                        "description": "Local source label, never a credential.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "time": {
+                        "description": "UTC observation or event time ending in Z.",
+                        "maxLength": 128,
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+                        "type": "string"
+                      },
+                      "to": {
+                        "description": "To.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "tx": {
+                        "description": "Stable transaction ID or alias. Missing IDs cannot establish payment.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "time",
+                      "source",
+                      "asset",
+                      "chain",
+                      "block",
+                      "height",
+                      "index",
+                      "from",
+                      "to",
+                      "amount_atomic",
+                      "receipt",
+                      "finality"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 5000,
+                  "type": "array"
+                },
+                "orders": {
+                  "description": "Declared orders evidence.",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "amount_atomic": {
+                        "description": "Positive unsigned integer string, smallest units.",
+                        "maxLength": 128,
+                        "pattern": "^[1-9][0-9]{0,77}$",
+                        "type": "string"
+                      },
+                      "asset": {
+                        "description": "Local ID from assets, not a symbol lookup.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "chain": {
+                        "description": "Chain namespace and network ID.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "end": {
+                        "description": "Inclusive UTC upper bound.",
+                        "maxLength": 128,
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+                        "type": "string"
+                      },
+                      "id": {
+                        "description": "Unique row reference. Use nonidentifying aliases.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "payer": {
+                        "description": "Payer.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "recipient": {
+                        "description": "Recipient.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "source": {
+                        "description": "Local source label, never a credential.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "start": {
+                        "description": "Start in UTC. Exclusive for flow intervals, inclusive for payment windows.",
+                        "maxLength": 128,
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+                        "type": "string"
+                      },
+                      "time": {
+                        "description": "UTC observation or event time ending in Z.",
+                        "maxLength": 128,
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+                        "type": "string"
+                      },
+                      "transfer_key": {
+                        "description": "Exact chain, transaction ID and event index.",
+                        "maxItems": 3,
+                        "minItems": 3,
+                        "prefixItems": [
+                          {
+                            "maxLength": 128,
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                            "type": "string"
+                          },
+                          {
+                            "maxLength": 128,
+                            "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                            "type": "string"
+                          },
+                          {
+                            "maximum": 9007199254740991,
+                            "minimum": 0,
+                            "type": "integer"
+                          }
+                        ],
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "time",
+                      "source",
+                      "asset",
+                      "chain",
+                      "payer",
+                      "recipient",
+                      "amount_atomic",
+                      "start",
+                      "end"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 5000,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "assets",
+                "orders",
+                "events",
+                "deliveries"
+              ],
+              "type": "object"
+            },
+            "mode": {
+              "description": "Supplied is offline and requires as_of. Live uses fixed public sources and server UTC.",
+              "enum": [
+                "supplied"
+              ],
+              "type": "string"
+            },
+            "policy": {
+              "additionalProperties": false,
+              "description": "Optional explicit thresholds in bps and coverage controls.",
+              "properties": {
+                "catalog": {
+                  "description": "List qualified market IDs instead of computing returns.",
+                  "type": "boolean"
+                },
+                "concentration_bps": {
+                  "description": "Maximum observed top-k supply share in bps.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                },
+                "dispersion_bps": {
+                  "description": "Maximum quote dispersion in basis points.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                },
+                "excluded_holders": {
+                  "description": "Aliases to omit while retaining declared supply as denominator.",
+                  "items": {
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "forbidden_states": {
+                  "description": "Reported states requiring policy review.",
+                  "items": {
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "funding_bps": {
+                  "description": "Absolute funding threshold in bps.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                },
+                "imbalance_bps": {
+                  "description": "Maximum absolute imbalance in bps.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                },
+                "impact_bps": {
+                  "description": "Maximum shortfall against marginal price in bps.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                },
+                "limit": {
+                  "description": "Catalog page size, 1 to 100.",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "max_age_s": {
+                  "description": "Maximum age of marks or quotes in seconds. Cannot relax native limits.",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "move_bps": {
+                  "description": "Maximum absolute move in basis points before review.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                },
+                "offset": {
+                  "description": "Zero-based catalog page start.",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "peg_bps": {
+                  "description": "Absolute deviation bound in basis points.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                },
+                "required_controls": {
+                  "description": "Control names to verify on each asset.",
+                  "items": {
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "skew_s": {
+                  "description": "Maximum time skew for comparable observations in seconds.",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "top_k": {
+                  "description": "How many largest observed holders to include, default 10.",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "weight_bps": {
+                  "description": "Maximum portfolio share in basis points.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "type": "object"
+            }
+          },
+          "required": [
+            "mode",
+            "evidence",
+            "as_of"
+          ],
+          "type": "object"
+        },
+        "example": {
+          "as_of": "2026-12-25T10:00:00Z",
+          "evidence": {
+            "assets": [
+              {
+                "asset": "S",
+                "chain": "synthetic:1",
+                "contract": "contract-S",
+                "decimals": 2,
+                "id": "asset-S",
+                "slug": "fiction-s",
+                "source": "synthetic",
+                "ticker": "S",
+                "time": "2026-12-25T10:00:00Z"
+              }
+            ],
+            "deliveries": [
+              {
+                "http": 200,
+                "id": "d1",
+                "job": "job1",
+                "outcome": "success",
+                "schema_valid": true,
+                "source": "synthetic",
+                "time": "2026-12-25T10:00:00Z"
+              }
+            ],
+            "events": [
+              {
+                "amount_atomic": "5",
+                "asset": "S",
+                "block": "block1",
+                "chain": "synthetic:1",
+                "finality": "final",
+                "from": "agent",
+                "height": 100,
+                "id": "tx1",
+                "index": 0,
+                "receipt": "success",
+                "source": "synthetic",
+                "time": "2026-12-25T10:00:00Z",
+                "to": "merchant",
+                "tx": "tx1"
+              }
+            ],
+            "orders": [
+              {
+                "amount_atomic": "5",
+                "asset": "S",
+                "chain": "synthetic:1",
+                "end": "2026-12-25T10:00:00Z",
+                "id": "job1",
+                "payer": "agent",
+                "recipient": "merchant",
+                "source": "synthetic",
+                "start": "2026-12-24T10:00:00Z",
+                "time": "2026-12-25T10:00:00Z",
+                "transfer_key": [
+                  "synthetic:1",
+                  "tx1",
+                  0
+                ]
+              }
+            ]
+          },
+          "mode": "supplied"
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "properties": {
+              "assumptions": {
+                "type": "array"
+              },
+              "coverage": {
+                "description": "Row-level evidence accounting and limitation counters.",
+                "type": "object"
+              },
+              "decision": {
+                "enum": [
+                  "review",
+                  "unknown",
+                  "observed",
+                  "within_policy"
+                ],
+                "type": "string"
+              },
+              "findings": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "action": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "refs": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 5000,
+                      "type": "array"
+                    },
+                    "severity": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "code",
+                    "action",
+                    "severity",
+                    "refs"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "limitations": {
+                "type": "array"
+              },
+              "markdown": {
+                "description": "Executive findings and an ordered investigation list.",
+                "type": "string"
+              },
+              "metrics": {
+                "description": "Named analytical values, decimal strings, counts and explicit missing measures.",
+                "type": "object"
+              },
+              "operation": {
+                "type": "string"
+              },
+              "replay": {
+                "description": "Selected normalized aggregate fields for offline replay.",
+                "type": "object"
+              },
+              "sources": {
+                "items": {
+                  "description": "Local source label or licensed attribution with timestamp, digest and retrieval metadata.",
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "status": {
+                "enum": [
+                  "complete",
+                  "partial",
+                  "indeterminate"
+                ],
+                "type": "string"
+              },
+              "trace": {
+                "description": "Operand and record references for reproducing calculations.",
+                "type": "object"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "version",
+              "status",
+              "decision",
+              "metrics",
+              "coverage",
+              "findings",
+              "sources",
+              "limitations",
+              "assumptions",
+              "trace",
+              "markdown"
+            ],
+            "type": "object"
+          },
+          "example": {
+            "assumptions": [
+              "Evidence is supplied unless a native source is identified. No identity, custody or execution claim."
+            ],
+            "coverage": {
+              "counts": {},
+              "eligible": 4,
+              "excluded": [],
+              "finding_count": 0,
+              "used": 4
+            },
+            "decision": "observed",
+            "findings": [],
+            "limitations": [
+              "Receipt and finality are supplied attestations. No independent chain confirmation.",
+              "HTTP 200 alone does not establish delivery. Do not automatically pay again. Refunds require evidence."
+            ],
+            "markdown": "# Audit Agent Payments\n\n**Observed** · complete. Findings: 0.\n\nMatched 1 of 1 payments. Jobs with valid deliveries: 1. Jobs with failed attempts: 0.\n- S: 5 paid atoms, 0 linked refund atoms, 0 unresolved atoms.\n\n## Investigation order\nEvidence: asset-S, d1, job1, tx1.\nNo exception identified within the supplied scope. Check coverage before relying on the result.\n\n## Scope\n- Receipt and finality are supplied attestations. No independent chain confirmation.\n- HTTP 200 alone does not establish delivery. Do not automatically pay again. Refunds require evidence.\n- Evidence is supplied unless a native source is identified. No identity, custody or execution claim.",
+            "metrics": {
+              "by_asset": {
+                "S": {
+                  "paid_atomic": "5",
+                  "refunded_atomic": "0",
+                  "unresolved_atomic": "0"
+                }
+              },
+              "delivered_jobs": 1,
+              "duplicate_jobs": 0,
+              "exceptions": [],
+              "failed_jobs": 0,
+              "matched_jobs": 1,
+              "paid_atomic": "5",
+              "refunded_atomic": "0",
+              "unresolved_atomic": "0"
+            },
+            "operation": "audit_agent_payments",
+            "sources": [
+              {
+                "id": "synthetic",
+                "origin": "supplied"
+              }
+            ],
+            "status": "complete",
+            "trace": {
+              "jobs": [
+                {
+                  "asset": "S",
+                  "job": "job1",
+                  "refs": [
+                    "job1",
+                    "tx1",
+                    "d1"
+                  ],
+                  "refund_atomic": "0",
+                  "state": "delivered",
+                  "valid_deliveries": 1
+                }
+              ],
+              "matches": [
+                {
+                  "event": "tx1",
+                  "job": "job1",
+                  "state": "matched"
+                }
+              ],
+              "method": {
+                "as_of": "2026-12-25T10:00:00Z",
+                "bps_places": 4,
+                "checked_limits": [],
+                "rounding": "half_even",
+                "usd_places": 8,
+                "version": "1.0.0-beta.1"
+              },
+              "source_by_row": {
+                "asset-S": [
+                  "synthetic",
+                  "2026-12-25T10:00:00Z"
+                ],
+                "d1": [
+                  "synthetic",
+                  "2026-12-25T10:00:00Z"
+                ],
+                "job1": [
+                  "synthetic",
+                  "2026-12-25T10:00:00Z"
+                ],
+                "tx1": [
+                  "synthetic",
+                  "2026-12-25T10:00:00Z"
+                ]
+              }
+            },
+            "version": "1.0.0-beta.1"
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Payment reconciliation for paid AI agent jobs"
+}

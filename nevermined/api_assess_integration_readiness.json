@@ -1,0 +1,3535 @@
+{
+  "operationId": "api_assess_integration_readiness",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "anyOf": [
+            {
+              "default": {
+                "api": {
+                  "openapi": "3.1.1",
+                  "info": {
+                    "title": "Orders",
+                    "version": "1"
+                  },
+                  "paths": {
+                    "/fetch": {
+                      "post": {
+                        "operationId": "submitOrder",
+                        "responses": {
+                          "200": {
+                            "content": {
+                              "application/json": {
+                                "schema": {
+                                  "type": "object",
+                                  "properties": {
+                                    "accepted": {
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "accepted"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "description": "Accepted"
+                          }
+                        },
+                        "requestBody": {
+                          "content": {
+                            "application/json": {
+                              "schema": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": true
+                        }
+                      }
+                    },
+                    "/create": {
+                      "post": {
+                        "operationId": "createOrder",
+                        "responses": {
+                          "200": {
+                            "content": {
+                              "application/json": {
+                                "schema": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "description": "Accepted"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "consumers": [
+                  {
+                    "id": "warehouse",
+                    "needs": [
+                      {
+                        "op": "POST /fetch",
+                        "status": 200,
+                        "media": "application/json",
+                        "pointer": "/accepted",
+                        "type": "boolean",
+                        "required": true
+                      }
+                    ],
+                    "steps": [
+                      {
+                        "case": "create"
+                      },
+                      {
+                        "case": "fetch",
+                        "fromCase": "create",
+                        "output": "/id",
+                        "input": "/id"
+                      }
+                    ]
+                  }
+                ],
+                "cases": [
+                  {
+                    "id": "create",
+                    "request": {
+                      "op": "POST /create"
+                    },
+                    "response": {
+                      "op": "POST /create",
+                      "status": 200,
+                      "media": "application/json",
+                      "body": {
+                        "id": "T1"
+                      }
+                    }
+                  },
+                  {
+                    "id": "fetch",
+                    "request": {
+                      "op": "POST /fetch",
+                      "media": "application/json",
+                      "body": {
+                        "id": "T1"
+                      }
+                    }
+                  }
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "api": {
+                  "default": {
+                    "openapi": "3.1.1",
+                    "info": {
+                      "title": "Orders",
+                      "version": "1"
+                    },
+                    "paths": {
+                      "/fetch": {
+                        "post": {
+                          "operationId": "submitOrder",
+                          "responses": {
+                            "200": {
+                              "content": {
+                                "application/json": {
+                                  "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                      "accepted": {
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "accepted"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "description": "Accepted"
+                            }
+                          },
+                          "requestBody": {
+                            "content": {
+                              "application/json": {
+                                "schema": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": true
+                          }
+                        }
+                      },
+                      "/create": {
+                        "post": {
+                          "operationId": "createOrder",
+                          "responses": {
+                            "200": {
+                              "content": {
+                                "application/json": {
+                                  "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "description": "Accepted"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "type": "object",
+                  "properties": {
+                    "openapi": {
+                      "default": "3.1.1",
+                      "type": "string"
+                    },
+                    "info": {
+                      "default": {
+                        "title": "Orders",
+                        "version": "1"
+                      },
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "default": "Orders",
+                          "type": "string"
+                        },
+                        "version": {
+                          "default": "1",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "paths": {
+                      "default": {
+                        "/fetch": {
+                          "post": {
+                            "operationId": "submitOrder",
+                            "responses": {
+                              "200": {
+                                "content": {
+                                  "application/json": {
+                                    "schema": {
+                                      "type": "object",
+                                      "properties": {
+                                        "accepted": {
+                                          "type": "boolean"
+                                        }
+                                      },
+                                      "required": [
+                                        "accepted"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "description": "Accepted"
+                              }
+                            },
+                            "requestBody": {
+                              "content": {
+                                "application/json": {
+                                  "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "id"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "required": true
+                            }
+                          }
+                        },
+                        "/create": {
+                          "post": {
+                            "operationId": "createOrder",
+                            "responses": {
+                              "200": {
+                                "content": {
+                                  "application/json": {
+                                    "schema": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "description": "Accepted"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "type": "object",
+                      "properties": {
+                        "/fetch": {
+                          "default": {
+                            "post": {
+                              "operationId": "submitOrder",
+                              "responses": {
+                                "200": {
+                                  "content": {
+                                    "application/json": {
+                                      "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                          "accepted": {
+                                            "type": "boolean"
+                                          }
+                                        },
+                                        "required": [
+                                          "accepted"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    }
+                                  },
+                                  "description": "Accepted"
+                                }
+                              },
+                              "requestBody": {
+                                "content": {
+                                  "application/json": {
+                                    "schema": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "id"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": true
+                              }
+                            }
+                          },
+                          "type": "object",
+                          "properties": {
+                            "post": {
+                              "default": {
+                                "operationId": "submitOrder",
+                                "responses": {
+                                  "200": {
+                                    "content": {
+                                      "application/json": {
+                                        "schema": {
+                                          "type": "object",
+                                          "properties": {
+                                            "accepted": {
+                                              "type": "boolean"
+                                            }
+                                          },
+                                          "required": [
+                                            "accepted"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "description": "Accepted"
+                                  }
+                                },
+                                "requestBody": {
+                                  "content": {
+                                    "application/json": {
+                                      "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "id"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    }
+                                  },
+                                  "required": true
+                                }
+                              },
+                              "type": "object",
+                              "properties": {
+                                "operationId": {
+                                  "default": "submitOrder",
+                                  "type": "string"
+                                },
+                                "responses": {
+                                  "default": {
+                                    "200": {
+                                      "content": {
+                                        "application/json": {
+                                          "schema": {
+                                            "type": "object",
+                                            "properties": {
+                                              "accepted": {
+                                                "type": "boolean"
+                                              }
+                                            },
+                                            "required": [
+                                              "accepted"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        }
+                                      },
+                                      "description": "Accepted"
+                                    }
+                                  },
+                                  "type": "object",
+                                  "properties": {
+                                    "200": {
+                                      "default": {
+                                        "content": {
+                                          "application/json": {
+                                            "schema": {
+                                              "type": "object",
+                                              "properties": {
+                                                "accepted": {
+                                                  "type": "boolean"
+                                                }
+                                              },
+                                              "required": [
+                                                "accepted"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          }
+                                        },
+                                        "description": "Accepted"
+                                      },
+                                      "type": "object",
+                                      "properties": {
+                                        "content": {
+                                          "default": {
+                                            "application/json": {
+                                              "schema": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "accepted": {
+                                                    "type": "boolean"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "accepted"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            }
+                                          },
+                                          "type": "object",
+                                          "properties": {
+                                            "application/json": {
+                                              "default": {
+                                                "schema": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "accepted": {
+                                                      "type": "boolean"
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "accepted"
+                                                  ],
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "type": "object",
+                                              "properties": {
+                                                "schema": {
+                                                  "default": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "accepted": {
+                                                        "type": "boolean"
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "accepted"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  },
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "type": {
+                                                      "default": "object",
+                                                      "type": "string"
+                                                    },
+                                                    "properties": {
+                                                      "default": {
+                                                        "accepted": {
+                                                          "type": "boolean"
+                                                        }
+                                                      },
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "accepted": {
+                                                          "default": {
+                                                            "type": "boolean"
+                                                          },
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "type": {
+                                                              "default": "boolean",
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "type"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "accepted"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    },
+                                                    "required": {
+                                                      "default": [
+                                                        "accepted"
+                                                      ],
+                                                      "type": "array",
+                                                      "minItems": 1,
+                                                      "maxItems": 1,
+                                                      "prefixItems": [
+                                                        {
+                                                          "default": "accepted",
+                                                          "type": "string"
+                                                        }
+                                                      ],
+                                                      "items": {
+                                                        "anyOf": [
+                                                          {
+                                                            "default": "accepted",
+                                                            "type": "string"
+                                                          }
+                                                        ]
+                                                      }
+                                                    },
+                                                    "additionalProperties": {
+                                                      "default": false,
+                                                      "type": "boolean"
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "type",
+                                                    "properties",
+                                                    "required",
+                                                    "additionalProperties"
+                                                  ],
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "required": [
+                                                "schema"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "required": [
+                                            "application/json"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "description": {
+                                          "default": "Accepted",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "content",
+                                        "description"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "200"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "requestBody": {
+                                  "default": {
+                                    "content": {
+                                      "application/json": {
+                                        "schema": {
+                                          "type": "object",
+                                          "properties": {
+                                            "id": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "id"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "required": true
+                                  },
+                                  "type": "object",
+                                  "properties": {
+                                    "content": {
+                                      "default": {
+                                        "application/json": {
+                                          "schema": {
+                                            "type": "object",
+                                            "properties": {
+                                              "id": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "id"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        }
+                                      },
+                                      "type": "object",
+                                      "properties": {
+                                        "application/json": {
+                                          "default": {
+                                            "schema": {
+                                              "type": "object",
+                                              "properties": {
+                                                "id": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "required": [
+                                                "id"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "type": "object",
+                                          "properties": {
+                                            "schema": {
+                                              "default": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "id": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "id"
+                                                ],
+                                                "additionalProperties": false
+                                              },
+                                              "type": "object",
+                                              "properties": {
+                                                "type": {
+                                                  "default": "object",
+                                                  "type": "string"
+                                                },
+                                                "properties": {
+                                                  "default": {
+                                                    "id": {
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "id": {
+                                                      "default": {
+                                                        "type": "string"
+                                                      },
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "type": {
+                                                          "default": "string",
+                                                          "type": "string"
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "type"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "id"
+                                                  ],
+                                                  "additionalProperties": false
+                                                },
+                                                "required": {
+                                                  "default": [
+                                                    "id"
+                                                  ],
+                                                  "type": "array",
+                                                  "minItems": 1,
+                                                  "maxItems": 1,
+                                                  "prefixItems": [
+                                                    {
+                                                      "default": "id",
+                                                      "type": "string"
+                                                    }
+                                                  ],
+                                                  "items": {
+                                                    "anyOf": [
+                                                      {
+                                                        "default": "id",
+                                                        "type": "string"
+                                                      }
+                                                    ]
+                                                  }
+                                                },
+                                                "additionalProperties": {
+                                                  "default": false,
+                                                  "type": "boolean"
+                                                }
+                                              },
+                                              "required": [
+                                                "type",
+                                                "properties",
+                                                "required",
+                                                "additionalProperties"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "required": [
+                                            "schema"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "required": [
+                                        "application/json"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "required": {
+                                      "default": true,
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "content",
+                                    "required"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "operationId",
+                                "responses",
+                                "requestBody"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "post"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "/create": {
+                          "default": {
+                            "post": {
+                              "operationId": "createOrder",
+                              "responses": {
+                                "200": {
+                                  "content": {
+                                    "application/json": {
+                                      "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "description": "Accepted"
+                                }
+                              }
+                            }
+                          },
+                          "type": "object",
+                          "properties": {
+                            "post": {
+                              "default": {
+                                "operationId": "createOrder",
+                                "responses": {
+                                  "200": {
+                                    "content": {
+                                      "application/json": {
+                                        "schema": {
+                                          "type": "object",
+                                          "properties": {
+                                            "id": {
+                                              "type": "string"
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "description": "Accepted"
+                                  }
+                                }
+                              },
+                              "type": "object",
+                              "properties": {
+                                "operationId": {
+                                  "default": "createOrder",
+                                  "type": "string"
+                                },
+                                "responses": {
+                                  "default": {
+                                    "200": {
+                                      "content": {
+                                        "application/json": {
+                                          "schema": {
+                                            "type": "object",
+                                            "properties": {
+                                              "id": {
+                                                "type": "string"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "description": "Accepted"
+                                    }
+                                  },
+                                  "type": "object",
+                                  "properties": {
+                                    "200": {
+                                      "default": {
+                                        "content": {
+                                          "application/json": {
+                                            "schema": {
+                                              "type": "object",
+                                              "properties": {
+                                                "id": {
+                                                  "type": "string"
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
+                                        "description": "Accepted"
+                                      },
+                                      "type": "object",
+                                      "properties": {
+                                        "content": {
+                                          "default": {
+                                            "application/json": {
+                                              "schema": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "id": {
+                                                    "type": "string"
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
+                                          "type": "object",
+                                          "properties": {
+                                            "application/json": {
+                                              "default": {
+                                                "schema": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "id": {
+                                                      "type": "string"
+                                                    }
+                                                  }
+                                                }
+                                              },
+                                              "type": "object",
+                                              "properties": {
+                                                "schema": {
+                                                  "default": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "id": {
+                                                        "type": "string"
+                                                      }
+                                                    }
+                                                  },
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "type": {
+                                                      "default": "object",
+                                                      "type": "string"
+                                                    },
+                                                    "properties": {
+                                                      "default": {
+                                                        "id": {
+                                                          "type": "string"
+                                                        }
+                                                      },
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "id": {
+                                                          "default": {
+                                                            "type": "string"
+                                                          },
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "type": {
+                                                              "default": "string",
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "type"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "id"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "type",
+                                                    "properties"
+                                                  ],
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "required": [
+                                                "schema"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "required": [
+                                            "application/json"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "description": {
+                                          "default": "Accepted",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "content",
+                                        "description"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "200"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "operationId",
+                                "responses"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "post"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "/fetch",
+                        "/create"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "openapi",
+                    "info",
+                    "paths"
+                  ],
+                  "additionalProperties": false
+                },
+                "consumers": {
+                  "default": [
+                    {
+                      "id": "warehouse",
+                      "needs": [
+                        {
+                          "op": "POST /fetch",
+                          "status": 200,
+                          "media": "application/json",
+                          "pointer": "/accepted",
+                          "type": "boolean",
+                          "required": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "case": "create"
+                        },
+                        {
+                          "case": "fetch",
+                          "fromCase": "create",
+                          "output": "/id",
+                          "input": "/id"
+                        }
+                      ]
+                    }
+                  ],
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "prefixItems": [
+                    {
+                      "default": {
+                        "id": "warehouse",
+                        "needs": [
+                          {
+                            "op": "POST /fetch",
+                            "status": 200,
+                            "media": "application/json",
+                            "pointer": "/accepted",
+                            "type": "boolean",
+                            "required": true
+                          }
+                        ],
+                        "steps": [
+                          {
+                            "case": "create"
+                          },
+                          {
+                            "case": "fetch",
+                            "fromCase": "create",
+                            "output": "/id",
+                            "input": "/id"
+                          }
+                        ]
+                      },
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "default": "warehouse",
+                          "type": "string"
+                        },
+                        "needs": {
+                          "default": [
+                            {
+                              "op": "POST /fetch",
+                              "status": 200,
+                              "media": "application/json",
+                              "pointer": "/accepted",
+                              "type": "boolean",
+                              "required": true
+                            }
+                          ],
+                          "type": "array",
+                          "minItems": 1,
+                          "maxItems": 1,
+                          "prefixItems": [
+                            {
+                              "default": {
+                                "op": "POST /fetch",
+                                "status": 200,
+                                "media": "application/json",
+                                "pointer": "/accepted",
+                                "type": "boolean",
+                                "required": true
+                              },
+                              "type": "object",
+                              "properties": {
+                                "op": {
+                                  "default": "POST /fetch",
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "default": 200,
+                                  "type": "integer"
+                                },
+                                "media": {
+                                  "default": "application/json",
+                                  "type": "string"
+                                },
+                                "pointer": {
+                                  "default": "/accepted",
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "default": "boolean",
+                                  "type": "string"
+                                },
+                                "required": {
+                                  "default": true,
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "op",
+                                "status",
+                                "media",
+                                "pointer",
+                                "type",
+                                "required"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ],
+                          "items": {
+                            "anyOf": [
+                              {
+                                "default": {
+                                  "op": "POST /fetch",
+                                  "status": 200,
+                                  "media": "application/json",
+                                  "pointer": "/accepted",
+                                  "type": "boolean",
+                                  "required": true
+                                },
+                                "type": "object",
+                                "properties": {
+                                  "op": {
+                                    "default": "POST /fetch",
+                                    "type": "string"
+                                  },
+                                  "status": {
+                                    "default": 200,
+                                    "type": "integer"
+                                  },
+                                  "media": {
+                                    "default": "application/json",
+                                    "type": "string"
+                                  },
+                                  "pointer": {
+                                    "default": "/accepted",
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "default": "boolean",
+                                    "type": "string"
+                                  },
+                                  "required": {
+                                    "default": true,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "op",
+                                  "status",
+                                  "media",
+                                  "pointer",
+                                  "type",
+                                  "required"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        },
+                        "steps": {
+                          "default": [
+                            {
+                              "case": "create"
+                            },
+                            {
+                              "case": "fetch",
+                              "fromCase": "create",
+                              "output": "/id",
+                              "input": "/id"
+                            }
+                          ],
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 2,
+                          "prefixItems": [
+                            {
+                              "default": {
+                                "case": "create"
+                              },
+                              "type": "object",
+                              "properties": {
+                                "case": {
+                                  "default": "create",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "case"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "default": {
+                                "case": "fetch",
+                                "fromCase": "create",
+                                "output": "/id",
+                                "input": "/id"
+                              },
+                              "type": "object",
+                              "properties": {
+                                "case": {
+                                  "default": "fetch",
+                                  "type": "string"
+                                },
+                                "fromCase": {
+                                  "default": "create",
+                                  "type": "string"
+                                },
+                                "output": {
+                                  "default": "/id",
+                                  "type": "string"
+                                },
+                                "input": {
+                                  "default": "/id",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "case",
+                                "fromCase",
+                                "output",
+                                "input"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ],
+                          "items": {
+                            "anyOf": [
+                              {
+                                "default": {
+                                  "case": "create"
+                                },
+                                "type": "object",
+                                "properties": {
+                                  "case": {
+                                    "default": "create",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "case"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "default": {
+                                  "case": "fetch",
+                                  "fromCase": "create",
+                                  "output": "/id",
+                                  "input": "/id"
+                                },
+                                "type": "object",
+                                "properties": {
+                                  "case": {
+                                    "default": "fetch",
+                                    "type": "string"
+                                  },
+                                  "fromCase": {
+                                    "default": "create",
+                                    "type": "string"
+                                  },
+                                  "output": {
+                                    "default": "/id",
+                                    "type": "string"
+                                  },
+                                  "input": {
+                                    "default": "/id",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "case",
+                                  "fromCase",
+                                  "output",
+                                  "input"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "needs",
+                        "steps"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ],
+                  "items": {
+                    "anyOf": [
+                      {
+                        "default": {
+                          "id": "warehouse",
+                          "needs": [
+                            {
+                              "op": "POST /fetch",
+                              "status": 200,
+                              "media": "application/json",
+                              "pointer": "/accepted",
+                              "type": "boolean",
+                              "required": true
+                            }
+                          ],
+                          "steps": [
+                            {
+                              "case": "create"
+                            },
+                            {
+                              "case": "fetch",
+                              "fromCase": "create",
+                              "output": "/id",
+                              "input": "/id"
+                            }
+                          ]
+                        },
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "default": "warehouse",
+                            "type": "string"
+                          },
+                          "needs": {
+                            "default": [
+                              {
+                                "op": "POST /fetch",
+                                "status": 200,
+                                "media": "application/json",
+                                "pointer": "/accepted",
+                                "type": "boolean",
+                                "required": true
+                              }
+                            ],
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 1,
+                            "prefixItems": [
+                              {
+                                "default": {
+                                  "op": "POST /fetch",
+                                  "status": 200,
+                                  "media": "application/json",
+                                  "pointer": "/accepted",
+                                  "type": "boolean",
+                                  "required": true
+                                },
+                                "type": "object",
+                                "properties": {
+                                  "op": {
+                                    "default": "POST /fetch",
+                                    "type": "string"
+                                  },
+                                  "status": {
+                                    "default": 200,
+                                    "type": "integer"
+                                  },
+                                  "media": {
+                                    "default": "application/json",
+                                    "type": "string"
+                                  },
+                                  "pointer": {
+                                    "default": "/accepted",
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "default": "boolean",
+                                    "type": "string"
+                                  },
+                                  "required": {
+                                    "default": true,
+                                    "type": "boolean"
+                                  }
+                                },
+                                "required": [
+                                  "op",
+                                  "status",
+                                  "media",
+                                  "pointer",
+                                  "type",
+                                  "required"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ],
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "default": {
+                                    "op": "POST /fetch",
+                                    "status": 200,
+                                    "media": "application/json",
+                                    "pointer": "/accepted",
+                                    "type": "boolean",
+                                    "required": true
+                                  },
+                                  "type": "object",
+                                  "properties": {
+                                    "op": {
+                                      "default": "POST /fetch",
+                                      "type": "string"
+                                    },
+                                    "status": {
+                                      "default": 200,
+                                      "type": "integer"
+                                    },
+                                    "media": {
+                                      "default": "application/json",
+                                      "type": "string"
+                                    },
+                                    "pointer": {
+                                      "default": "/accepted",
+                                      "type": "string"
+                                    },
+                                    "type": {
+                                      "default": "boolean",
+                                      "type": "string"
+                                    },
+                                    "required": {
+                                      "default": true,
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "op",
+                                    "status",
+                                    "media",
+                                    "pointer",
+                                    "type",
+                                    "required"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          },
+                          "steps": {
+                            "default": [
+                              {
+                                "case": "create"
+                              },
+                              {
+                                "case": "fetch",
+                                "fromCase": "create",
+                                "output": "/id",
+                                "input": "/id"
+                              }
+                            ],
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "prefixItems": [
+                              {
+                                "default": {
+                                  "case": "create"
+                                },
+                                "type": "object",
+                                "properties": {
+                                  "case": {
+                                    "default": "create",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "case"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "default": {
+                                  "case": "fetch",
+                                  "fromCase": "create",
+                                  "output": "/id",
+                                  "input": "/id"
+                                },
+                                "type": "object",
+                                "properties": {
+                                  "case": {
+                                    "default": "fetch",
+                                    "type": "string"
+                                  },
+                                  "fromCase": {
+                                    "default": "create",
+                                    "type": "string"
+                                  },
+                                  "output": {
+                                    "default": "/id",
+                                    "type": "string"
+                                  },
+                                  "input": {
+                                    "default": "/id",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "case",
+                                  "fromCase",
+                                  "output",
+                                  "input"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ],
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "default": {
+                                    "case": "create"
+                                  },
+                                  "type": "object",
+                                  "properties": {
+                                    "case": {
+                                      "default": "create",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "case"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "default": {
+                                    "case": "fetch",
+                                    "fromCase": "create",
+                                    "output": "/id",
+                                    "input": "/id"
+                                  },
+                                  "type": "object",
+                                  "properties": {
+                                    "case": {
+                                      "default": "fetch",
+                                      "type": "string"
+                                    },
+                                    "fromCase": {
+                                      "default": "create",
+                                      "type": "string"
+                                    },
+                                    "output": {
+                                      "default": "/id",
+                                      "type": "string"
+                                    },
+                                    "input": {
+                                      "default": "/id",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "case",
+                                    "fromCase",
+                                    "output",
+                                    "input"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "needs",
+                          "steps"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "cases": {
+                  "default": [
+                    {
+                      "id": "create",
+                      "request": {
+                        "op": "POST /create"
+                      },
+                      "response": {
+                        "op": "POST /create",
+                        "status": 200,
+                        "media": "application/json",
+                        "body": {
+                          "id": "T1"
+                        }
+                      }
+                    },
+                    {
+                      "id": "fetch",
+                      "request": {
+                        "op": "POST /fetch",
+                        "media": "application/json",
+                        "body": {
+                          "id": "T1"
+                        }
+                      }
+                    }
+                  ],
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "prefixItems": [
+                    {
+                      "default": {
+                        "id": "create",
+                        "request": {
+                          "op": "POST /create"
+                        },
+                        "response": {
+                          "op": "POST /create",
+                          "status": 200,
+                          "media": "application/json",
+                          "body": {
+                            "id": "T1"
+                          }
+                        }
+                      },
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "default": "create",
+                          "type": "string"
+                        },
+                        "request": {
+                          "default": {
+                            "op": "POST /create"
+                          },
+                          "type": "object",
+                          "properties": {
+                            "op": {
+                              "default": "POST /create",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "op"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "response": {
+                          "default": {
+                            "op": "POST /create",
+                            "status": 200,
+                            "media": "application/json",
+                            "body": {
+                              "id": "T1"
+                            }
+                          },
+                          "type": "object",
+                          "properties": {
+                            "op": {
+                              "default": "POST /create",
+                              "type": "string"
+                            },
+                            "status": {
+                              "default": 200,
+                              "type": "integer"
+                            },
+                            "media": {
+                              "default": "application/json",
+                              "type": "string"
+                            },
+                            "body": {
+                              "default": {
+                                "id": "T1"
+                              },
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "default": "T1",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "op",
+                            "status",
+                            "media",
+                            "body"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "request",
+                        "response"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "default": {
+                        "id": "fetch",
+                        "request": {
+                          "op": "POST /fetch",
+                          "media": "application/json",
+                          "body": {
+                            "id": "T1"
+                          }
+                        }
+                      },
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "default": "fetch",
+                          "type": "string"
+                        },
+                        "request": {
+                          "default": {
+                            "op": "POST /fetch",
+                            "media": "application/json",
+                            "body": {
+                              "id": "T1"
+                            }
+                          },
+                          "type": "object",
+                          "properties": {
+                            "op": {
+                              "default": "POST /fetch",
+                              "type": "string"
+                            },
+                            "media": {
+                              "default": "application/json",
+                              "type": "string"
+                            },
+                            "body": {
+                              "default": {
+                                "id": "T1"
+                              },
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "default": "T1",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "op",
+                            "media",
+                            "body"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "request"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ],
+                  "items": {
+                    "anyOf": [
+                      {
+                        "default": {
+                          "id": "create",
+                          "request": {
+                            "op": "POST /create"
+                          },
+                          "response": {
+                            "op": "POST /create",
+                            "status": 200,
+                            "media": "application/json",
+                            "body": {
+                              "id": "T1"
+                            }
+                          }
+                        },
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "default": "create",
+                            "type": "string"
+                          },
+                          "request": {
+                            "default": {
+                              "op": "POST /create"
+                            },
+                            "type": "object",
+                            "properties": {
+                              "op": {
+                                "default": "POST /create",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "op"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "response": {
+                            "default": {
+                              "op": "POST /create",
+                              "status": 200,
+                              "media": "application/json",
+                              "body": {
+                                "id": "T1"
+                              }
+                            },
+                            "type": "object",
+                            "properties": {
+                              "op": {
+                                "default": "POST /create",
+                                "type": "string"
+                              },
+                              "status": {
+                                "default": 200,
+                                "type": "integer"
+                              },
+                              "media": {
+                                "default": "application/json",
+                                "type": "string"
+                              },
+                              "body": {
+                                "default": {
+                                  "id": "T1"
+                                },
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "default": "T1",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "op",
+                              "status",
+                              "media",
+                              "body"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "request",
+                          "response"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "default": {
+                          "id": "fetch",
+                          "request": {
+                            "op": "POST /fetch",
+                            "media": "application/json",
+                            "body": {
+                              "id": "T1"
+                            }
+                          }
+                        },
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "default": "fetch",
+                            "type": "string"
+                          },
+                          "request": {
+                            "default": {
+                              "op": "POST /fetch",
+                              "media": "application/json",
+                              "body": {
+                                "id": "T1"
+                              }
+                            },
+                            "type": "object",
+                            "properties": {
+                              "op": {
+                                "default": "POST /fetch",
+                                "type": "string"
+                              },
+                              "media": {
+                                "default": "application/json",
+                                "type": "string"
+                              },
+                              "body": {
+                                "default": {
+                                  "id": "T1"
+                                },
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "default": "T1",
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "id"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "op",
+                              "media",
+                              "body"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "request"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "api",
+                "consumers",
+                "cases"
+              ],
+              "additionalProperties": false,
+              "title": "Guided example",
+              "allOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "api": {
+                      "type": "object",
+                      "required": [
+                        "openapi",
+                        "info",
+                        "paths"
+                      ],
+                      "properties": {
+                        "openapi": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "info": {
+                          "type": "object",
+                          "required": [
+                            "title",
+                            "version"
+                          ],
+                          "properties": {
+                            "title": {
+                              "type": "string",
+                              "maxLength": 256
+                            },
+                            "version": {
+                              "type": "string",
+                              "maxLength": 256
+                            }
+                          }
+                        },
+                        "paths": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "object"
+                          },
+                          "maxProperties": 500
+                        },
+                        "components": {
+                          "type": "object"
+                        },
+                        "security": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "maxItems": 500,
+                              "minItems": 0
+                            },
+                            "maxProperties": 500
+                          },
+                          "maxItems": 500,
+                          "minItems": 0
+                        },
+                        "jsonSchemaDialect": {
+                          "type": "string",
+                          "maxLength": 256
+                        }
+                      },
+                      "description": "Inline OpenAPI JSON, 3.0 or 3.1."
+                    },
+                    "consumers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "needs": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "op": {
+                                  "type": "string",
+                                  "maxLength": 256,
+                                  "pattern": "^(GET|HEAD|POST|PATCH|PUT|DELETE|OPTIONS|TRACE) /[^?#\\s]*$"
+                                },
+                                "status": {
+                                  "type": "integer",
+                                  "minimum": 100,
+                                  "maximum": 599
+                                },
+                                "media": {
+                                  "type": "string",
+                                  "maxLength": 256
+                                },
+                                "pointer": {
+                                  "type": "string",
+                                  "maxLength": 256,
+                                  "pattern": "^(/([^~]|~[01])*)?$"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "integer",
+                                    "number",
+                                    "null",
+                                    "boolean",
+                                    "string",
+                                    "array",
+                                    "object"
+                                  ]
+                                },
+                                "required": {
+                                  "type": "boolean"
+                                },
+                                "enum": {
+                                  "type": "array",
+                                  "items": {},
+                                  "maxItems": 100,
+                                  "minItems": 1
+                                },
+                                "acceptUnknown": {
+                                  "type": "boolean"
+                                },
+                                "knownFields": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 256
+                                  },
+                                  "maxItems": 500,
+                                  "minItems": 0
+                                },
+                                "acceptedStatuses": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "minimum": 100,
+                                    "maximum": 599
+                                  },
+                                  "maxItems": 500,
+                                  "minItems": 0
+                                },
+                                "grants": {
+                                  "type": "object",
+                                  "additionalProperties": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "maxLength": 256
+                                    },
+                                    "maxItems": 500,
+                                    "minItems": 0
+                                  },
+                                  "maxProperties": 500
+                                },
+                                "requestIds": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 256,
+                                    "minLength": 1,
+                                    "pattern": "^[A-Za-z0-9._:-]+$"
+                                  },
+                                  "maxItems": 500,
+                                  "minItems": 0
+                                }
+                              },
+                              "required": [
+                                "op",
+                                "status",
+                                "media",
+                                "pointer",
+                                "type",
+                                "required"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "maxItems": 250,
+                            "minItems": 1
+                          },
+                          "steps": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "case": {
+                                  "type": "string",
+                                  "maxLength": 256,
+                                  "minLength": 1,
+                                  "pattern": "^[A-Za-z0-9._:-]+$"
+                                },
+                                "fromCase": {
+                                  "type": "string",
+                                  "maxLength": 256,
+                                  "minLength": 1,
+                                  "pattern": "^[A-Za-z0-9._:-]+$"
+                                },
+                                "output": {
+                                  "type": "string",
+                                  "maxLength": 256,
+                                  "pattern": "^(/([^~]|~[01])*)?$"
+                                },
+                                "input": {
+                                  "type": "string",
+                                  "maxLength": 256,
+                                  "pattern": "^(/([^~]|~[01])*)?$"
+                                }
+                              },
+                              "required": [
+                                "case"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "maxItems": 500,
+                            "minItems": 0
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "needs"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 100,
+                      "minItems": 1,
+                      "description": "Opaque client IDs and required response projections."
+                    },
+                    "cases": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "request": {
+                            "type": "object",
+                            "properties": {
+                              "op": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "pattern": "^(GET|HEAD|POST|PATCH|PUT|DELETE|OPTIONS|TRACE) /[^?#\\s]*$"
+                              },
+                              "pathValues": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "string",
+                                  "maxLength": 256
+                                },
+                                "maxProperties": 500
+                              },
+                              "query": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 2048
+                                  },
+                                  "maxItems": 2,
+                                  "minItems": 2
+                                },
+                                "maxItems": 500,
+                                "minItems": 0
+                              },
+                              "headers": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 2048
+                                  },
+                                  "maxItems": 2,
+                                  "minItems": 2
+                                },
+                                "maxItems": 500,
+                                "minItems": 0
+                              },
+                              "media": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "body": {}
+                            },
+                            "required": [
+                              "op"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "response": {
+                            "type": "object",
+                            "properties": {
+                              "op": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "pattern": "^(GET|HEAD|POST|PATCH|PUT|DELETE|OPTIONS|TRACE) /[^?#\\s]*$"
+                              },
+                              "status": {
+                                "type": "integer",
+                                "minimum": 100,
+                                "maximum": 599
+                              },
+                              "headers": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "maxLength": 2048
+                                  },
+                                  "maxItems": 2,
+                                  "minItems": 2
+                                },
+                                "maxItems": 500,
+                                "minItems": 0
+                              },
+                              "media": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "body": {}
+                            },
+                            "required": [
+                              "op",
+                              "status"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "boundaries": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 256,
+                              "minLength": 1,
+                              "pattern": "^[A-Za-z0-9._:-]+$"
+                            },
+                            "maxItems": 500,
+                            "minItems": 0
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "request"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 500,
+                      "minItems": 1,
+                      "description": "Paired client examples with stable case IDs."
+                    },
+                    "policy": {
+                      "type": "object",
+                      "properties": {
+                        "exceptions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "pattern": "^[A-Za-z0-9._:-]+$"
+                              },
+                              "code": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "pattern": "^[A-Za-z0-9._:-]+$"
+                              },
+                              "op": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "consumer": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "pointer": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "pattern": "^(/([^~]|~[01])*)?$"
+                              },
+                              "justification": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "op",
+                              "consumer",
+                              "pointer",
+                              "justification"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 50,
+                          "minItems": 0
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "description": "Scoped exceptions with justification. Unknown checks cannot be waived."
+                    }
+                  },
+                  "required": [
+                    "api",
+                    "consumers",
+                    "cases"
+                  ],
+                  "additionalProperties": false,
+                  "examples": [
+                    {
+                      "api": {
+                        "openapi": "3.1.1",
+                        "info": {
+                          "title": "Orders",
+                          "version": "1"
+                        },
+                        "paths": {
+                          "/fetch": {
+                            "post": {
+                              "operationId": "submitOrder",
+                              "responses": {
+                                "200": {
+                                  "content": {
+                                    "application/json": {
+                                      "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                          "accepted": {
+                                            "type": "boolean"
+                                          }
+                                        },
+                                        "required": [
+                                          "accepted"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    }
+                                  },
+                                  "description": "Accepted"
+                                }
+                              },
+                              "requestBody": {
+                                "content": {
+                                  "application/json": {
+                                    "schema": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "id"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": true
+                              }
+                            }
+                          },
+                          "/create": {
+                            "post": {
+                              "operationId": "createOrder",
+                              "responses": {
+                                "200": {
+                                  "content": {
+                                    "application/json": {
+                                      "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "description": "Accepted"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "consumers": [
+                        {
+                          "id": "warehouse",
+                          "needs": [
+                            {
+                              "op": "POST /fetch",
+                              "status": 200,
+                              "media": "application/json",
+                              "pointer": "/accepted",
+                              "type": "boolean",
+                              "required": true
+                            }
+                          ],
+                          "steps": [
+                            {
+                              "case": "create"
+                            },
+                            {
+                              "case": "fetch",
+                              "fromCase": "create",
+                              "output": "/id",
+                              "input": "/id"
+                            }
+                          ]
+                        }
+                      ],
+                      "cases": [
+                        {
+                          "id": "create",
+                          "request": {
+                            "op": "POST /create"
+                          },
+                          "response": {
+                            "op": "POST /create",
+                            "status": 200,
+                            "media": "application/json",
+                            "body": {
+                              "id": "T1"
+                            }
+                          }
+                        },
+                        {
+                          "id": "fetch",
+                          "request": {
+                            "op": "POST /fetch",
+                            "media": "application/json",
+                            "body": {
+                              "id": "T1"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "api": {
+                  "type": "object",
+                  "required": [
+                    "openapi",
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "openapi": {
+                      "type": "string",
+                      "maxLength": 256
+                    },
+                    "info": {
+                      "type": "object",
+                      "required": [
+                        "title",
+                        "version"
+                      ],
+                      "properties": {
+                        "title": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "version": {
+                          "type": "string",
+                          "maxLength": 256
+                        }
+                      }
+                    },
+                    "paths": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object"
+                      },
+                      "maxProperties": 500
+                    },
+                    "components": {
+                      "type": "object"
+                    },
+                    "security": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "maxItems": 500,
+                          "minItems": 0
+                        },
+                        "maxProperties": 500
+                      },
+                      "maxItems": 500,
+                      "minItems": 0
+                    },
+                    "jsonSchemaDialect": {
+                      "type": "string",
+                      "maxLength": 256
+                    }
+                  },
+                  "description": "Inline OpenAPI JSON, 3.0 or 3.1."
+                },
+                "consumers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 256,
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9._:-]+$"
+                      },
+                      "needs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "op": {
+                              "type": "string",
+                              "maxLength": 256,
+                              "pattern": "^(GET|HEAD|POST|PATCH|PUT|DELETE|OPTIONS|TRACE) /[^?#\\s]*$"
+                            },
+                            "status": {
+                              "type": "integer",
+                              "minimum": 100,
+                              "maximum": 599
+                            },
+                            "media": {
+                              "type": "string",
+                              "maxLength": 256
+                            },
+                            "pointer": {
+                              "type": "string",
+                              "maxLength": 256,
+                              "pattern": "^(/([^~]|~[01])*)?$"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "integer",
+                                "number",
+                                "null",
+                                "boolean",
+                                "string",
+                                "array",
+                                "object"
+                              ]
+                            },
+                            "required": {
+                              "type": "boolean"
+                            },
+                            "enum": {
+                              "type": "array",
+                              "items": {},
+                              "maxItems": 100,
+                              "minItems": 1
+                            },
+                            "acceptUnknown": {
+                              "type": "boolean"
+                            },
+                            "knownFields": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "maxItems": 500,
+                              "minItems": 0
+                            },
+                            "acceptedStatuses": {
+                              "type": "array",
+                              "items": {
+                                "type": "integer",
+                                "minimum": 100,
+                                "maximum": 599
+                              },
+                              "maxItems": 500,
+                              "minItems": 0
+                            },
+                            "grants": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "maxLength": 256
+                                },
+                                "maxItems": 500,
+                                "minItems": 0
+                              },
+                              "maxProperties": 500
+                            },
+                            "requestIds": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "pattern": "^[A-Za-z0-9._:-]+$"
+                              },
+                              "maxItems": 500,
+                              "minItems": 0
+                            }
+                          },
+                          "required": [
+                            "op",
+                            "status",
+                            "media",
+                            "pointer",
+                            "type",
+                            "required"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 250,
+                        "minItems": 1
+                      },
+                      "steps": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "case": {
+                              "type": "string",
+                              "maxLength": 256,
+                              "minLength": 1,
+                              "pattern": "^[A-Za-z0-9._:-]+$"
+                            },
+                            "fromCase": {
+                              "type": "string",
+                              "maxLength": 256,
+                              "minLength": 1,
+                              "pattern": "^[A-Za-z0-9._:-]+$"
+                            },
+                            "output": {
+                              "type": "string",
+                              "maxLength": 256,
+                              "pattern": "^(/([^~]|~[01])*)?$"
+                            },
+                            "input": {
+                              "type": "string",
+                              "maxLength": 256,
+                              "pattern": "^(/([^~]|~[01])*)?$"
+                            }
+                          },
+                          "required": [
+                            "case"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 500,
+                        "minItems": 0
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "needs"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 100,
+                  "minItems": 1,
+                  "description": "Opaque client IDs and required response projections."
+                },
+                "cases": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 256,
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9._:-]+$"
+                      },
+                      "request": {
+                        "type": "object",
+                        "properties": {
+                          "op": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "pattern": "^(GET|HEAD|POST|PATCH|PUT|DELETE|OPTIONS|TRACE) /[^?#\\s]*$"
+                          },
+                          "pathValues": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string",
+                              "maxLength": 256
+                            },
+                            "maxProperties": 500
+                          },
+                          "query": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 2048
+                              },
+                              "maxItems": 2,
+                              "minItems": 2
+                            },
+                            "maxItems": 500,
+                            "minItems": 0
+                          },
+                          "headers": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 2048
+                              },
+                              "maxItems": 2,
+                              "minItems": 2
+                            },
+                            "maxItems": 500,
+                            "minItems": 0
+                          },
+                          "media": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "body": {}
+                        },
+                        "required": [
+                          "op"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "response": {
+                        "type": "object",
+                        "properties": {
+                          "op": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "pattern": "^(GET|HEAD|POST|PATCH|PUT|DELETE|OPTIONS|TRACE) /[^?#\\s]*$"
+                          },
+                          "status": {
+                            "type": "integer",
+                            "minimum": 100,
+                            "maximum": 599
+                          },
+                          "headers": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 2048
+                              },
+                              "maxItems": 2,
+                              "minItems": 2
+                            },
+                            "maxItems": 500,
+                            "minItems": 0
+                          },
+                          "media": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "body": {}
+                        },
+                        "required": [
+                          "op",
+                          "status"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "boundaries": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 256,
+                          "minLength": 1,
+                          "pattern": "^[A-Za-z0-9._:-]+$"
+                        },
+                        "maxItems": 500,
+                        "minItems": 0
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "request"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 500,
+                  "minItems": 1,
+                  "description": "Paired client examples with stable case IDs."
+                },
+                "policy": {
+                  "type": "object",
+                  "properties": {
+                    "exceptions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "code": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "op": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "consumer": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "pointer": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "pattern": "^(/([^~]|~[01])*)?$"
+                          },
+                          "justification": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "code",
+                          "op",
+                          "consumer",
+                          "pointer",
+                          "justification"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 50,
+                      "minItems": 0
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "description": "Scoped exceptions with justification. Unknown checks cannot be waived."
+                }
+              },
+              "required": [
+                "api",
+                "consumers",
+                "cases"
+              ],
+              "additionalProperties": false,
+              "examples": [
+                {
+                  "api": {
+                    "openapi": "3.1.1",
+                    "info": {
+                      "title": "Orders",
+                      "version": "1"
+                    },
+                    "paths": {
+                      "/fetch": {
+                        "post": {
+                          "operationId": "submitOrder",
+                          "responses": {
+                            "200": {
+                              "content": {
+                                "application/json": {
+                                  "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                      "accepted": {
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "accepted"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "description": "Accepted"
+                            }
+                          },
+                          "requestBody": {
+                            "content": {
+                              "application/json": {
+                                "schema": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": true
+                          }
+                        }
+                      },
+                      "/create": {
+                        "post": {
+                          "operationId": "createOrder",
+                          "responses": {
+                            "200": {
+                              "content": {
+                                "application/json": {
+                                  "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "description": "Accepted"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "consumers": [
+                    {
+                      "id": "warehouse",
+                      "needs": [
+                        {
+                          "op": "POST /fetch",
+                          "status": 200,
+                          "media": "application/json",
+                          "pointer": "/accepted",
+                          "type": "boolean",
+                          "required": true
+                        }
+                      ],
+                      "steps": [
+                        {
+                          "case": "create"
+                        },
+                        {
+                          "case": "fetch",
+                          "fromCase": "create",
+                          "output": "/id",
+                          "input": "/id"
+                        }
+                      ]
+                    }
+                  ],
+                  "cases": [
+                    {
+                      "id": "create",
+                      "request": {
+                        "op": "POST /create"
+                      },
+                      "response": {
+                        "op": "POST /create",
+                        "status": 200,
+                        "media": "application/json",
+                        "body": {
+                          "id": "T1"
+                        }
+                      }
+                    },
+                    {
+                      "id": "fetch",
+                      "request": {
+                        "op": "POST /fetch",
+                        "media": "application/json",
+                        "body": {
+                          "id": "T1"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "title": "Commercial input"
+            }
+          ],
+          "default": {
+            "api": {
+              "openapi": "3.1.1",
+              "info": {
+                "title": "Orders",
+                "version": "1"
+              },
+              "paths": {
+                "/fetch": {
+                  "post": {
+                    "operationId": "submitOrder",
+                    "responses": {
+                      "200": {
+                        "content": {
+                          "application/json": {
+                            "schema": {
+                              "type": "object",
+                              "properties": {
+                                "accepted": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "accepted"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "description": "Accepted"
+                      }
+                    },
+                    "requestBody": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": true
+                    }
+                  }
+                },
+                "/create": {
+                  "post": {
+                    "operationId": "createOrder",
+                    "responses": {
+                      "200": {
+                        "content": {
+                          "application/json": {
+                            "schema": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "description": "Accepted"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "consumers": [
+              {
+                "id": "warehouse",
+                "needs": [
+                  {
+                    "op": "POST /fetch",
+                    "status": 200,
+                    "media": "application/json",
+                    "pointer": "/accepted",
+                    "type": "boolean",
+                    "required": true
+                  }
+                ],
+                "steps": [
+                  {
+                    "case": "create"
+                  },
+                  {
+                    "case": "fetch",
+                    "fromCase": "create",
+                    "output": "/id",
+                    "input": "/id"
+                  }
+                ]
+              }
+            ],
+            "cases": [
+              {
+                "id": "create",
+                "request": {
+                  "op": "POST /create"
+                },
+                "response": {
+                  "op": "POST /create",
+                  "status": 200,
+                  "media": "application/json",
+                  "body": {
+                    "id": "T1"
+                  }
+                }
+              },
+              {
+                "id": "fetch",
+                "request": {
+                  "op": "POST /fetch",
+                  "media": "application/json",
+                  "body": {
+                    "id": "T1"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "example": {
+          "api": {
+            "openapi": "3.1.1",
+            "info": {
+              "title": "Orders",
+              "version": "1"
+            },
+            "paths": {
+              "/fetch": {
+                "post": {
+                  "operationId": "submitOrder",
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "type": "object",
+                            "properties": {
+                              "accepted": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "accepted"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "description": "Accepted"
+                    }
+                  },
+                  "requestBody": {
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": true
+                  }
+                }
+              },
+              "/create": {
+                "post": {
+                  "operationId": "createOrder",
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "description": "Accepted"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "consumers": [
+            {
+              "id": "warehouse",
+              "needs": [
+                {
+                  "op": "POST /fetch",
+                  "status": 200,
+                  "media": "application/json",
+                  "pointer": "/accepted",
+                  "type": "boolean",
+                  "required": true
+                }
+              ],
+              "steps": [
+                {
+                  "case": "create"
+                },
+                {
+                  "case": "fetch",
+                  "fromCase": "create",
+                  "output": "/id",
+                  "input": "/id"
+                }
+              ]
+            }
+          ],
+          "cases": [
+            {
+              "id": "create",
+              "request": {
+                "op": "POST /create"
+              },
+              "response": {
+                "op": "POST /create",
+                "status": 200,
+                "media": "application/json",
+                "body": {
+                  "id": "T1"
+                }
+              }
+            },
+            {
+              "id": "fetch",
+              "request": {
+                "op": "POST /fetch",
+                "media": "application/json",
+                "body": {
+                  "id": "T1"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "ruleset": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "scope": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "block",
+                  "inconclusive",
+                  "review",
+                  "clear_within_scope"
+                ]
+              },
+              "coverage": {
+                "type": "object"
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "level",
+                    "action",
+                    "evidence"
+                  ]
+                },
+                "maxItems": 250,
+                "minItems": 0
+              },
+              "counts": {
+                "type": "object"
+              },
+              "impacted": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9._:-]+$"
+                },
+                "maxItems": 500,
+                "minItems": 0
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 10000,
+                "minItems": 0
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 500,
+                "minItems": 0
+              },
+              "truncated": {
+                "type": "boolean"
+              },
+              "details": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "version",
+              "ruleset",
+              "scope",
+              "decision",
+              "coverage",
+              "findings",
+              "counts",
+              "impacted",
+              "actions",
+              "limitations",
+              "truncated",
+              "details"
+            ],
+            "additionalProperties": false
+          },
+          "example": {
+            "version": "1.0.0-beta.1",
+            "ruleset": "compat-1",
+            "scope": "assess_integration_readiness",
+            "decision": "inconclusive",
+            "coverage": {
+              "apiOperations": 2,
+              "consumersDeclared": 1,
+              "consumersChecked": 1,
+              "dependencies": 1,
+              "unproved": 0,
+              "steps": 2
+            },
+            "findings": [
+              {
+                "code": "flow.conditional",
+                "action": "Resolve this prerequisite before downstream steps.",
+                "case": "fetch",
+                "consumer": "warehouse",
+                "level": "unknown",
+                "evidence": "insufficient"
+              }
+            ],
+            "counts": {
+              "block": 0,
+              "unknown": 1,
+              "review": 0,
+              "info": 0
+            },
+            "impacted": [],
+            "details": {
+              "dependencies": [
+                {
+                  "op": "POST /fetch",
+                  "consumer": "warehouse",
+                  "pointer": "/accepted",
+                  "status": 200,
+                  "media": "application/json",
+                  "result": "included",
+                  "expected": "boolean",
+                  "required": true
+                }
+              ],
+              "flows": [
+                {
+                  "client": "warehouse",
+                  "steps": [
+                    {
+                      "case": "create",
+                      "result": "valid"
+                    },
+                    {
+                      "case": "fetch",
+                      "result": "conditional"
+                    }
+                  ],
+                  "blockedAt": "fetch"
+                }
+              ]
+            },
+            "limitations": [
+              "flow.conditional"
+            ],
+            "truncated": false,
+            "actions": [
+              "Resolve this prerequisite before downstream steps."
+            ],
+            "markdown": "# Assess Integration Readiness\n\n**Decision** inconclusive\n\nAffected clients: none demonstrated.\n\n## Evidence coverage\n\n- apiOperations = 2\n- consumersDeclared = 1\n- consumersChecked = 1\n- dependencies = 1\n- unproved = 0\n- steps = 2\n\n## Findings and next steps\n\n- unknown · flow.conditional · insufficient · warehouse · fetch — Resolve this prerequisite before downstream steps.\n\nSupplied evidence only. No live calls. Check coverage and unsupported paths before rollout."
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "API integration readiness and blocking issues"
+}

@@ -1,0 +1,499 @@
+{
+  "operationId": "find_official_series",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "required": [
+                "sources"
+              ]
+            },
+            {
+              "required": [
+                "acquire"
+              ]
+            }
+          ],
+          "description": "Match units, frequency and source definitions before comparing series.",
+          "properties": {
+            "acquire": {
+              "description": "Explicit permitted connectors only. Limits apply before any network call.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "countries": {
+                    "items": {
+                      "maxLength": 3,
+                      "minLength": 1,
+                      "pattern": "^[A-Z]{3}$",
+                      "type": "string"
+                    },
+                    "maxItems": 4,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "doi": {
+                    "maxLength": 150,
+                    "minLength": 1,
+                    "pattern": "^10\\.[0-9]{4,9}/[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "end": {
+                    "maximum": 2100,
+                    "minimum": 1960,
+                    "type": "integer"
+                  },
+                  "kind": {
+                    "enum": [
+                      "series"
+                    ],
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "query": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "start": {
+                    "maximum": 2100,
+                    "minimum": 1960,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              "maxItems": 2,
+              "minItems": 1,
+              "type": "array"
+            },
+            "as_of": {
+              "description": "Evidence cutoff in UTC. Dates after this day are excluded.",
+              "format": "date",
+              "maxLength": 10,
+              "minLength": 1,
+              "type": "string"
+            },
+            "query": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "sources": {
+              "description": "Authorized nonconfidential records. Supplied facts remain unverified.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "authority": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "body": {
+                    "maxLength": 80000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "country": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "doi": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "facts": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "field": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "locator": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "period": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "region": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "subject": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "tolerance": {
+                          "maxLength": 24,
+                          "minLength": 1,
+                          "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                          "type": "string"
+                        },
+                        "unit": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "value": {
+                          "maxLength": 512,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "subject",
+                        "field",
+                        "value",
+                        "locator"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 40,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "family": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "html": {
+                    "maxLength": 80000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "journal": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "jurisdiction": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "observed": {
+                    "format": "date",
+                    "maxLength": 10,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "offer": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "base": {
+                        "maxLength": 24,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                        "type": "string"
+                      },
+                      "currency": {
+                        "maxLength": 4,
+                        "minLength": 1,
+                        "pattern": "^([A-Z]{3}|USDC)$",
+                        "type": "string"
+                      },
+                      "fees": {
+                        "maxLength": 24,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                        "type": "string"
+                      },
+                      "included": {
+                        "maximum": 100000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "market": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "overage": {
+                        "maxLength": 24,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                        "type": "string"
+                      },
+                      "period": {
+                        "enum": [
+                          "month",
+                          "year"
+                        ],
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "product": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "product",
+                      "currency",
+                      "market",
+                      "period",
+                      "base",
+                      "included",
+                      "overage"
+                    ],
+                    "type": "object"
+                  },
+                  "organization": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "pdf": {
+                    "maxLength": 150000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "population": {
+                    "maximum": 20000000000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "published": {
+                    "format": "date",
+                    "maxLength": 10,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "series": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "status": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "title": {
+                    "maxLength": 300,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "url": {
+                    "maxLength": 1024,
+                    "minLength": 1,
+                    "pattern": "^https://",
+                    "type": "string"
+                  },
+                  "year": {
+                    "maximum": 2200,
+                    "minimum": 1800,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              },
+              "maxItems": 20,
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "as_of",
+            "query"
+          ],
+          "type": "object"
+        },
+        "example": {
+          "as_of": "2026-12-26",
+          "query": "population",
+          "sources": [
+            {
+              "country": "SVN",
+              "family": "WDI",
+              "id": "SVN2023",
+              "observed": "2023-12-31",
+              "population": 2120461,
+              "published": "2026-12-16",
+              "series": "SP.POP.TOTL",
+              "year": 2023
+            }
+          ]
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "accounting": {
+                "type": "object"
+              },
+              "as_of": {
+                "type": "string"
+              },
+              "contradictions": {
+                "type": "array"
+              },
+              "coverage": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              },
+              "missing": {
+                "type": "array"
+              },
+              "operation": {
+                "type": "string"
+              },
+              "result": {
+                "anyOf": [
+                  {
+                    "type": "array"
+                  },
+                  {
+                    "type": "object"
+                  }
+                ]
+              },
+              "sources": {
+                "type": "array"
+              },
+              "status": {
+                "enum": [
+                  "complete",
+                  "partial",
+                  "insufficient"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              },
+              "uncertainty": {
+                "type": "array"
+              },
+              "version": {
+                "const": "1.0.0-beta.1"
+              }
+            },
+            "required": [
+              "operation",
+              "version",
+              "status",
+              "as_of",
+              "summary",
+              "markdown",
+              "result",
+              "coverage",
+              "accounting",
+              "sources",
+              "missing",
+              "uncertainty",
+              "contradictions"
+            ],
+            "type": "object"
+          },
+          "example": {
+            "accounting": {
+              "bytes": 0,
+              "deduplicated": 0,
+              "hits": 0,
+              "requests": 0,
+              "reserved_micro_usd": 0,
+              "searches": 0
+            },
+            "as_of": "2026-12-26",
+            "contradictions": [],
+            "coverage": {
+              "answered": 1,
+              "basis": "source eligibility, not verification",
+              "required": 1
+            },
+            "markdown": "# Axivor Research Intelligence\nfind_official_series · 1.0.0-beta.1 · complete · 2026-12-26\n\nFind official series — complete. 1 eligible record, 0 conflicts.\n\nCoverage 1 / 1\n\n## Result\n\n- {\"frequency\": \"annual\", \"series\": \"SP.POP.TOTL\", \"source\": \"SVN2023\", \"unit\": \"people\"}\n\n## Sources\n\n- {\"attribution\": \"Caller supplied, not independently retrieved\", \"hash\": \"5249b6f40a1dbacb357dff4cab138da0ad6544fcbe11e9897bdd9e910d8d5b5c\", \"id\": \"SVN2023\", \"observed\": \"2023-12-31\", \"origin\": \"supplied\", \"published\": \"2026-12-16\", \"reference\": null, \"retrieved\": null, \"role\": \"record\"}\n\n## Contradictions\n\n\n## Missing\n\n\n## Uncertainty\n\n- \"Supplied records and identities are unverified.\"\n- \"Independent corroboration unavailable.\"\n\n## Accounting\n\n- {\"bytes\": 0, \"deduplicated\": 0, \"hits\": 0, \"requests\": 0, \"reserved_micro_usd\": 0, \"searches\": 0}",
+            "missing": [],
+            "operation": "find_official_series",
+            "result": [
+              {
+                "frequency": "annual",
+                "series": "SP.POP.TOTL",
+                "source": "SVN2023",
+                "unit": "people"
+              }
+            ],
+            "sources": [
+              {
+                "attribution": "Caller supplied, not independently retrieved",
+                "hash": "5249b6f40a1dbacb357dff4cab138da0ad6544fcbe11e9897bdd9e910d8d5b5c",
+                "id": "SVN2023",
+                "observed": "2023-12-31",
+                "origin": "supplied",
+                "published": "2026-12-16",
+                "reference": null,
+                "retrieved": null,
+                "role": "record"
+              }
+            ],
+            "status": "complete",
+            "summary": "Find official series — complete. 1 eligible record, 0 conflicts.",
+            "uncertainty": [
+              "Supplied records and identities are unverified.",
+              "Independent corroboration unavailable."
+            ],
+            "version": "1.0.0-beta.1"
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "price": {
+      "amount": "0.005",
+      "currency": "USD",
+      "mode": "fixed"
+    },
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ]
+  },
+  "description": "Find the World Bank population indicator"
+}

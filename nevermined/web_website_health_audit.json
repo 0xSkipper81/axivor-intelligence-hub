@@ -1,0 +1,830 @@
+{
+  "operationId": "web_website_health_audit",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "additionalProperties": false,
+          "examples": [
+            {
+              "options": {
+                "agents": [
+                  "samplebot"
+                ],
+                "as_of": "2024-03-01",
+                "dates": {
+                  "a": {
+                    "response": {
+                      "body": "complete",
+                      "date": [
+                        "Fri, 01 Mar 2024 00:00:00 GMT"
+                      ],
+                      "evidence": "ea",
+                      "modified": [
+                        "Fri, 01 Mar 2024 00:00:00 GMT"
+                      ],
+                      "state": "complete"
+                    },
+                    "sitemap": {
+                      "evidence": "es",
+                      "lastmod": [
+                        "2024-03-01T00:00:00Z"
+                      ],
+                      "state": "complete"
+                    }
+                  }
+                },
+                "dns": {
+                  "authorized": true,
+                  "evidence": "ed",
+                  "scope": "shop",
+                  "sets": {
+                    "a": {
+                      "answers": [
+                        "present"
+                      ],
+                      "state": "complete"
+                    },
+                    "aaaa": {
+                      "answers": [
+                        "present"
+                      ],
+                      "state": "complete"
+                    },
+                    "dmarc": {
+                      "answers": [
+                        "v=DMARC1; p=reject"
+                      ],
+                      "state": "complete"
+                    },
+                    "mx": {
+                      "answers": [
+                        "0 mx"
+                      ],
+                      "state": "complete"
+                    },
+                    "spf": {
+                      "answers": [
+                        "v=spf1 -all"
+                      ],
+                      "state": "complete"
+                    }
+                  }
+                },
+                "observations": {
+                  "a": {
+                    "evidence": "ea",
+                    "headers": {
+                      "pairs": [
+                        [
+                          "cache-control",
+                          "max-age=120"
+                        ],
+                        [
+                          "content-type",
+                          "text/html"
+                        ],
+                        [
+                          "content-encoding",
+                          "gzip"
+                        ],
+                        [
+                          "strict-transport-security",
+                          "max-age=500"
+                        ],
+                        [
+                          "content-security-policy",
+                          "Example"
+                        ],
+                        [
+                          "x-content-type-options",
+                          "nosniff"
+                        ],
+                        [
+                          "referrer-policy",
+                          "same-origin"
+                        ],
+                        [
+                          "x-frame-options",
+                          "deny"
+                        ]
+                      ],
+                      "state": "complete"
+                    },
+                    "scheme": "https",
+                    "size": 100,
+                    "timing": {
+                      "first_byte_ms": 2100,
+                      "state": "observed",
+                      "total_ms": 3100
+                    },
+                    "tls": {
+                      "chain_valid": true,
+                      "days_remaining": 100,
+                      "hostname_match": true,
+                      "protocol": "1.3",
+                      "state": "observed"
+                    }
+                  }
+                },
+                "reference": {
+                  "id": "org",
+                  "identity": "https://audit.test/a",
+                  "name": "Example",
+                  "url": "https://audit.test/a"
+                }
+              },
+              "sample": {
+                "pages": {
+                  "a": {
+                    "html": "<html lang=\"en\"><head><title>Home</title><link rel=\"canonical\" href=\"/a\"><meta name=\"description\" content=\"Info\"><meta property=\"og:title\" content=\"Home\"><meta property=\"og:description\" content=\"Info\"><meta property=\"og:image\" content=\"https://audit.test/a\"><meta property=\"og:url\" content=\"https://audit.test/a\"><meta property=\"twitter:card\" content=\"summary\"><meta property=\"twitter:title\" content=\"Home\"><meta property=\"twitter:description\" content=\"Info\"><meta property=\"twitter:image\" content=\"https://audit.test/a\"></head><body><h1>Home</h1><script type=\"application/ld+json\">[{\"@type\": \"Organization\", \"name\": \"Example\", \"@id\": \"https://audit.test/a\", \"url\": \"https://audit.test/a\"}, {\"@type\": \"Product\", \"name\": \"Example\", \"sku\": \"Item\", \"datePublished\": \"2024-02-29\", \"dateModified\": \"2024-03-01T00:00:00Z\", \"offers\": {\"@type\": \"Offer\", \"price\": \"19.90\", \"priceCurrency\": \"EUR\", \"availability\": \"InStock\"}}]</script></body></html>",
+                    "location": null,
+                    "path": "/a"
+                  },
+                  "r": {
+                    "html": "User-agent: *\nAllow: /",
+                    "location": null,
+                    "path": "/r"
+                  },
+                  "s": {
+                    "html": "<urlset><url><loc>https://audit.test/a</loc></url></urlset>",
+                    "location": null,
+                    "path": "/s"
+                  }
+                },
+                "request": {
+                  "budget": {
+                    "bytes": 65536,
+                    "fetch": 16,
+                    "resolve": 16
+                  },
+                  "checks": [
+                    "status"
+                  ],
+                  "resolver": {
+                    "a": "allow",
+                    "r": "allow",
+                    "s": "allow"
+                  },
+                  "scope": "shop",
+                  "targets": [
+                    "a",
+                    "r",
+                    "s"
+                  ],
+                  "transport": {
+                    "a": {
+                      "bytes": 939,
+                      "evidence": "ea",
+                      "facts": {
+                        "status": 200
+                      }
+                    },
+                    "r": {
+                      "bytes": 22,
+                      "evidence": "er",
+                      "facts": {
+                        "status": 200
+                      }
+                    },
+                    "s": {
+                      "bytes": 59,
+                      "evidence": "es",
+                      "facts": {
+                        "status": 200
+                      }
+                    }
+                  },
+                  "origin": "https://audit.test"
+                },
+                "robots": "r",
+                "root": "a",
+                "sitemap": "s"
+              },
+              "version": 1
+            }
+          ],
+          "properties": {
+            "options": {
+              "additionalProperties": false,
+              "properties": {
+                "agents": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 5,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "as_of": {
+                  "type": "string"
+                },
+                "dates": {
+                  "type": "object"
+                },
+                "dns": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
+                "observations": {
+                  "type": "object"
+                },
+                "reference": {
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "agents",
+                "reference",
+                "observations",
+                "dns",
+                "as_of",
+                "dates"
+              ],
+              "type": "object"
+            },
+            "sample": {
+              "additionalProperties": false,
+              "properties": {
+                "pages": {
+                  "additionalProperties": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "html": {
+                        "type": "string"
+                      },
+                      "location": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "path": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string",
+                        "maxLength": 2048,
+                        "description": "Absolute page URL matching path. Used to infer one site origin."
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "html",
+                      "location"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "object"
+                },
+                "request": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "budget": {
+                      "type": "object"
+                    },
+                    "checks": {
+                      "const": [
+                        "status"
+                      ]
+                    },
+                    "resolver": {
+                      "type": "object"
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "targets": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 16,
+                      "type": "array"
+                    },
+                    "transport": {
+                      "type": "object"
+                    },
+                    "origin": {
+                      "type": "string",
+                      "maxLength": 2048,
+                      "description": "Optional HTTP(S) site origin such as https://axivor.eu. Exact scheme, host and effective port. Offline only."
+                    }
+                  },
+                  "required": [
+                    "scope",
+                    "targets",
+                    "checks",
+                    "resolver",
+                    "transport",
+                    "budget"
+                  ],
+                  "type": "object"
+                },
+                "robots": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "root": {
+                  "type": "string"
+                },
+                "sitemap": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "root",
+                "pages",
+                "request",
+                "robots",
+                "sitemap"
+              ],
+              "type": "object"
+            },
+            "version": {
+              "const": 1
+            },
+            "synthetic_demo": {
+              "type": "boolean",
+              "description": "Set true only for a synthetic demonstration. Default false."
+            }
+          },
+          "required": [
+            "version",
+            "sample",
+            "options"
+          ],
+          "type": "object"
+        },
+        "example": {
+          "version": 1,
+          "sample": {
+            "root": "a",
+            "pages": {
+              "a": {
+                "path": "/a",
+                "html": "<html lang=\"en\"><head><title>Home</title><link rel=\"canonical\" href=\"/a\"><meta name=\"description\" content=\"Info\"><meta property=\"og:title\" content=\"Home\"><meta property=\"og:description\" content=\"Info\"><meta property=\"og:image\" content=\"https://audit.test/a\"><meta property=\"og:url\" content=\"https://audit.test/a\"><meta property=\"twitter:card\" content=\"summary\"><meta property=\"twitter:title\" content=\"Home\"><meta property=\"twitter:description\" content=\"Info\"><meta property=\"twitter:image\" content=\"https://audit.test/a\"></head><body><h1>Home</h1><script type=\"application/ld+json\">[{\"@type\": \"Organization\", \"name\": \"Example\", \"@id\": \"https://audit.test/a\", \"url\": \"https://audit.test/a\"}, {\"@type\": \"Product\", \"name\": \"Example\", \"sku\": \"Item\", \"datePublished\": \"2024-02-29\", \"dateModified\": \"2024-03-01T00:00:00Z\", \"offers\": {\"@type\": \"Offer\", \"price\": \"19.90\", \"priceCurrency\": \"EUR\", \"availability\": \"InStock\"}}]</script></body></html>",
+                "location": null
+              },
+              "r": {
+                "path": "/r",
+                "html": "User-agent: *\nAllow: /",
+                "location": null
+              },
+              "s": {
+                "path": "/s",
+                "html": "<urlset><url><loc>https://audit.test/a</loc></url></urlset>",
+                "location": null
+              }
+            },
+            "request": {
+              "scope": "shop",
+              "targets": [
+                "a",
+                "r",
+                "s"
+              ],
+              "checks": [
+                "status"
+              ],
+              "budget": {
+                "resolve": 16,
+                "fetch": 16,
+                "bytes": 65536
+              },
+              "resolver": {
+                "a": "allow",
+                "r": "allow",
+                "s": "allow"
+              },
+              "transport": {
+                "a": {
+                  "bytes": 939,
+                  "evidence": "ea",
+                  "facts": {
+                    "status": 200
+                  }
+                },
+                "r": {
+                  "bytes": 22,
+                  "evidence": "er",
+                  "facts": {
+                    "status": 200
+                  }
+                },
+                "s": {
+                  "bytes": 59,
+                  "evidence": "es",
+                  "facts": {
+                    "status": 200
+                  }
+                }
+              },
+              "origin": "https://audit.test"
+            },
+            "robots": "r",
+            "sitemap": "s"
+          },
+          "options": {
+            "agents": [
+              "samplebot"
+            ],
+            "reference": {
+              "id": "org",
+              "name": "Example",
+              "identity": "https://audit.test/a",
+              "url": "https://audit.test/a"
+            },
+            "observations": {
+              "a": {
+                "evidence": "ea",
+                "scheme": "https",
+                "size": 100,
+                "headers": {
+                  "state": "complete",
+                  "pairs": [
+                    [
+                      "cache-control",
+                      "max-age=120"
+                    ],
+                    [
+                      "content-type",
+                      "text/html"
+                    ],
+                    [
+                      "content-encoding",
+                      "gzip"
+                    ],
+                    [
+                      "strict-transport-security",
+                      "max-age=500"
+                    ],
+                    [
+                      "content-security-policy",
+                      "Example"
+                    ],
+                    [
+                      "x-content-type-options",
+                      "nosniff"
+                    ],
+                    [
+                      "referrer-policy",
+                      "same-origin"
+                    ],
+                    [
+                      "x-frame-options",
+                      "deny"
+                    ]
+                  ]
+                },
+                "timing": {
+                  "state": "observed",
+                  "first_byte_ms": 1,
+                  "total_ms": 100
+                },
+                "tls": {
+                  "state": "observed",
+                  "protocol": "1.3",
+                  "chain_valid": true,
+                  "hostname_match": true,
+                  "days_remaining": 100
+                }
+              }
+            },
+            "dns": {
+              "scope": "shop",
+              "evidence": "ed",
+              "authorized": true,
+              "sets": {
+                "a": {
+                  "state": "complete",
+                  "answers": [
+                    "present"
+                  ]
+                },
+                "aaaa": {
+                  "state": "complete",
+                  "answers": [
+                    "present"
+                  ]
+                },
+                "mx": {
+                  "state": "complete",
+                  "answers": [
+                    "0 mx"
+                  ]
+                },
+                "spf": {
+                  "state": "complete",
+                  "answers": [
+                    "v=spf1 -all"
+                  ]
+                },
+                "dmarc": {
+                  "state": "complete",
+                  "answers": [
+                    "v=DMARC1; p=reject"
+                  ]
+                }
+              }
+            },
+            "as_of": "2024-03-01",
+            "dates": {
+              "a": {
+                "response": {
+                  "evidence": "ea",
+                  "body": "complete",
+                  "state": "complete",
+                  "date": [
+                    "Fri, 01 Mar 2024 00:00:00 GMT"
+                  ],
+                  "modified": [
+                    "Fri, 01 Mar 2024 00:00:00 GMT"
+                  ]
+                },
+                "sitemap": {
+                  "evidence": "es",
+                  "state": "complete",
+                  "lastmod": [
+                    "2024-03-01T00:00:00Z"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "additionalProperties": false,
+            "description": "Example result excerpt (selected fields only) {\"summary\":{\"unique\":2,\"byPriority\":{\"P1\":0,\"P2\":0,\"P3\":2,\"review\":0},\"byCoverage\":{\"complete\":2,\"partial\":0},\"returned\":2,\"omitted\":0},\"findings\":[{\"rule\":\"delivery\",\"priority\":\"P3\",\"observed\":[\"high\"],\"evidence\":[\"ea\"],\"action\":\"Check response size, timing, cache and compression settings.\"},{\"rule\":\"delivery\",\"priority\":\"P3\",\"observed\":[\"high\"],\"evidence\":[\"ea\"],\"action\":\"Check response size, timing, cache and compression settings.\"}]}",
+            "properties": {
+              "coverage": {
+                "type": "string"
+              },
+              "findings": {
+                "maxItems": 500,
+                "type": "array"
+              },
+              "markdown": {
+                "type": "string"
+              },
+              "private": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "scope": {
+                "type": "string"
+              },
+              "sections": {
+                "type": "object"
+              },
+              "summary": {
+                "type": "object"
+              },
+              "usage": {
+                "type": "object"
+              },
+              "version": {
+                "const": 1
+              },
+              "workflow": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "version",
+              "scope",
+              "usage",
+              "sections",
+              "summary",
+              "private",
+              "workflow",
+              "coverage",
+              "findings",
+              "markdown"
+            ],
+            "type": "object"
+          },
+          "example": {
+            "version": 1,
+            "workflow": "website_health_audit",
+            "scope": "shop",
+            "coverage": "complete",
+            "usage": {
+              "resolve": 3,
+              "fetch": 3,
+              "bytes": 1020
+            },
+            "sections": {
+              "APAI-019": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "APAI-020": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "APAI-021": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "APAI-024": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R01": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R02": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R04": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R05": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R06": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R07": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R08": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R09": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R10": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R11": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R12": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R13": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R14": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R18": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R19": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              }
+            },
+            "findings": [],
+            "summary": {
+              "unique": 0,
+              "byPriority": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "review": 0
+              },
+              "byCoverage": {
+                "complete": 0,
+                "partial": 0
+              },
+              "returned": 0,
+              "omitted": 0
+            },
+            "markdown": "# Audit `website_health_audit`\nScope `shop` · complete · 0 returned · 0 omitted\n\n## Coverage\n- `APAI-019` complete 1/1\n- `APAI-020` complete 1/1\n- `APAI-021` complete 1/1\n- `APAI-024` complete 1/1\n- `WEB-R01` complete 1/1\n- `WEB-R02` complete 1/1\n- `WEB-R04` complete 1/1\n- `WEB-R05` complete 1/1\n- `WEB-R06` complete 1/1\n- `WEB-R07` complete 1/1\n- `WEB-R08` complete 1/1\n- `WEB-R09` complete 1/1\n- `WEB-R10` complete 1/1\n- `WEB-R11` complete 1/1\n- `WEB-R12` complete 1/1\n- `WEB-R13` complete 1/1\n- `WEB-R14` complete 1/1\n- `WEB-R18` complete 1/1\n- `WEB-R19` complete 1/1\n\n## Checklist\n",
+            "private": null
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Website audit for SEO, accessibility and broken links"
+}

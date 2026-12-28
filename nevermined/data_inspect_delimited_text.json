@@ -1,0 +1,457 @@
+{
+  "operationId": "data_inspect_delimited_text",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "type": "object",
+          "examples": [
+            {
+              "datasets": {
+                "data": {
+                  "format": "csv",
+                  "text": "sku,name\nX,\"blue, large\"\nY\n"
+                }
+              },
+              "policy": {}
+            }
+          ],
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "contract": {
+                  "enum": [
+                    "adi.v1"
+                  ],
+                  "description": "Input contract version."
+                },
+                "scope": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "cutoff": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "extent": {
+                      "enum": [
+                        "sample",
+                        "full"
+                      ]
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Extract labels, cutoff and extent."
+                },
+                "datasets": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "format": {
+                          "enum": [
+                            "csv",
+                            "tsv"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "CSV, TSV, JSON or NDJSON text."
+                        },
+                        "delimiter": {
+                          "enum": [
+                            ",",
+                            ";",
+                            "\t",
+                            "|",
+                            "auto"
+                          ]
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          },
+                          "minItems": 0,
+                          "maxItems": 10000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "format"
+                      ],
+                      "oneOf": [
+                        {
+                          "properties": {
+                            "format": {
+                              "enum": [
+                                "records"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "rows"
+                          ],
+                          "not": {
+                            "required": [
+                              "text"
+                            ]
+                          }
+                        },
+                        {
+                          "properties": {
+                            "format": {
+                              "not": {
+                                "enum": [
+                                  "records"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "text"
+                          ],
+                          "not": {
+                            "required": [
+                              "rows"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "description": "Inline evidence by role."
+                },
+                "policy": {
+                  "type": "object",
+                  "properties": {
+                    "foldHeaders": {
+                      "type": "boolean"
+                    },
+                    "reserved": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "sentinels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Rules. Supply decimals as strings."
+                },
+                "report": {
+                  "type": "object",
+                  "properties": {
+                    "markdown": {
+                      "type": "boolean"
+                    },
+                    "maxFindings": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Finding cap and Markdown preference."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "datasets"
+              ],
+              "title": "General commercial input"
+            },
+            {
+              "title": "Guided synthetic example",
+              "type": "object",
+              "default": {
+                "datasets": {
+                  "data": {
+                    "format": "csv",
+                    "text": "sku,name\nX,\"blue, large\"\nY\n"
+                  }
+                },
+                "policy": {}
+              },
+              "properties": {
+                "datasets": {
+                  "type": "object",
+                  "default": {
+                    "data": {
+                      "format": "csv",
+                      "text": "sku,name\nX,\"blue, large\"\nY\n"
+                    }
+                  },
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "default": {
+                        "format": "csv",
+                        "text": "sku,name\nX,\"blue, large\"\nY\n"
+                      },
+                      "properties": {
+                        "format": {
+                          "type": "string",
+                          "default": "csv",
+                          "enum": [
+                            "csv"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "default": "sku,name\nX,\"blue, large\"\nY\n",
+                          "enum": [
+                            "sku,name\nX,\"blue, large\"\nY\n"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "format",
+                        "text"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ]
+                },
+                "policy": {
+                  "type": "object",
+                  "default": {},
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "datasets",
+                "policy"
+              ],
+              "enum": [
+                {
+                  "datasets": {
+                    "data": {
+                      "format": "csv",
+                      "text": "sku,name\nX,\"blue, large\"\nY\n"
+                    }
+                  },
+                  "policy": {}
+                }
+              ]
+            }
+          ]
+        },
+        "example": {
+          "datasets": {
+            "data": {
+              "format": "csv",
+              "text": "sku,name\nX,\"blue, large\"\nY\n"
+            }
+          },
+          "policy": {}
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "contract": {
+                "enum": [
+                  "adi.v1"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "decision": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "indeterminate",
+                  "profile",
+                  "preview"
+                ]
+              },
+              "coverage": {
+                "type": "object",
+                "description": "Checks performed and omissions."
+              },
+              "result": {
+                "type": "object",
+                "description": "Measurements, dispositions or preview."
+              },
+              "metrics": {
+                "type": "object",
+                "description": "Observed counts and denominators."
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "policyDigest": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "inputDigest": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "scope": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "operation",
+              "contract",
+              "version",
+              "decision",
+              "coverage",
+              "metrics",
+              "findings",
+              "result",
+              "policyDigest",
+              "inputDigest",
+              "scope"
+            ]
+          },
+          "example": {
+            "contract": "adi.v1",
+            "coverage": {
+              "checks": [
+                "inspect_delimited_text"
+              ],
+              "complete": false,
+              "skipped": [
+                "structural_errors"
+              ]
+            },
+            "decision": "fail",
+            "findings": [
+              {
+                "action": "Check delimiter and quoted fields",
+                "actual": 1,
+                "dataset": "data",
+                "expected": 2,
+                "line": 3,
+                "row": 2,
+                "rule": "width",
+                "severity": "error"
+              }
+            ],
+            "inputDigest": "a657f46cd776816a17d6d545994063a7afb58262cf043aa3fd18a4b78ab543d3",
+            "metrics": {
+              "affectedRows": 1,
+              "byDimension": {
+                "[\"width\",null,null]": 1
+              },
+              "byRule": {
+                "width": 1
+              },
+              "omitted": 0,
+              "violations": 1
+            },
+            "operation": "inspect_delimited_text",
+            "policyDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "result": {
+              "layouts": {
+                "data": {
+                  "delimiter": ",",
+                  "headers": [
+                    "sku",
+                    "name"
+                  ]
+                }
+              },
+              "records": {
+                "data": 1
+              }
+            },
+            "scope": {},
+            "version": "1.0.0-beta.1"
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+    }
+  },
+  "description": "CSV parsing and malformed rows"
+}

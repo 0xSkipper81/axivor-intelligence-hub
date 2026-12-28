@@ -1,0 +1,1453 @@
+{
+  "operationId": "data_preview_cleaning_plan",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "type": "object",
+          "examples": [
+            {
+              "datasets": {
+                "data": {
+                  "format": "records",
+                  "rows": [
+                    {
+                      "account": " A01 ",
+                      "region": "eu"
+                    },
+                    {
+                      "account": "A01",
+                      "region": "eu"
+                    },
+                    {
+                      "account": "B02",
+                      "region": "us"
+                    }
+                  ]
+                }
+              },
+              "policy": {
+                "key": [
+                  "account"
+                ],
+                "required": [
+                  "region"
+                ],
+                "steps": [
+                  {
+                    "op": "trim",
+                    "fields": [
+                      "account"
+                    ]
+                  },
+                  {
+                    "op": "upper",
+                    "fields": [
+                      "region"
+                    ]
+                  },
+                  {
+                    "op": "deduplicate",
+                    "key": [
+                      "account"
+                    ],
+                    "keep": "first"
+                  }
+                ],
+                "repeatCheck": true,
+                "includeRows": true
+              }
+            }
+          ],
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "contract": {
+                  "enum": [
+                    "adi.v1"
+                  ],
+                  "description": "Input contract version."
+                },
+                "scope": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "cutoff": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "extent": {
+                      "enum": [
+                        "sample",
+                        "full"
+                      ]
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Extract labels, cutoff and extent."
+                },
+                "datasets": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "format": {
+                          "enum": [
+                            "csv",
+                            "tsv",
+                            "records",
+                            "json",
+                            "ndjson"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "CSV, TSV, JSON or NDJSON text."
+                        },
+                        "delimiter": {
+                          "enum": [
+                            ",",
+                            ";",
+                            "\t",
+                            "|",
+                            "auto"
+                          ]
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          },
+                          "minItems": 0,
+                          "maxItems": 10000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "format"
+                      ],
+                      "oneOf": [
+                        {
+                          "properties": {
+                            "format": {
+                              "enum": [
+                                "records"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "rows"
+                          ],
+                          "not": {
+                            "required": [
+                              "text"
+                            ]
+                          }
+                        },
+                        {
+                          "properties": {
+                            "format": {
+                              "not": {
+                                "enum": [
+                                  "records"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "text"
+                          ],
+                          "not": {
+                            "required": [
+                              "rows"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "reference": {
+                      "type": "object",
+                      "properties": {
+                        "format": {
+                          "enum": [
+                            "csv",
+                            "tsv",
+                            "records",
+                            "json",
+                            "ndjson"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "CSV, TSV, JSON or NDJSON text."
+                        },
+                        "delimiter": {
+                          "enum": [
+                            ",",
+                            ";",
+                            "\t",
+                            "|",
+                            "auto"
+                          ]
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          },
+                          "minItems": 0,
+                          "maxItems": 10000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "format"
+                      ],
+                      "oneOf": [
+                        {
+                          "properties": {
+                            "format": {
+                              "enum": [
+                                "records"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "rows"
+                          ],
+                          "not": {
+                            "required": [
+                              "text"
+                            ]
+                          }
+                        },
+                        {
+                          "properties": {
+                            "format": {
+                              "not": {
+                                "enum": [
+                                  "records"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "text"
+                          ],
+                          "not": {
+                            "required": [
+                              "rows"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "description": "Inline evidence by role."
+                },
+                "policy": {
+                  "type": "object",
+                  "properties": {
+                    "exportSafety": {
+                      "type": "boolean"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "enum": [
+                              "string",
+                              "integer",
+                              "boolean",
+                              "decimal",
+                              "number",
+                              "date",
+                              "timestamp",
+                              "any"
+                            ]
+                          },
+                          "required": {
+                            "type": "boolean"
+                          },
+                          "nullable": {
+                            "type": "boolean"
+                          },
+                          "allowed": {
+                            "type": "array",
+                            "items": {},
+                            "minItems": 1,
+                            "maxItems": 64
+                          },
+                          "min": {
+                            "type": [
+                              "integer",
+                              "string"
+                            ]
+                          },
+                          "max": {
+                            "type": [
+                              "integer",
+                              "string"
+                            ]
+                          },
+                          "minLength": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 8192
+                          },
+                          "maxLength": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 8192
+                          },
+                          "precision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 38
+                          },
+                          "scale": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 12
+                          },
+                          "unit": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "severity": {
+                            "enum": [
+                              "warning",
+                              "error"
+                            ]
+                          },
+                          "unique": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "minProperties": 1
+                      },
+                      "maxProperties": 64,
+                      "minProperties": 1
+                    },
+                    "foldHeaders": {
+                      "type": "boolean"
+                    },
+                    "group": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "includeRows": {
+                      "type": "boolean"
+                    },
+                    "invariants": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "left": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "right": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "op": {
+                            "enum": [
+                              "eq",
+                              "ne",
+                              "lt",
+                              "le",
+                              "ge",
+                              "gt"
+                            ]
+                          },
+                          "numeric": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "left",
+                          "right",
+                          "op"
+                        ]
+                      },
+                      "minItems": 1,
+                      "maxItems": 64
+                    },
+                    "key": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "measures": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "minimumGroup": {
+                      "type": "integer",
+                      "minimum": 4,
+                      "maximum": 10000
+                    },
+                    "outliers": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "repeatCheck": {
+                      "type": "boolean"
+                    },
+                    "required": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "reserved": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "schema": {
+                      "type": [
+                        "object",
+                        "boolean"
+                      ]
+                    },
+                    "sentinels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "op": {
+                            "enum": [
+                              "trim",
+                              "lower",
+                              "upper",
+                              "nullify",
+                              "integer",
+                              "decimal",
+                              "deduplicate",
+                              "project",
+                              "merge"
+                            ]
+                          },
+                          "fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 128
+                            },
+                            "minItems": 1,
+                            "maxItems": 64,
+                            "uniqueItems": true
+                          },
+                          "values": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "maxLength": 128
+                            },
+                            "minItems": 1,
+                            "maxItems": 64
+                          },
+                          "key": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 128
+                            },
+                            "minItems": 1,
+                            "maxItems": 64,
+                            "uniqueItems": true
+                          },
+                          "order": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "keep": {
+                            "enum": [
+                              "first",
+                              "last",
+                              "min",
+                              "max"
+                            ]
+                          },
+                          "mapping": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 128
+                            },
+                            "maxProperties": 64,
+                            "minProperties": 1
+                          },
+                          "mode": {
+                            "enum": [
+                              "append",
+                              "left"
+                            ]
+                          },
+                          "conflict": {
+                            "enum": [
+                              "reject",
+                              "left",
+                              "right"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "op"
+                        ],
+                        "description": "Normalization requires fields, nullify also values. Deduplicate requires key and keep, min/max also order. Project requires mapping. Merge requires mode and left joins require key."
+                      },
+                      "minItems": 1,
+                      "maxItems": 16
+                    },
+                    "thresholds": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "maxProperties": 64,
+                      "minProperties": 1
+                    },
+                    "unitField": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "steps"
+                  ],
+                  "description": "Rules. Supply decimals as strings."
+                },
+                "report": {
+                  "type": "object",
+                  "properties": {
+                    "markdown": {
+                      "type": "boolean"
+                    },
+                    "maxFindings": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Finding cap and Markdown preference."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "datasets",
+                "policy"
+              ],
+              "title": "General commercial input"
+            },
+            {
+              "title": "Guided synthetic example",
+              "type": "object",
+              "default": {
+                "datasets": {
+                  "data": {
+                    "format": "records",
+                    "rows": [
+                      {
+                        "account": " A01 ",
+                        "region": "eu"
+                      },
+                      {
+                        "account": "A01",
+                        "region": "eu"
+                      },
+                      {
+                        "account": "B02",
+                        "region": "us"
+                      }
+                    ]
+                  }
+                },
+                "policy": {
+                  "key": [
+                    "account"
+                  ],
+                  "required": [
+                    "region"
+                  ],
+                  "steps": [
+                    {
+                      "op": "trim",
+                      "fields": [
+                        "account"
+                      ]
+                    },
+                    {
+                      "op": "upper",
+                      "fields": [
+                        "region"
+                      ]
+                    },
+                    {
+                      "op": "deduplicate",
+                      "key": [
+                        "account"
+                      ],
+                      "keep": "first"
+                    }
+                  ],
+                  "repeatCheck": true,
+                  "includeRows": true
+                }
+              },
+              "properties": {
+                "datasets": {
+                  "type": "object",
+                  "default": {
+                    "data": {
+                      "format": "records",
+                      "rows": [
+                        {
+                          "account": " A01 ",
+                          "region": "eu"
+                        },
+                        {
+                          "account": "A01",
+                          "region": "eu"
+                        },
+                        {
+                          "account": "B02",
+                          "region": "us"
+                        }
+                      ]
+                    }
+                  },
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "default": {
+                        "format": "records",
+                        "rows": [
+                          {
+                            "account": " A01 ",
+                            "region": "eu"
+                          },
+                          {
+                            "account": "A01",
+                            "region": "eu"
+                          },
+                          {
+                            "account": "B02",
+                            "region": "us"
+                          }
+                        ]
+                      },
+                      "properties": {
+                        "format": {
+                          "type": "string",
+                          "default": "records",
+                          "enum": [
+                            "records"
+                          ]
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "default": {
+                                  "account": " A01 ",
+                                  "region": "eu"
+                                },
+                                "properties": {
+                                  "account": {
+                                    "type": "string",
+                                    "default": " A01 ",
+                                    "enum": [
+                                      " A01 "
+                                    ]
+                                  },
+                                  "region": {
+                                    "type": "string",
+                                    "default": "eu",
+                                    "enum": [
+                                      "eu"
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "account",
+                                  "region"
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "default": {
+                                  "account": "A01",
+                                  "region": "eu"
+                                },
+                                "properties": {
+                                  "account": {
+                                    "type": "string",
+                                    "default": "A01",
+                                    "enum": [
+                                      "A01"
+                                    ]
+                                  },
+                                  "region": {
+                                    "type": "string",
+                                    "default": "eu",
+                                    "enum": [
+                                      "eu"
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "account",
+                                  "region"
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "default": {
+                                  "account": "B02",
+                                  "region": "us"
+                                },
+                                "properties": {
+                                  "account": {
+                                    "type": "string",
+                                    "default": "B02",
+                                    "enum": [
+                                      "B02"
+                                    ]
+                                  },
+                                  "region": {
+                                    "type": "string",
+                                    "default": "us",
+                                    "enum": [
+                                      "us"
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "account",
+                                  "region"
+                                ]
+                              }
+                            ]
+                          },
+                          "minItems": 3,
+                          "maxItems": 3,
+                          "default": [
+                            {
+                              "account": " A01 ",
+                              "region": "eu"
+                            },
+                            {
+                              "account": "A01",
+                              "region": "eu"
+                            },
+                            {
+                              "account": "B02",
+                              "region": "us"
+                            }
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "format",
+                        "rows"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ]
+                },
+                "policy": {
+                  "type": "object",
+                  "default": {
+                    "key": [
+                      "account"
+                    ],
+                    "required": [
+                      "region"
+                    ],
+                    "steps": [
+                      {
+                        "op": "trim",
+                        "fields": [
+                          "account"
+                        ]
+                      },
+                      {
+                        "op": "upper",
+                        "fields": [
+                          "region"
+                        ]
+                      },
+                      {
+                        "op": "deduplicate",
+                        "key": [
+                          "account"
+                        ],
+                        "keep": "first"
+                      }
+                    ],
+                    "repeatCheck": true,
+                    "includeRows": true
+                  },
+                  "properties": {
+                    "key": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "default": "account",
+                        "enum": [
+                          "account"
+                        ]
+                      },
+                      "minItems": 1,
+                      "maxItems": 1,
+                      "default": [
+                        "account"
+                      ]
+                    },
+                    "required": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "default": "region",
+                        "enum": [
+                          "region"
+                        ]
+                      },
+                      "minItems": 1,
+                      "maxItems": 1,
+                      "default": [
+                        "region"
+                      ]
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "default": {
+                              "op": "trim",
+                              "fields": [
+                                "account"
+                              ]
+                            },
+                            "properties": {
+                              "op": {
+                                "type": "string",
+                                "default": "trim",
+                                "enum": [
+                                  "trim"
+                                ]
+                              },
+                              "fields": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "default": "account",
+                                  "enum": [
+                                    "account"
+                                  ]
+                                },
+                                "minItems": 1,
+                                "maxItems": 1,
+                                "default": [
+                                  "account"
+                                ]
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "op",
+                              "fields"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "default": {
+                              "op": "upper",
+                              "fields": [
+                                "region"
+                              ]
+                            },
+                            "properties": {
+                              "op": {
+                                "type": "string",
+                                "default": "upper",
+                                "enum": [
+                                  "upper"
+                                ]
+                              },
+                              "fields": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "default": "region",
+                                  "enum": [
+                                    "region"
+                                  ]
+                                },
+                                "minItems": 1,
+                                "maxItems": 1,
+                                "default": [
+                                  "region"
+                                ]
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "op",
+                              "fields"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "default": {
+                              "op": "deduplicate",
+                              "key": [
+                                "account"
+                              ],
+                              "keep": "first"
+                            },
+                            "properties": {
+                              "op": {
+                                "type": "string",
+                                "default": "deduplicate",
+                                "enum": [
+                                  "deduplicate"
+                                ]
+                              },
+                              "key": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "default": "account",
+                                  "enum": [
+                                    "account"
+                                  ]
+                                },
+                                "minItems": 1,
+                                "maxItems": 1,
+                                "default": [
+                                  "account"
+                                ]
+                              },
+                              "keep": {
+                                "type": "string",
+                                "default": "first",
+                                "enum": [
+                                  "first"
+                                ]
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "op",
+                              "key",
+                              "keep"
+                            ]
+                          }
+                        ]
+                      },
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "default": [
+                        {
+                          "op": "trim",
+                          "fields": [
+                            "account"
+                          ]
+                        },
+                        {
+                          "op": "upper",
+                          "fields": [
+                            "region"
+                          ]
+                        },
+                        {
+                          "op": "deduplicate",
+                          "key": [
+                            "account"
+                          ],
+                          "keep": "first"
+                        }
+                      ]
+                    },
+                    "repeatCheck": {
+                      "type": "boolean",
+                      "default": true,
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "includeRows": {
+                      "type": "boolean",
+                      "default": true,
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "key",
+                    "required",
+                    "steps",
+                    "repeatCheck",
+                    "includeRows"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "datasets",
+                "policy"
+              ],
+              "enum": [
+                {
+                  "datasets": {
+                    "data": {
+                      "format": "records",
+                      "rows": [
+                        {
+                          "account": " A01 ",
+                          "region": "eu"
+                        },
+                        {
+                          "account": "A01",
+                          "region": "eu"
+                        },
+                        {
+                          "account": "B02",
+                          "region": "us"
+                        }
+                      ]
+                    }
+                  },
+                  "policy": {
+                    "key": [
+                      "account"
+                    ],
+                    "required": [
+                      "region"
+                    ],
+                    "steps": [
+                      {
+                        "op": "trim",
+                        "fields": [
+                          "account"
+                        ]
+                      },
+                      {
+                        "op": "upper",
+                        "fields": [
+                          "region"
+                        ]
+                      },
+                      {
+                        "op": "deduplicate",
+                        "key": [
+                          "account"
+                        ],
+                        "keep": "first"
+                      }
+                    ],
+                    "repeatCheck": true,
+                    "includeRows": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "example": {
+          "datasets": {
+            "data": {
+              "format": "records",
+              "rows": [
+                {
+                  "account": " A01 ",
+                  "region": "eu"
+                }
+              ]
+            }
+          },
+          "policy": {
+            "key": [
+              "account"
+            ],
+            "required": [
+              "region"
+            ],
+            "steps": [
+              {
+                "op": "trim",
+                "fields": [
+                  "account"
+                ]
+              }
+            ],
+            "repeatCheck": false,
+            "includeRows": false
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "contract": {
+                "enum": [
+                  "adi.v1"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "decision": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "indeterminate",
+                  "profile",
+                  "preview"
+                ]
+              },
+              "coverage": {
+                "type": "object",
+                "description": "Checks performed and omissions."
+              },
+              "result": {
+                "type": "object",
+                "description": "Measurements, dispositions or preview."
+              },
+              "metrics": {
+                "type": "object",
+                "description": "Observed counts and denominators."
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "policyDigest": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "inputDigest": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "scope": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "operation",
+              "contract",
+              "version",
+              "decision",
+              "coverage",
+              "metrics",
+              "findings",
+              "result",
+              "policyDigest",
+              "inputDigest",
+              "scope"
+            ]
+          },
+          "example": {
+            "contract": "adi.v1",
+            "coverage": {
+              "checks": [
+                "preview_cleaning_plan",
+                "revalidation"
+              ],
+              "complete": true,
+              "skipped": []
+            },
+            "decision": "preview",
+            "findings": [],
+            "inputDigest": "b2c898e4025c41937958ded99de41f9eb97100a9d8ac1a05a18944808284fe2d",
+            "markdown": "## Preview Cleaning Plan — preview\n\nViolations: 0 · affected rows: 0 · omitted findings: 0\n\nChecked: preview_cleaning_plan, revalidation\n\n**Records** {\"data\":1}\n\n**Steps** \\[{\"changed\":1,\"examples\":\\[{\"after\":{\"account\":\"A01\",\"region\":\"eu\"},\"before\":{\"account\":\" A01 \",\"region\":\"eu\"},\"lineage\":\\[1\\]}\\],\"excludedFields\":\\[\\],\"op\":\"trim\",\"removed\":\\[\\],\"removedExamples\":\\[\\]}\\]\n\n**Summary** {\"advisory\":0,\"blocking\":0,\"complete\":true}\n\n**Before** violations: 0\n\n**After** violations: 0\n\nReview samples and exclusions. No external records changed.",
+            "metrics": {
+              "affectedRows": 0,
+              "byDimension": {},
+              "byRule": {},
+              "omitted": 0,
+              "violations": 0
+            },
+            "operation": "preview_cleaning_plan",
+            "policyDigest": "bf41b667c18ca25cd055d74a6bf689afecdd93c59c8fb06cad1713a0a254fa89",
+            "result": {
+              "after": {
+                "coverage": {
+                  "checks": [
+                    "completeness",
+                    "keys"
+                  ],
+                  "complete": true,
+                  "skipped": []
+                },
+                "decision": "pass",
+                "findings": [],
+                "metrics": {
+                  "affectedRows": 0,
+                  "byDimension": {},
+                  "byRule": {},
+                  "omitted": 0,
+                  "violations": 0
+                },
+                "result": {
+                  "completeness": {
+                    "account": {
+                      "denominator": 1,
+                      "present": 1,
+                      "states": {
+                        "present": 1
+                      }
+                    },
+                    "region": {
+                      "denominator": 1,
+                      "present": 1,
+                      "states": {
+                        "present": 1
+                      }
+                    }
+                  },
+                  "keys": {
+                    "duplicateGroups": 0,
+                    "eligible": 1,
+                    "missing": 0
+                  }
+                }
+              },
+              "before": {
+                "coverage": {
+                  "checks": [
+                    "completeness",
+                    "keys"
+                  ],
+                  "complete": true,
+                  "skipped": []
+                },
+                "decision": "pass",
+                "findings": [],
+                "metrics": {
+                  "affectedRows": 0,
+                  "byDimension": {},
+                  "byRule": {},
+                  "omitted": 0,
+                  "violations": 0
+                },
+                "result": {
+                  "completeness": {
+                    "account": {
+                      "denominator": 1,
+                      "present": 1,
+                      "states": {
+                        "present": 1
+                      }
+                    },
+                    "region": {
+                      "denominator": 1,
+                      "present": 1,
+                      "states": {
+                        "present": 1
+                      }
+                    }
+                  },
+                  "keys": {
+                    "duplicateGroups": 0,
+                    "eligible": 1,
+                    "missing": 0
+                  }
+                }
+              },
+              "lineage": [
+                [
+                  1
+                ]
+              ],
+              "records": {
+                "data": 1
+              },
+              "steps": [
+                {
+                  "changed": 1,
+                  "examples": [
+                    {
+                      "after": {
+                        "account": "A01",
+                        "region": "eu"
+                      },
+                      "before": {
+                        "account": " A01 ",
+                        "region": "eu"
+                      },
+                      "lineage": [
+                        1
+                      ]
+                    }
+                  ],
+                  "excludedFields": [],
+                  "op": "trim",
+                  "removed": [],
+                  "removedExamples": []
+                }
+              ],
+              "summary": {
+                "advisory": 0,
+                "blocking": 0,
+                "complete": true
+              }
+            },
+            "scope": {},
+            "version": "1.0.0-beta.1"
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Data cleaning preview with before and after checks"
+}

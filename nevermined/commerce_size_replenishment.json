@@ -1,0 +1,602 @@
+{
+  "operationId": "commerce_size_replenishment",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "type": "object",
+          "description": "Model pack-constrained order quantities using position, review interval, lead time and buffer. No orders placed.",
+          "properties": {
+            "context": {
+              "type": "object",
+              "description": "Shared scope. Normalize units and dates before submitting.",
+              "properties": {
+                "currency": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$",
+                  "description": "Single uppercase currency code, no conversion."
+                },
+                "scale": {
+                  "type": "integer",
+                  "description": "Fractional digits per amount.",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "unit": {
+                  "type": "string",
+                  "description": "Common quantity unit after pack conversion.",
+                  "minLength": 1,
+                  "maxLength": 96,
+                  "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                },
+                "tax": {
+                  "type": "string",
+                  "enum": [
+                    "excluded"
+                  ],
+                  "description": "Supply amounts excluding tax."
+                },
+                "zone": {
+                  "type": "string",
+                  "enum": [
+                    "UTC"
+                  ],
+                  "description": "Dates aligned to UTC."
+                },
+                "start": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                  "description": "Inclusive first sales date."
+                },
+                "end": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                  "description": "Exclusive end of the sales period."
+                },
+                "as_of": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                  "description": "Exclusive evidence cutoff."
+                },
+                "return_days": {
+                  "type": "integer",
+                  "description": "Attribution days from each sale, including sale day.",
+                  "minimum": 1,
+                  "maximum": 366
+                }
+              },
+              "required": [
+                "currency",
+                "scale",
+                "unit",
+                "tax",
+                "zone",
+                "start",
+                "end",
+                "as_of",
+                "return_days"
+              ],
+              "additionalProperties": false
+            },
+            "stock": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "Period stock position. One record.",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "Stable item key.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "location": {
+                    "type": "string",
+                    "description": "Optional consistent stock location.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "opening": {
+                    "type": "integer",
+                    "description": "Opening units.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "received": {
+                    "type": "integer",
+                    "description": "Units received.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "shipped": {
+                    "type": "integer",
+                    "description": "Outbound units.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "restored": {
+                    "type": "integer",
+                    "description": "Returned units put back into inventory.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "adjustments": {
+                    "type": "integer",
+                    "description": "Signed stock movements outside normal flow.",
+                    "minimum": -1000000000,
+                    "maximum": 1000000000
+                  },
+                  "closing": {
+                    "type": "integer",
+                    "description": "Observed closing units.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "reserved": {
+                    "type": "integer",
+                    "description": "Committed units.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "inbound": {
+                    "type": "integer",
+                    "description": "Confirmed inbound within horizon.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "available_days": {
+                    "type": "integer",
+                    "description": "Observed in-stock days in sales window.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "samples": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "description": "On-hand units.",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "minItems": 2,
+                    "maxItems": 10000,
+                    "description": "Equally spaced on-hand counts over period."
+                  },
+                  "unit_cost": {
+                    "type": "string",
+                    "description": "Constant unit valuation. Decimal text at context scale or coarser.",
+                    "x-commerce-money": true,
+                    "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                  }
+                },
+                "required": [
+                  "sku",
+                  "closing",
+                  "reserved",
+                  "shipped",
+                  "available_days",
+                  "inbound"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 10000,
+              "description": "Period stock position."
+            },
+            "lead_days": {
+              "type": "integer",
+              "description": "Supplier lead time.",
+              "minimum": 0,
+              "maximum": 366
+            },
+            "review_days": {
+              "type": "integer",
+              "description": "Interval to next review.",
+              "minimum": 0,
+              "maximum": 366
+            },
+            "buffer": {
+              "type": "integer",
+              "description": "Safety units.",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "pack": {
+              "type": "integer",
+              "description": "Units per order pack.",
+              "minimum": 1,
+              "maximum": 1000000000
+            },
+            "minimum": {
+              "type": "integer",
+              "description": "Minimum positive order quantity.",
+              "minimum": 0,
+              "maximum": 1000000000
+            }
+          },
+          "required": [
+            "context",
+            "stock",
+            "lead_days",
+            "review_days",
+            "buffer",
+            "pack",
+            "minimum"
+          ],
+          "additionalProperties": false,
+          "examples": [
+            {
+              "context": {
+                "currency": "EUR",
+                "scale": 2,
+                "unit": "each",
+                "tax": "excluded",
+                "zone": "UTC",
+                "start": "2026-09-01",
+                "end": "2026-09-11",
+                "as_of": "2026-09-21",
+                "return_days": 10
+              },
+              "stock": [
+                {
+                  "sku": "A",
+                  "opening": 12,
+                  "received": 2,
+                  "shipped": 10,
+                  "restored": 1,
+                  "adjustments": 0,
+                  "closing": 4,
+                  "reserved": 1,
+                  "inbound": 2,
+                  "available_days": 10,
+                  "samples": [
+                    12,
+                    4
+                  ],
+                  "unit_cost": "6.00"
+                }
+              ],
+              "lead_days": 6,
+              "review_days": 2,
+              "buffer": 1,
+              "pack": 3,
+              "minimum": 3
+            }
+          ]
+        },
+        "example": {
+          "context": {
+            "currency": "EUR",
+            "scale": 2,
+            "unit": "each",
+            "tax": "excluded",
+            "zone": "UTC",
+            "start": "2026-09-01",
+            "end": "2026-09-11",
+            "as_of": "2026-09-21",
+            "return_days": 10
+          },
+          "stock": [
+            {
+              "sku": "A",
+              "opening": 12,
+              "received": 2,
+              "shipped": 10,
+              "restored": 1,
+              "adjustments": 0,
+              "closing": 4,
+              "reserved": 1,
+              "inbound": 2,
+              "available_days": 10,
+              "samples": [
+                12,
+                4
+              ],
+              "unit_cost": "6.00"
+            }
+          ],
+          "lead_days": 6,
+          "review_days": 2,
+          "buffer": 1,
+          "pack": 3,
+          "minimum": 3
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "description": "Model pack-constrained order quantities using position, review interval, lead time and buffer. No orders placed.",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "size_replenishment"
+                ]
+              },
+              "version": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "complete",
+                  "partial",
+                  "indeterminate"
+                ],
+                "description": "Evidence status."
+              },
+              "metrics": {
+                "type": "object",
+                "description": "Eligible results only. Rates are fractions and money is decimal text. Multi-row breakdowns are in rows.",
+                "properties": {
+                  "expected": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Expected. Null when undefined."
+                  },
+                  "closing": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Closing. Null when undefined."
+                  },
+                  "gap": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Gap. Null when undefined."
+                  },
+                  "shipped": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Shipped. Null when undefined."
+                  },
+                  "available_days": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Available days. Null when undefined."
+                  },
+                  "free": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Free. Null when undefined."
+                  },
+                  "daily": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Daily. Null when undefined."
+                  },
+                  "days": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Days. Null when undefined."
+                  },
+                  "backorder": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Backorder. Null when undefined."
+                  },
+                  "position": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Position. Null when undefined."
+                  },
+                  "target_units": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Target units. Null when undefined."
+                  },
+                  "scenario_units": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Scenario units. Null when undefined."
+                  },
+                  "hold": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ],
+                    "description": "Hold. Null when undefined."
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "coverage": {
+                "type": "object"
+              },
+              "assumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "priority": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "action": {
+                "type": "string"
+              },
+              "markdown": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "version",
+              "status",
+              "metrics",
+              "coverage",
+              "rows",
+              "assumptions",
+              "limitations",
+              "findings"
+            ],
+            "additionalProperties": false
+          },
+          "example": {
+            "operation": "size_replenishment",
+            "version": "1.0.0-beta.1",
+            "status": "partial",
+            "metrics": {
+              "expected": 5,
+              "closing": 4,
+              "gap": -1,
+              "shipped": 10,
+              "available_days": 10,
+              "free": 3,
+              "daily": "1.000000",
+              "days": "3.000000",
+              "backorder": 0,
+              "position": 5,
+              "target_units": 9,
+              "scenario_units": 6,
+              "hold": true
+            },
+            "coverage": {
+              "scope": {
+                "currency": "EUR",
+                "scale": 2,
+                "unit": "each",
+                "tax": "excluded",
+                "zone": "UTC",
+                "start": "2026-09-01",
+                "end": "2026-09-11",
+                "as_of": "2026-09-21",
+                "return_days": 10
+              },
+              "stock": {
+                "supplied": 1,
+                "eligible": 1,
+                "excluded": 0,
+                "reasons": {}
+              },
+              "details": {
+                "rows": 1,
+                "findings": 1,
+                "limit_each": 200
+              }
+            },
+            "rows": [
+              {
+                "sku": "A",
+                "location": null,
+                "period": "current",
+                "expected": 5,
+                "closing": 4,
+                "gap": -1,
+                "shipped": 10,
+                "available_days": 10,
+                "free": 3,
+                "daily": "1.000000",
+                "days": "3.000000",
+                "backorder": 0,
+                "position": 5,
+                "target_units": 9,
+                "scenario_units": 6,
+                "hold": true
+              }
+            ],
+            "findings": [
+              {
+                "code": "count_gap",
+                "records": [
+                  "A"
+                ],
+                "pointers": [
+                  "/stock/0"
+                ],
+                "formula": "Closing less expected units",
+                "operands": {
+                  "expected": 5,
+                  "closing": 4,
+                  "gap": -1
+                },
+                "next_check": "Recount before changing the order.",
+                "priority": "review"
+              }
+            ],
+            "assumptions": [
+              "EUR excluding tax. Quantity unit `each`. UTC, end and cutoff exclusive.",
+              "Results reflect supplied evidence only. No causal or forecast inference."
+            ],
+            "limitations": [
+              "Recount flagged stock before acting on the scenario."
+            ]
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Reorder quantities for inventory planning"
+}

@@ -1,0 +1,1284 @@
+{
+  "operationId": "api_compare_exchange_results",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "anyOf": [
+            {
+              "default": {
+                "oldResponses": [
+                  {
+                    "id": "sample",
+                    "op": "GET /invoices",
+                    "status": 200,
+                    "media": "application/json",
+                    "body": {
+                      "id": "INV-1",
+                      "total": "34.30"
+                    }
+                  },
+                  {
+                    "id": "loss",
+                    "op": "GET /invoices",
+                    "status": 200,
+                    "media": "application/json",
+                    "body": {
+                      "id": "INV-2",
+                      "total": "11.00"
+                    }
+                  }
+                ],
+                "newResponses": [
+                  {
+                    "id": "sample",
+                    "op": "GET /invoices",
+                    "status": 200,
+                    "media": "application/json",
+                    "body": {
+                      "id": "INV-1",
+                      "total": "34.31"
+                    }
+                  }
+                ],
+                "comparison": {
+                  "tolerance": {
+                    "/total": "0.00"
+                  }
+                }
+              },
+              "type": "object",
+              "properties": {
+                "oldResponses": {
+                  "default": [
+                    {
+                      "id": "sample",
+                      "op": "GET /invoices",
+                      "status": 200,
+                      "media": "application/json",
+                      "body": {
+                        "id": "INV-1",
+                        "total": "34.30"
+                      }
+                    },
+                    {
+                      "id": "loss",
+                      "op": "GET /invoices",
+                      "status": 200,
+                      "media": "application/json",
+                      "body": {
+                        "id": "INV-2",
+                        "total": "11.00"
+                      }
+                    }
+                  ],
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "prefixItems": [
+                    {
+                      "default": {
+                        "id": "sample",
+                        "op": "GET /invoices",
+                        "status": 200,
+                        "media": "application/json",
+                        "body": {
+                          "id": "INV-1",
+                          "total": "34.30"
+                        }
+                      },
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "default": "sample",
+                          "type": "string"
+                        },
+                        "op": {
+                          "default": "GET /invoices",
+                          "type": "string"
+                        },
+                        "status": {
+                          "default": 200,
+                          "type": "integer"
+                        },
+                        "media": {
+                          "default": "application/json",
+                          "type": "string"
+                        },
+                        "body": {
+                          "default": {
+                            "id": "INV-1",
+                            "total": "34.30"
+                          },
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "default": "INV-1",
+                              "type": "string"
+                            },
+                            "total": {
+                              "default": "34.30",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "total"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "op",
+                        "status",
+                        "media",
+                        "body"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "default": {
+                        "id": "loss",
+                        "op": "GET /invoices",
+                        "status": 200,
+                        "media": "application/json",
+                        "body": {
+                          "id": "INV-2",
+                          "total": "11.00"
+                        }
+                      },
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "default": "loss",
+                          "type": "string"
+                        },
+                        "op": {
+                          "default": "GET /invoices",
+                          "type": "string"
+                        },
+                        "status": {
+                          "default": 200,
+                          "type": "integer"
+                        },
+                        "media": {
+                          "default": "application/json",
+                          "type": "string"
+                        },
+                        "body": {
+                          "default": {
+                            "id": "INV-2",
+                            "total": "11.00"
+                          },
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "default": "INV-2",
+                              "type": "string"
+                            },
+                            "total": {
+                              "default": "11.00",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "total"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "op",
+                        "status",
+                        "media",
+                        "body"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ],
+                  "items": {
+                    "anyOf": [
+                      {
+                        "default": {
+                          "id": "sample",
+                          "op": "GET /invoices",
+                          "status": 200,
+                          "media": "application/json",
+                          "body": {
+                            "id": "INV-1",
+                            "total": "34.30"
+                          }
+                        },
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "default": "sample",
+                            "type": "string"
+                          },
+                          "op": {
+                            "default": "GET /invoices",
+                            "type": "string"
+                          },
+                          "status": {
+                            "default": 200,
+                            "type": "integer"
+                          },
+                          "media": {
+                            "default": "application/json",
+                            "type": "string"
+                          },
+                          "body": {
+                            "default": {
+                              "id": "INV-1",
+                              "total": "34.30"
+                            },
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "default": "INV-1",
+                                "type": "string"
+                              },
+                              "total": {
+                                "default": "34.30",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "total"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "op",
+                          "status",
+                          "media",
+                          "body"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "default": {
+                          "id": "loss",
+                          "op": "GET /invoices",
+                          "status": 200,
+                          "media": "application/json",
+                          "body": {
+                            "id": "INV-2",
+                            "total": "11.00"
+                          }
+                        },
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "default": "loss",
+                            "type": "string"
+                          },
+                          "op": {
+                            "default": "GET /invoices",
+                            "type": "string"
+                          },
+                          "status": {
+                            "default": 200,
+                            "type": "integer"
+                          },
+                          "media": {
+                            "default": "application/json",
+                            "type": "string"
+                          },
+                          "body": {
+                            "default": {
+                              "id": "INV-2",
+                              "total": "11.00"
+                            },
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "default": "INV-2",
+                                "type": "string"
+                              },
+                              "total": {
+                                "default": "11.00",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "total"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "op",
+                          "status",
+                          "media",
+                          "body"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "newResponses": {
+                  "default": [
+                    {
+                      "id": "sample",
+                      "op": "GET /invoices",
+                      "status": 200,
+                      "media": "application/json",
+                      "body": {
+                        "id": "INV-1",
+                        "total": "34.31"
+                      }
+                    }
+                  ],
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "prefixItems": [
+                    {
+                      "default": {
+                        "id": "sample",
+                        "op": "GET /invoices",
+                        "status": 200,
+                        "media": "application/json",
+                        "body": {
+                          "id": "INV-1",
+                          "total": "34.31"
+                        }
+                      },
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "default": "sample",
+                          "type": "string"
+                        },
+                        "op": {
+                          "default": "GET /invoices",
+                          "type": "string"
+                        },
+                        "status": {
+                          "default": 200,
+                          "type": "integer"
+                        },
+                        "media": {
+                          "default": "application/json",
+                          "type": "string"
+                        },
+                        "body": {
+                          "default": {
+                            "id": "INV-1",
+                            "total": "34.31"
+                          },
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "default": "INV-1",
+                              "type": "string"
+                            },
+                            "total": {
+                              "default": "34.31",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "total"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "op",
+                        "status",
+                        "media",
+                        "body"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ],
+                  "items": {
+                    "anyOf": [
+                      {
+                        "default": {
+                          "id": "sample",
+                          "op": "GET /invoices",
+                          "status": 200,
+                          "media": "application/json",
+                          "body": {
+                            "id": "INV-1",
+                            "total": "34.31"
+                          }
+                        },
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "default": "sample",
+                            "type": "string"
+                          },
+                          "op": {
+                            "default": "GET /invoices",
+                            "type": "string"
+                          },
+                          "status": {
+                            "default": 200,
+                            "type": "integer"
+                          },
+                          "media": {
+                            "default": "application/json",
+                            "type": "string"
+                          },
+                          "body": {
+                            "default": {
+                              "id": "INV-1",
+                              "total": "34.31"
+                            },
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "default": "INV-1",
+                                "type": "string"
+                              },
+                              "total": {
+                                "default": "34.31",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "total"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "op",
+                          "status",
+                          "media",
+                          "body"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "comparison": {
+                  "default": {
+                    "tolerance": {
+                      "/total": "0.00"
+                    }
+                  },
+                  "type": "object",
+                  "properties": {
+                    "tolerance": {
+                      "default": {
+                        "/total": "0.00"
+                      },
+                      "type": "object",
+                      "properties": {
+                        "/total": {
+                          "default": "0.00",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "/total"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "tolerance"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "oldResponses",
+                "newResponses",
+                "comparison"
+              ],
+              "additionalProperties": false,
+              "title": "Guided example",
+              "allOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "oldResponses": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "op": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "pattern": "^(GET|HEAD|POST|PATCH|PUT|DELETE|OPTIONS|TRACE) /[^?#\\s]*$"
+                          },
+                          "status": {
+                            "type": "integer",
+                            "minimum": 100,
+                            "maximum": 599
+                          },
+                          "headers": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 2048
+                              },
+                              "maxItems": 2,
+                              "minItems": 2
+                            },
+                            "maxItems": 500,
+                            "minItems": 0
+                          },
+                          "media": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "body": {}
+                        },
+                        "required": [
+                          "id",
+                          "op",
+                          "status"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 500,
+                      "minItems": 1,
+                      "description": "Baseline observations indexed by id."
+                    },
+                    "newResponses": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "op": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "pattern": "^(GET|HEAD|POST|PATCH|PUT|DELETE|OPTIONS|TRACE) /[^?#\\s]*$"
+                          },
+                          "status": {
+                            "type": "integer",
+                            "minimum": 100,
+                            "maximum": 599
+                          },
+                          "headers": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 2048
+                              },
+                              "maxItems": 2,
+                              "minItems": 2
+                            },
+                            "maxItems": 500,
+                            "minItems": 0
+                          },
+                          "media": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "body": {}
+                        },
+                        "required": [
+                          "id",
+                          "op",
+                          "status"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 500,
+                      "minItems": 1,
+                      "description": "Current observations using the same ids."
+                    },
+                    "comparison": {
+                      "type": "object",
+                      "properties": {
+                        "ignore": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "pattern": "^(/([^~]|~[01])*)?$"
+                          },
+                          "maxItems": 500,
+                          "minItems": 0
+                        },
+                        "tolerance": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string",
+                            "pattern": "^[0-9]{1,30}([.][0-9]{1,30})?$"
+                          },
+                          "maxProperties": 500
+                        },
+                        "arrayKeys": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "maxProperties": 500
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "description": "Explicit ignore pointers, keyed arrays and absolute tolerances."
+                    },
+                    "policy": {
+                      "type": "object",
+                      "properties": {
+                        "exceptions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "pattern": "^[A-Za-z0-9._:-]+$"
+                              },
+                              "code": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "pattern": "^[A-Za-z0-9._:-]+$"
+                              },
+                              "op": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "consumer": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "pointer": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "pattern": "^(/([^~]|~[01])*)?$"
+                              },
+                              "justification": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "op",
+                              "consumer",
+                              "pointer",
+                              "justification"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 50,
+                          "minItems": 0
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "description": "Scoped exceptions with justification. Unknown checks cannot be waived."
+                    }
+                  },
+                  "required": [
+                    "oldResponses",
+                    "newResponses",
+                    "comparison"
+                  ],
+                  "additionalProperties": false,
+                  "examples": [
+                    {
+                      "oldResponses": [
+                        {
+                          "id": "sample",
+                          "op": "GET /invoices",
+                          "status": 200,
+                          "media": "application/json",
+                          "body": {
+                            "id": "INV-1",
+                            "total": "34.30"
+                          }
+                        },
+                        {
+                          "id": "loss",
+                          "op": "GET /invoices",
+                          "status": 200,
+                          "media": "application/json",
+                          "body": {
+                            "id": "INV-2",
+                            "total": "11.00"
+                          }
+                        }
+                      ],
+                      "newResponses": [
+                        {
+                          "id": "sample",
+                          "op": "GET /invoices",
+                          "status": 200,
+                          "media": "application/json",
+                          "body": {
+                            "id": "INV-1",
+                            "total": "34.31"
+                          }
+                        }
+                      ],
+                      "comparison": {
+                        "tolerance": {
+                          "/total": "0.00"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "oldResponses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 256,
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9._:-]+$"
+                      },
+                      "op": {
+                        "type": "string",
+                        "maxLength": 256,
+                        "pattern": "^(GET|HEAD|POST|PATCH|PUT|DELETE|OPTIONS|TRACE) /[^?#\\s]*$"
+                      },
+                      "status": {
+                        "type": "integer",
+                        "minimum": 100,
+                        "maximum": 599
+                      },
+                      "headers": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 2048
+                          },
+                          "maxItems": 2,
+                          "minItems": 2
+                        },
+                        "maxItems": 500,
+                        "minItems": 0
+                      },
+                      "media": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "body": {}
+                    },
+                    "required": [
+                      "id",
+                      "op",
+                      "status"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 500,
+                  "minItems": 1,
+                  "description": "Baseline observations indexed by id."
+                },
+                "newResponses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 256,
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9._:-]+$"
+                      },
+                      "op": {
+                        "type": "string",
+                        "maxLength": 256,
+                        "pattern": "^(GET|HEAD|POST|PATCH|PUT|DELETE|OPTIONS|TRACE) /[^?#\\s]*$"
+                      },
+                      "status": {
+                        "type": "integer",
+                        "minimum": 100,
+                        "maximum": 599
+                      },
+                      "headers": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 2048
+                          },
+                          "maxItems": 2,
+                          "minItems": 2
+                        },
+                        "maxItems": 500,
+                        "minItems": 0
+                      },
+                      "media": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "body": {}
+                    },
+                    "required": [
+                      "id",
+                      "op",
+                      "status"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 500,
+                  "minItems": 1,
+                  "description": "Current observations using the same ids."
+                },
+                "comparison": {
+                  "type": "object",
+                  "properties": {
+                    "ignore": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "maxLength": 256,
+                        "pattern": "^(/([^~]|~[01])*)?$"
+                      },
+                      "maxItems": 500,
+                      "minItems": 0
+                    },
+                    "tolerance": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string",
+                        "pattern": "^[0-9]{1,30}([.][0-9]{1,30})?$"
+                      },
+                      "maxProperties": 500
+                    },
+                    "arrayKeys": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "maxProperties": 500
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "description": "Explicit ignore pointers, keyed arrays and absolute tolerances."
+                },
+                "policy": {
+                  "type": "object",
+                  "properties": {
+                    "exceptions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "code": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "op": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "consumer": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "pointer": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "pattern": "^(/([^~]|~[01])*)?$"
+                          },
+                          "justification": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "code",
+                          "op",
+                          "consumer",
+                          "pointer",
+                          "justification"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 50,
+                      "minItems": 0
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "description": "Scoped exceptions with justification. Unknown checks cannot be waived."
+                }
+              },
+              "required": [
+                "oldResponses",
+                "newResponses",
+                "comparison"
+              ],
+              "additionalProperties": false,
+              "examples": [
+                {
+                  "oldResponses": [
+                    {
+                      "id": "sample",
+                      "op": "GET /invoices",
+                      "status": 200,
+                      "media": "application/json",
+                      "body": {
+                        "id": "INV-1",
+                        "total": "34.30"
+                      }
+                    },
+                    {
+                      "id": "loss",
+                      "op": "GET /invoices",
+                      "status": 200,
+                      "media": "application/json",
+                      "body": {
+                        "id": "INV-2",
+                        "total": "11.00"
+                      }
+                    }
+                  ],
+                  "newResponses": [
+                    {
+                      "id": "sample",
+                      "op": "GET /invoices",
+                      "status": 200,
+                      "media": "application/json",
+                      "body": {
+                        "id": "INV-1",
+                        "total": "34.31"
+                      }
+                    }
+                  ],
+                  "comparison": {
+                    "tolerance": {
+                      "/total": "0.00"
+                    }
+                  }
+                }
+              ],
+              "title": "Commercial input"
+            }
+          ],
+          "default": {
+            "oldResponses": [
+              {
+                "id": "sample",
+                "op": "GET /invoices",
+                "status": 200,
+                "media": "application/json",
+                "body": {
+                  "id": "INV-1",
+                  "total": "34.30"
+                }
+              },
+              {
+                "id": "loss",
+                "op": "GET /invoices",
+                "status": 200,
+                "media": "application/json",
+                "body": {
+                  "id": "INV-2",
+                  "total": "11.00"
+                }
+              }
+            ],
+            "newResponses": [
+              {
+                "id": "sample",
+                "op": "GET /invoices",
+                "status": 200,
+                "media": "application/json",
+                "body": {
+                  "id": "INV-1",
+                  "total": "34.31"
+                }
+              }
+            ],
+            "comparison": {
+              "tolerance": {
+                "/total": "0.00"
+              }
+            }
+          }
+        },
+        "example": {
+          "oldResponses": [
+            {
+              "id": "sample",
+              "op": "GET /invoices",
+              "status": 200,
+              "media": "application/json",
+              "body": {
+                "id": "INV-1",
+                "total": "34.30"
+              }
+            },
+            {
+              "id": "loss",
+              "op": "GET /invoices",
+              "status": 200,
+              "media": "application/json",
+              "body": {
+                "id": "INV-2",
+                "total": "11.00"
+              }
+            }
+          ],
+          "newResponses": [
+            {
+              "id": "sample",
+              "op": "GET /invoices",
+              "status": 200,
+              "media": "application/json",
+              "body": {
+                "id": "INV-1",
+                "total": "34.31"
+              }
+            }
+          ],
+          "comparison": {
+            "tolerance": {
+              "/total": "0.00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "ruleset": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "scope": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "block",
+                  "inconclusive",
+                  "review",
+                  "clear_within_scope"
+                ]
+              },
+              "coverage": {
+                "type": "object"
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "level",
+                    "action",
+                    "evidence"
+                  ]
+                },
+                "maxItems": 250,
+                "minItems": 0
+              },
+              "counts": {
+                "type": "object"
+              },
+              "impacted": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9._:-]+$"
+                },
+                "maxItems": 500,
+                "minItems": 0
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 10000,
+                "minItems": 0
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 500,
+                "minItems": 0
+              },
+              "truncated": {
+                "type": "boolean"
+              },
+              "details": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "version",
+              "ruleset",
+              "scope",
+              "decision",
+              "coverage",
+              "findings",
+              "counts",
+              "impacted",
+              "actions",
+              "limitations",
+              "truncated",
+              "details"
+            ],
+            "additionalProperties": false
+          },
+          "example": {
+            "version": "1.0.0-beta.1",
+            "ruleset": "compat-1",
+            "scope": "compare_exchange_results",
+            "decision": "inconclusive",
+            "coverage": {
+              "old": 2,
+              "new": 1,
+              "comparable": 1,
+              "changed": 1,
+              "changedFraction": 1
+            },
+            "findings": [
+              {
+                "code": "case.scope_change",
+                "action": "Supply paired observations for missing or new cases.",
+                "level": "unknown",
+                "evidence": "insufficient"
+              },
+              {
+                "code": "behavior.changed",
+                "action": "Review the changed observations against business intent.",
+                "case": "sample",
+                "op": "GET /invoices",
+                "evidence": "observed",
+                "pointer": "/total",
+                "level": "review"
+              }
+            ],
+            "counts": {
+              "block": 0,
+              "unknown": 1,
+              "review": 1,
+              "info": 0
+            },
+            "impacted": [],
+            "details": {
+              "missing": [
+                "loss"
+              ],
+              "unexpected": [],
+              "drift": [
+                {
+                  "case": "sample",
+                  "paths": [
+                    "/total"
+                  ]
+                }
+              ]
+            },
+            "limitations": [
+              "case.scope_change"
+            ],
+            "truncated": false,
+            "actions": [
+              "Supply paired observations for missing or new cases.",
+              "Review the changed observations against business intent."
+            ]
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Response regression against expected behavior"
+}

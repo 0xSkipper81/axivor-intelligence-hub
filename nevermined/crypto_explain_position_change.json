@@ -1,0 +1,907 @@
+{
+  "operationId": "crypto_explain_position_change",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "else": {
+                "not": {
+                  "required": [
+                    "as_of"
+                  ]
+                },
+                "properties": {
+                  "evidence": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "marks"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "stress"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "supplied"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "evidence": {
+                    "required": [
+                      "marks"
+                    ]
+                  }
+                },
+                "required": [
+                  "as_of"
+                ]
+              }
+            }
+          ],
+          "examples": [
+            {
+              "as_of": "2026-12-25T10:00:00Z",
+              "evidence": {
+                "assets": [
+                  {
+                    "asset": "A",
+                    "chain": "synthetic:1",
+                    "contract": "contract-A",
+                    "decimals": 2,
+                    "id": "asset-A",
+                    "slug": "fiction-a",
+                    "source": "synthetic",
+                    "ticker": "A",
+                    "time": "2026-12-25T10:00:00Z"
+                  }
+                ],
+                "marks": [
+                  {
+                    "asset": "A",
+                    "id": "end",
+                    "method": "synthetic",
+                    "source": "synthetic",
+                    "time": "2026-12-25T10:00:00Z",
+                    "usd": "90"
+                  }
+                ],
+                "positions": [
+                  {
+                    "account": "treasury",
+                    "asset": "A",
+                    "id": "close",
+                    "source": "synthetic",
+                    "time": "2026-12-25T10:00:00Z",
+                    "units": "3"
+                  }
+                ]
+              },
+              "mode": "supplied",
+              "previous": {
+                "as_of": "2026-12-24T10:00:00Z",
+                "marks": [
+                  {
+                    "asset": "A",
+                    "id": "start",
+                    "method": "synthetic",
+                    "source": "synthetic",
+                    "time": "2026-12-24T10:00:00Z",
+                    "usd": "100"
+                  }
+                ],
+                "positions": [
+                  {
+                    "account": "treasury",
+                    "asset": "A",
+                    "id": "open",
+                    "source": "synthetic",
+                    "time": "2026-12-24T10:00:00Z",
+                    "units": "2"
+                  }
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "as_of": {
+              "description": "UTC cutoff for supplied mode only.",
+              "maxLength": 128,
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+              "type": "string"
+            },
+            "evidence": {
+              "additionalProperties": false,
+              "description": "Authorized records. Supply marks or stress offline only.",
+              "properties": {
+                "assets": {
+                  "description": "Declared assets evidence.",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "asset": {
+                        "description": "Local ID from assets, not a symbol lookup.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "chain": {
+                        "description": "Chain namespace and network ID.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "contract": {
+                        "description": "Chain-local contract identifier or native sentinel.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "decimals": {
+                        "description": "Atomic decimal places, 0 through 36.",
+                        "maximum": 36,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "id": {
+                        "description": "Unique row reference. Use nonidentifying aliases.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "proxy": {
+                        "description": "Explicitly accept a market reference proxy for this chain instrument.",
+                        "type": "boolean"
+                      },
+                      "slug": {
+                        "description": "Canonical market slug, distinct from chain identity.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "source": {
+                        "description": "Local source label, never a credential.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "ticker": {
+                        "description": "Exact provider ticker. Always pair with slug.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "time": {
+                        "description": "UTC observation or event time ending in Z.",
+                        "maxLength": 128,
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "time",
+                      "source",
+                      "asset",
+                      "ticker",
+                      "slug"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 100,
+                  "type": "array"
+                },
+                "marks": {
+                  "description": "Declared marks evidence.",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "asset": {
+                        "description": "Local ID from assets, not a symbol lookup.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "id": {
+                        "description": "Unique row reference. Use nonidentifying aliases.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "method": {
+                        "description": "Method.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "prior_at": {
+                        "description": "Actual timestamp of the earlier mark.",
+                        "maxLength": 128,
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+                        "type": "string"
+                      },
+                      "prior_usd": {
+                        "description": "Earlier USD mark per unit.",
+                        "maxLength": 128,
+                        "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                        "type": "string"
+                      },
+                      "source": {
+                        "description": "Local source label, never a credential.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "time": {
+                        "description": "UTC observation or event time ending in Z.",
+                        "maxLength": 128,
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+                        "type": "string"
+                      },
+                      "usd": {
+                        "description": "Positive USD mark per asset unit.",
+                        "maxLength": 128,
+                        "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                        "type": "string"
+                      },
+                      "venue_count": {
+                        "description": "Venue count as a nonnegative integer.",
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "time",
+                      "source",
+                      "asset",
+                      "usd"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 5000,
+                  "type": "array"
+                },
+                "positions": {
+                  "description": "Declared positions evidence.",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "account": {
+                        "description": "Pseudonymous account ID.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "asset": {
+                        "description": "Local ID from assets, not a symbol lookup.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "id": {
+                        "description": "Unique row reference. Use nonidentifying aliases.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "source": {
+                        "description": "Local source label, never a credential.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "time": {
+                        "description": "UTC observation or event time ending in Z.",
+                        "maxLength": 128,
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+                        "type": "string"
+                      },
+                      "units": {
+                        "description": "Nonnegative human units, not atoms.",
+                        "maxLength": 128,
+                        "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "time",
+                      "source",
+                      "account",
+                      "asset",
+                      "units"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 5000,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "assets",
+                "positions"
+              ],
+              "type": "object"
+            },
+            "mode": {
+              "description": "Supplied is offline and requires as_of. Live uses fixed public sources and server UTC.",
+              "enum": [
+                "supplied",
+                "live"
+              ],
+              "type": "string"
+            },
+            "policy": {
+              "additionalProperties": false,
+              "description": "Optional explicit thresholds in bps and coverage controls.",
+              "properties": {
+                "catalog": {
+                  "description": "List qualified market IDs instead of computing returns.",
+                  "type": "boolean"
+                },
+                "concentration_bps": {
+                  "description": "Maximum observed top-k supply share in bps.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                },
+                "dispersion_bps": {
+                  "description": "Maximum quote dispersion in basis points.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                },
+                "excluded_holders": {
+                  "description": "Aliases to omit while retaining declared supply as denominator.",
+                  "items": {
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "forbidden_states": {
+                  "description": "Reported states requiring policy review.",
+                  "items": {
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "funding_bps": {
+                  "description": "Absolute funding threshold in bps.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                },
+                "imbalance_bps": {
+                  "description": "Maximum absolute imbalance in bps.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                },
+                "impact_bps": {
+                  "description": "Maximum shortfall against marginal price in bps.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                },
+                "limit": {
+                  "description": "Catalog page size, 1 to 100.",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "max_age_s": {
+                  "description": "Maximum age of marks or quotes in seconds. Cannot relax native limits.",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "move_bps": {
+                  "description": "Maximum absolute move in basis points before review.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                },
+                "offset": {
+                  "description": "Zero-based catalog page start.",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "peg_bps": {
+                  "description": "Absolute deviation bound in basis points.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                },
+                "required_controls": {
+                  "description": "Control names to verify on each asset.",
+                  "items": {
+                    "maxLength": 128,
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                    "type": "string"
+                  },
+                  "maxItems": 100,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "skew_s": {
+                  "description": "Maximum time skew for comparable observations in seconds.",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "top_k": {
+                  "description": "How many largest observed holders to include, default 10.",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "weight_bps": {
+                  "description": "Maximum portfolio share in basis points.",
+                  "maxLength": 128,
+                  "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "type": "object"
+            },
+            "previous": {
+              "additionalProperties": false,
+              "description": "Opening balances with the same asset IDs and explicit zero entries.",
+              "properties": {
+                "as_of": {
+                  "description": "Opening snapshot UTC.",
+                  "maxLength": 128,
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+                  "type": "string"
+                },
+                "marks": {
+                  "description": "Declared marks evidence.",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "asset": {
+                        "description": "Local ID from assets, not a symbol lookup.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "id": {
+                        "description": "Unique row reference. Use nonidentifying aliases.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "method": {
+                        "description": "Method.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "prior_at": {
+                        "description": "Actual timestamp of the earlier mark.",
+                        "maxLength": 128,
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+                        "type": "string"
+                      },
+                      "prior_usd": {
+                        "description": "Earlier USD mark per unit.",
+                        "maxLength": 128,
+                        "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                        "type": "string"
+                      },
+                      "source": {
+                        "description": "Local source label, never a credential.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "time": {
+                        "description": "UTC observation or event time ending in Z.",
+                        "maxLength": 128,
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+                        "type": "string"
+                      },
+                      "usd": {
+                        "description": "Positive USD mark per asset unit.",
+                        "maxLength": 128,
+                        "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                        "type": "string"
+                      },
+                      "venue_count": {
+                        "description": "Venue count as a nonnegative integer.",
+                        "maximum": 9007199254740991,
+                        "minimum": 0,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "time",
+                      "source",
+                      "asset",
+                      "usd"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 5000,
+                  "type": "array"
+                },
+                "positions": {
+                  "description": "Declared positions evidence.",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "account": {
+                        "description": "Pseudonymous account ID.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "asset": {
+                        "description": "Local ID from assets, not a symbol lookup.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "id": {
+                        "description": "Unique row reference. Use nonidentifying aliases.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "source": {
+                        "description": "Local source label, never a credential.",
+                        "maxLength": 128,
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9.:_-]{0,95}$",
+                        "type": "string"
+                      },
+                      "time": {
+                        "description": "UTC observation or event time ending in Z.",
+                        "maxLength": 128,
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z$",
+                        "type": "string"
+                      },
+                      "units": {
+                        "description": "Nonnegative human units, not atoms.",
+                        "maxLength": 128,
+                        "pattern": "^(0|[1-9][0-9]{0,39})([.][0-9]{1,36})?$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "time",
+                      "source",
+                      "account",
+                      "asset",
+                      "units"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 5000,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "as_of",
+                "positions",
+                "marks"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "mode",
+            "evidence",
+            "previous"
+          ],
+          "type": "object"
+        },
+        "example": {
+          "as_of": "2026-12-25T10:00:00Z",
+          "evidence": {
+            "assets": [
+              {
+                "asset": "A",
+                "chain": "synthetic:1",
+                "contract": "contract-A",
+                "decimals": 2,
+                "id": "asset-A",
+                "slug": "fiction-a",
+                "source": "synthetic",
+                "ticker": "A",
+                "time": "2026-12-25T10:00:00Z"
+              }
+            ],
+            "marks": [
+              {
+                "asset": "A",
+                "id": "end",
+                "method": "synthetic",
+                "source": "synthetic",
+                "time": "2026-12-25T10:00:00Z",
+                "usd": "90"
+              }
+            ],
+            "positions": [
+              {
+                "account": "treasury",
+                "asset": "A",
+                "id": "close",
+                "source": "synthetic",
+                "time": "2026-12-25T10:00:00Z",
+                "units": "3"
+              }
+            ]
+          },
+          "mode": "supplied",
+          "previous": {
+            "as_of": "2026-12-24T10:00:00Z",
+            "marks": [
+              {
+                "asset": "A",
+                "id": "start",
+                "method": "synthetic",
+                "source": "synthetic",
+                "time": "2026-12-24T10:00:00Z",
+                "usd": "100"
+              }
+            ],
+            "positions": [
+              {
+                "account": "treasury",
+                "asset": "A",
+                "id": "open",
+                "source": "synthetic",
+                "time": "2026-12-24T10:00:00Z",
+                "units": "2"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "properties": {
+              "assumptions": {
+                "type": "array"
+              },
+              "coverage": {
+                "description": "Row-level evidence accounting and limitation counters.",
+                "type": "object"
+              },
+              "decision": {
+                "enum": [
+                  "review",
+                  "unknown",
+                  "observed",
+                  "within_policy"
+                ],
+                "type": "string"
+              },
+              "findings": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "action": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "refs": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 5000,
+                      "type": "array"
+                    },
+                    "severity": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "reason",
+                    "code",
+                    "action",
+                    "severity",
+                    "refs"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "limitations": {
+                "type": "array"
+              },
+              "markdown": {
+                "description": "Executive findings and an ordered investigation list.",
+                "type": "string"
+              },
+              "metrics": {
+                "description": "Named analytical values, decimal strings, counts and explicit missing measures.",
+                "type": "object"
+              },
+              "operation": {
+                "type": "string"
+              },
+              "replay": {
+                "description": "Selected normalized aggregate fields for offline replay.",
+                "type": "object"
+              },
+              "sources": {
+                "items": {
+                  "description": "Local source label or licensed attribution with timestamp, digest and retrieval metadata.",
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "status": {
+                "enum": [
+                  "complete",
+                  "partial",
+                  "indeterminate"
+                ],
+                "type": "string"
+              },
+              "trace": {
+                "description": "Operand and record references for reproducing calculations.",
+                "type": "object"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "version",
+              "status",
+              "decision",
+              "metrics",
+              "coverage",
+              "findings",
+              "sources",
+              "limitations",
+              "assumptions",
+              "trace"
+            ],
+            "type": "object"
+          },
+          "example": {
+            "assumptions": [
+              "Evidence is supplied unless a native source is identified. No identity, custody or execution claim."
+            ],
+            "coverage": {
+              "counts": {},
+              "eligible": 5,
+              "excluded": [],
+              "finding_count": 0,
+              "used": 5
+            },
+            "decision": "observed",
+            "findings": [],
+            "limitations": [
+              "Closing prices value quantity changes. These effects are not investment returns."
+            ],
+            "metrics": {
+              "change_usd": "70",
+              "close_usd": "270",
+              "open_usd": "200",
+              "price_effect_usd": "-20",
+              "quantity_effect_usd": "90",
+              "rounding_residual_usd": "0"
+            },
+            "operation": "explain_position_change",
+            "sources": [
+              {
+                "id": "synthetic",
+                "origin": "supplied"
+              }
+            ],
+            "status": "complete",
+            "trace": {
+              "contributions": [
+                {
+                  "account": "treasury",
+                  "asset": "A",
+                  "delta_usd": "70",
+                  "price_usd": "-20",
+                  "quantity_usd": "90",
+                  "refs": [
+                    "open",
+                    "close",
+                    "start",
+                    "end"
+                  ]
+                }
+              ],
+              "method": {
+                "as_of": "2026-12-25T10:00:00Z",
+                "bps_places": 4,
+                "checked_limits": [],
+                "rounding": "half_even",
+                "usd_places": 8,
+                "version": "1.0.0-beta.1"
+              },
+              "source_by_row": {
+                "asset-A": [
+                  "synthetic",
+                  "2026-12-25T10:00:00Z"
+                ],
+                "close": [
+                  "synthetic",
+                  "2026-12-25T10:00:00Z"
+                ],
+                "end": [
+                  "synthetic",
+                  "2026-12-25T10:00:00Z"
+                ],
+                "open": [
+                  "synthetic",
+                  "2026-12-24T10:00:00Z"
+                ],
+                "start": [
+                  "synthetic",
+                  "2026-12-24T10:00:00Z"
+                ]
+              }
+            },
+            "version": "1.0.0-beta.1"
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.02"
+    }
+  },
+  "description": "Drivers of portfolio position changes"
+}

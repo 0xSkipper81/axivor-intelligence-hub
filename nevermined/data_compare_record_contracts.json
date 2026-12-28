@@ -1,0 +1,690 @@
+{
+  "operationId": "data_compare_record_contracts",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "type": "object",
+          "examples": [
+            {
+              "datasets": {
+                "source": {
+                  "document": {
+                    "type": "object",
+                    "properties": {
+                      "stock": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "required": [
+                      "stock"
+                    ]
+                  }
+                },
+                "target": {
+                  "document": {
+                    "type": "object",
+                    "properties": {
+                      "stock": {
+                        "type": "integer",
+                        "minimum": 2
+                      }
+                    },
+                    "required": [
+                      "stock"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "contract": {
+                  "enum": [
+                    "adi.v1"
+                  ],
+                  "description": "Input contract version."
+                },
+                "scope": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "cutoff": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "extent": {
+                      "enum": [
+                        "sample",
+                        "full"
+                      ]
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Extract labels, cutoff and extent."
+                },
+                "datasets": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "document": {}
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "document"
+                      ]
+                    },
+                    "target": {
+                      "type": "object",
+                      "properties": {
+                        "document": {}
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "document"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "source",
+                    "target"
+                  ],
+                  "description": "Inline evidence by role."
+                },
+                "policy": {
+                  "type": "object",
+                  "properties": {
+                    "foldHeaders": {
+                      "type": "boolean"
+                    },
+                    "reserved": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "sentinels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Rules. Supply decimals as strings."
+                },
+                "report": {
+                  "type": "object",
+                  "properties": {
+                    "markdown": {
+                      "type": "boolean"
+                    },
+                    "maxFindings": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Finding cap and Markdown preference."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "datasets"
+              ],
+              "title": "General commercial input"
+            },
+            {
+              "title": "Guided synthetic example",
+              "type": "object",
+              "default": {
+                "datasets": {
+                  "source": {
+                    "document": {
+                      "type": "object",
+                      "properties": {
+                        "stock": {
+                          "type": "integer",
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "stock"
+                      ]
+                    }
+                  },
+                  "target": {
+                    "document": {
+                      "type": "object",
+                      "properties": {
+                        "stock": {
+                          "type": "integer",
+                          "minimum": 2
+                        }
+                      },
+                      "required": [
+                        "stock"
+                      ]
+                    }
+                  }
+                }
+              },
+              "properties": {
+                "datasets": {
+                  "type": "object",
+                  "default": {
+                    "source": {
+                      "document": {
+                        "type": "object",
+                        "properties": {
+                          "stock": {
+                            "type": "integer",
+                            "minimum": 1
+                          }
+                        },
+                        "required": [
+                          "stock"
+                        ]
+                      }
+                    },
+                    "target": {
+                      "document": {
+                        "type": "object",
+                        "properties": {
+                          "stock": {
+                            "type": "integer",
+                            "minimum": 2
+                          }
+                        },
+                        "required": [
+                          "stock"
+                        ]
+                      }
+                    }
+                  },
+                  "properties": {
+                    "source": {
+                      "type": "object",
+                      "default": {
+                        "document": {
+                          "type": "object",
+                          "properties": {
+                            "stock": {
+                              "type": "integer",
+                              "minimum": 1
+                            }
+                          },
+                          "required": [
+                            "stock"
+                          ]
+                        }
+                      },
+                      "properties": {
+                        "document": {
+                          "type": "object",
+                          "default": {
+                            "type": "object",
+                            "properties": {
+                              "stock": {
+                                "type": "integer",
+                                "minimum": 1
+                              }
+                            },
+                            "required": [
+                              "stock"
+                            ]
+                          },
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "default": "object",
+                              "enum": [
+                                "object"
+                              ]
+                            },
+                            "properties": {
+                              "type": "object",
+                              "default": {
+                                "stock": {
+                                  "type": "integer",
+                                  "minimum": 1
+                                }
+                              },
+                              "properties": {
+                                "stock": {
+                                  "type": "object",
+                                  "default": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                  },
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "default": "integer",
+                                      "enum": [
+                                        "integer"
+                                      ]
+                                    },
+                                    "minimum": {
+                                      "type": "integer",
+                                      "default": 1,
+                                      "enum": [
+                                        1
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "type",
+                                    "minimum"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false,
+                              "required": [
+                                "stock"
+                              ]
+                            },
+                            "required": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "default": "stock",
+                                "enum": [
+                                  "stock"
+                                ]
+                              },
+                              "minItems": 1,
+                              "maxItems": 1,
+                              "default": [
+                                "stock"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "type",
+                            "properties",
+                            "required"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "document"
+                      ]
+                    },
+                    "target": {
+                      "type": "object",
+                      "default": {
+                        "document": {
+                          "type": "object",
+                          "properties": {
+                            "stock": {
+                              "type": "integer",
+                              "minimum": 2
+                            }
+                          },
+                          "required": [
+                            "stock"
+                          ]
+                        }
+                      },
+                      "properties": {
+                        "document": {
+                          "type": "object",
+                          "default": {
+                            "type": "object",
+                            "properties": {
+                              "stock": {
+                                "type": "integer",
+                                "minimum": 2
+                              }
+                            },
+                            "required": [
+                              "stock"
+                            ]
+                          },
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "default": "object",
+                              "enum": [
+                                "object"
+                              ]
+                            },
+                            "properties": {
+                              "type": "object",
+                              "default": {
+                                "stock": {
+                                  "type": "integer",
+                                  "minimum": 2
+                                }
+                              },
+                              "properties": {
+                                "stock": {
+                                  "type": "object",
+                                  "default": {
+                                    "type": "integer",
+                                    "minimum": 2
+                                  },
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "default": "integer",
+                                      "enum": [
+                                        "integer"
+                                      ]
+                                    },
+                                    "minimum": {
+                                      "type": "integer",
+                                      "default": 2,
+                                      "enum": [
+                                        2
+                                      ]
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "required": [
+                                    "type",
+                                    "minimum"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false,
+                              "required": [
+                                "stock"
+                              ]
+                            },
+                            "required": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "default": "stock",
+                                "enum": [
+                                  "stock"
+                                ]
+                              },
+                              "minItems": 1,
+                              "maxItems": 1,
+                              "default": [
+                                "stock"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "type",
+                            "properties",
+                            "required"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "document"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "source",
+                    "target"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "datasets"
+              ],
+              "enum": [
+                {
+                  "datasets": {
+                    "source": {
+                      "document": {
+                        "type": "object",
+                        "properties": {
+                          "stock": {
+                            "type": "integer",
+                            "minimum": 1
+                          }
+                        },
+                        "required": [
+                          "stock"
+                        ]
+                      }
+                    },
+                    "target": {
+                      "document": {
+                        "type": "object",
+                        "properties": {
+                          "stock": {
+                            "type": "integer",
+                            "minimum": 2
+                          }
+                        },
+                        "required": [
+                          "stock"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "example": {
+          "datasets": {
+            "source": {
+              "document": {
+                "type": "object",
+                "properties": {
+                  "stock": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "stock"
+                ]
+              }
+            },
+            "target": {
+              "document": {
+                "type": "object",
+                "properties": {
+                  "stock": {
+                    "type": "integer",
+                    "minimum": 2
+                  }
+                },
+                "required": [
+                  "stock"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "contract": {
+                "enum": [
+                  "adi.v1"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "decision": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "indeterminate",
+                  "profile",
+                  "preview"
+                ]
+              },
+              "coverage": {
+                "type": "object",
+                "description": "Checks performed and omissions."
+              },
+              "result": {
+                "type": "object",
+                "description": "Measurements, dispositions or preview."
+              },
+              "metrics": {
+                "type": "object",
+                "description": "Observed counts and denominators."
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "policyDigest": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "inputDigest": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "scope": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "operation",
+              "contract",
+              "version",
+              "decision",
+              "coverage",
+              "metrics",
+              "findings",
+              "result",
+              "policyDigest",
+              "inputDigest",
+              "scope"
+            ]
+          },
+          "example": {
+            "contract": "adi.v1",
+            "coverage": {
+              "checks": [
+                "compare_record_contracts"
+              ],
+              "complete": true,
+              "skipped": []
+            },
+            "decision": "fail",
+            "findings": [
+              {
+                "action": "Review against the supplied policy",
+                "dataset": "data",
+                "field": "stock",
+                "rule": "narrowed",
+                "severity": "error"
+              }
+            ],
+            "inputDigest": "bfeeefb2670dd6380bd3d9e1e2cedecdb3899c4f0aa095a9f2c2f3c6a9f43db5",
+            "metrics": {
+              "affectedRows": 0,
+              "byDimension": {
+                "[\"narrowed\",\"stock\",null]": 1
+              },
+              "byRule": {
+                "narrowed": 1
+              },
+              "omitted": 0,
+              "violations": 1
+            },
+            "operation": "compare_record_contracts",
+            "policyDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "result": {},
+            "scope": {},
+            "version": "1.0.0-beta.1"
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Record schema compatibility before migration"
+}

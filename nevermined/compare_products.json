@@ -1,0 +1,678 @@
+{
+  "operationId": "compare_products",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "required": [
+                "sources"
+              ]
+            },
+            {
+              "required": [
+                "acquire"
+              ]
+            }
+          ],
+          "description": "Comparable feature and price matrix, disqualifiers and sensitivity to missing terms.",
+          "properties": {
+            "acquire": {
+              "description": "Explicit permitted connectors only. Limits apply before any network call.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "countries": {
+                    "items": {
+                      "maxLength": 3,
+                      "minLength": 1,
+                      "pattern": "^[A-Z]{3}$",
+                      "type": "string"
+                    },
+                    "maxItems": 4,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "doi": {
+                    "maxLength": 150,
+                    "minLength": 1,
+                    "pattern": "^10\\.[0-9]{4,9}/[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "end": {
+                    "maximum": 2100,
+                    "minimum": 1960,
+                    "type": "integer"
+                  },
+                  "kind": {
+                    "enum": [
+                      "doi",
+                      "population",
+                      "publications",
+                      "series"
+                    ],
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "query": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "start": {
+                    "maximum": 2100,
+                    "minimum": 1960,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              "maxItems": 6,
+              "minItems": 1,
+              "type": "array"
+            },
+            "as_of": {
+              "description": "Evidence cutoff in UTC. Dates after this day are excluded.",
+              "format": "date",
+              "maxLength": 10,
+              "minLength": 1,
+              "type": "string"
+            },
+            "claims": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "operator": {
+                    "enum": [
+                      "eq",
+                      "gt",
+                      "ge",
+                      "lt",
+                      "le"
+                    ],
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "period": {
+                    "maxLength": 48,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "region": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "subject": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "unit": {
+                    "maxLength": 48,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "value": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "weight": {
+                    "maximum": 100,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "subject",
+                  "field",
+                  "value"
+                ],
+                "type": "object"
+              },
+              "maxItems": 16,
+              "minItems": 1,
+              "type": "array"
+            },
+            "criteria": {
+              "items": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "maxItems": 10,
+              "minItems": 1,
+              "type": "array"
+            },
+            "max_age_days": {
+              "maximum": 3650,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "question": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "sources": {
+              "description": "Authorized nonconfidential records. Supplied facts remain unverified.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "authority": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "body": {
+                    "maxLength": 80000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "country": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "doi": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "facts": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "field": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "locator": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "period": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "region": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "subject": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "tolerance": {
+                          "maxLength": 24,
+                          "minLength": 1,
+                          "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                          "type": "string"
+                        },
+                        "unit": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "value": {
+                          "maxLength": 512,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "subject",
+                        "field",
+                        "value",
+                        "locator"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 40,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "family": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "html": {
+                    "maxLength": 80000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "journal": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "jurisdiction": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "observed": {
+                    "format": "date",
+                    "maxLength": 10,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "offer": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "base": {
+                        "maxLength": 24,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                        "type": "string"
+                      },
+                      "currency": {
+                        "maxLength": 4,
+                        "minLength": 1,
+                        "pattern": "^([A-Z]{3}|USDC)$",
+                        "type": "string"
+                      },
+                      "fees": {
+                        "maxLength": 24,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                        "type": "string"
+                      },
+                      "included": {
+                        "maximum": 100000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "market": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "overage": {
+                        "maxLength": 24,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                        "type": "string"
+                      },
+                      "period": {
+                        "enum": [
+                          "month",
+                          "year"
+                        ],
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "product": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "product",
+                      "currency",
+                      "market",
+                      "period",
+                      "base",
+                      "included",
+                      "overage"
+                    ],
+                    "type": "object"
+                  },
+                  "organization": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "pdf": {
+                    "maxLength": 150000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "population": {
+                    "maximum": 20000000000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "published": {
+                    "format": "date",
+                    "maxLength": 10,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "series": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "status": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "title": {
+                    "maxLength": 300,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "url": {
+                    "maxLength": 1024,
+                    "minLength": 1,
+                    "pattern": "^https://",
+                    "type": "string"
+                  },
+                  "year": {
+                    "maximum": 2200,
+                    "minimum": 1800,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              },
+              "maxItems": 20,
+              "minItems": 1,
+              "type": "array"
+            },
+            "usage": {
+              "maximum": 100000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "as_of",
+            "question",
+            "usage",
+            "criteria"
+          ],
+          "type": "object"
+        },
+        "example": {
+          "as_of": "2026-12-26",
+          "criteria": [
+            "base price"
+          ],
+          "question": "Which plan costs less for 900 units per month?",
+          "sources": [
+            {
+              "id": "alpha",
+              "observed": "2026-12-01",
+              "offer": {
+                "base": "10",
+                "currency": "USD",
+                "fees": "0",
+                "included": 500,
+                "market": "EU",
+                "overage": "0.01",
+                "period": "month",
+                "product": "Alpha"
+              },
+              "title": "Alpha"
+            },
+            {
+              "id": "beta",
+              "observed": "2026-12-01",
+              "offer": {
+                "base": "12",
+                "currency": "USD",
+                "fees": "0",
+                "included": 1200,
+                "market": "EU",
+                "overage": "0.01",
+                "period": "month",
+                "product": "Beta"
+              },
+              "title": "Beta"
+            }
+          ],
+          "usage": 900
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "accounting": {
+                "type": "object"
+              },
+              "as_of": {
+                "type": "string"
+              },
+              "contradictions": {
+                "type": "array"
+              },
+              "coverage": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              },
+              "missing": {
+                "type": "array"
+              },
+              "operation": {
+                "type": "string"
+              },
+              "result": {
+                "anyOf": [
+                  {
+                    "type": "array"
+                  },
+                  {
+                    "type": "object"
+                  }
+                ]
+              },
+              "sources": {
+                "type": "array"
+              },
+              "status": {
+                "enum": [
+                  "complete",
+                  "partial",
+                  "insufficient"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              },
+              "uncertainty": {
+                "type": "array"
+              },
+              "version": {
+                "const": "1.0.0-beta.1"
+              }
+            },
+            "required": [
+              "operation",
+              "version",
+              "status",
+              "as_of",
+              "summary",
+              "markdown",
+              "result",
+              "coverage",
+              "accounting",
+              "sources",
+              "missing",
+              "uncertainty",
+              "contradictions"
+            ],
+            "type": "object"
+          },
+          "example": {
+            "accounting": {
+              "bytes": 0,
+              "deduplicated": 0,
+              "hits": 0,
+              "requests": 0,
+              "reserved_micro_usd": 0,
+              "searches": 0
+            },
+            "as_of": "2026-12-26",
+            "contradictions": [],
+            "coverage": {
+              "answered": 2,
+              "basis": "source eligibility, not verification",
+              "required": 2
+            },
+            "markdown": "# Axivor Research Intelligence\ncompare_products · 1.0.0-beta.1 · complete · 2026-12-26\n\nCompare products — complete. 2 eligible records, 0 conflicts. Lowest comparable cost for supplied usage — Beta.\n\nCoverage 2 / 2\n\n## Result\n\n- {\"comparable\": true, \"criteria_evidence\": \\[{\"field\": \"base price\", \"locator\": \"offer/base\", \"period\": \"month\", \"region\": \"EU\", \"source\": \"alpha\", \"subject\": \"Alpha\", \"unit\": \"USD\", \"value\": \"10\"}, {\"field\": \"base price\", \"locator\": \"offer/base\", \"period\": \"month\", \"region\": \"EU\", \"source\": \"beta\", \"subject\": \"Beta\", \"unit\": \"USD\", \"value\": \"12\"}\\], \"formula\": \"(base + mandatory fees + excess units \\* overage) / months in commitment\", \"lowest_cost_products\": \\[\"Beta\"\\], \"offers\": \\[{\"commitment\": \"14.00\", \"excess_units\": 400, \"monthly_equivalent\": \"14.000000\", \"offer\": {\"base\": \"10\", \"currency\": \"USD\", \"fees\": \"0\", \"included\": 500, \"market\": \"EU\", \"overage\": \"0.01\", \"period\": \"month\", \"product\": \"Alpha\"}, \"source\": \"alpha\", \"units_per_month\": 900}, {\"commitment\": \"12.00\", \"excess_units\": 0, \"monthly_equivalent\": \"12.000000\", \"offer\": {\"base\": \"12\", \"currency\": \"USD\", \"fees\": \"0\", \"included\": 1200, \"market\": \"EU\", \"overage\": \"0.01\", \"period\": \"month\", \"product\": \"Beta\"}, \"source\": \"beta\", \"units_per_month\": 900}\\]}\n\n## Sources\n\n- {\"attribution\": \"Caller supplied, not independently retrieved\", \"hash\": \"2757ea6069525ec85aec744ab467c0d3e84ea304b8e813f6f69be62ef6f87098\", \"id\": \"alpha\", \"observed\": \"2026-12-01\", \"origin\": \"supplied\", \"published\": null, \"reference\": null, \"retrieved\": null, \"role\": \"record\"}\n- {\"attribution\": \"Caller supplied, not independently retrieved\", \"hash\": \"5d9cf27f92aaa8d710b1f6dd3128f557923162be1092c5e789198f6716658f53\", \"id\": \"beta\", \"observed\": \"2026-12-01\", \"origin\": \"supplied\", \"published\": null, \"reference\": null, \"retrieved\": null, \"role\": \"record\"}\n\n## Contradictions\n\n\n## Missing\n\n\n## Uncertainty\n\n- \"Supplied records and identities are unverified.\"\n\n## Accounting\n\n- {\"bytes\": 0, \"deduplicated\": 0, \"hits\": 0, \"requests\": 0, \"reserved_micro_usd\": 0, \"searches\": 0}",
+            "missing": [],
+            "operation": "compare_products",
+            "result": {
+              "comparable": true,
+              "criteria_evidence": [
+                {
+                  "field": "base price",
+                  "locator": "offer/base",
+                  "period": "month",
+                  "region": "EU",
+                  "source": "alpha",
+                  "subject": "Alpha",
+                  "unit": "USD",
+                  "value": "10"
+                },
+                {
+                  "field": "base price",
+                  "locator": "offer/base",
+                  "period": "month",
+                  "region": "EU",
+                  "source": "beta",
+                  "subject": "Beta",
+                  "unit": "USD",
+                  "value": "12"
+                }
+              ],
+              "formula": "(base + mandatory fees + excess units * overage) / months in commitment",
+              "lowest_cost_products": [
+                "Beta"
+              ],
+              "offers": [
+                {
+                  "commitment": "14.00",
+                  "excess_units": 400,
+                  "monthly_equivalent": "14.000000",
+                  "offer": {
+                    "base": "10",
+                    "currency": "USD",
+                    "fees": "0",
+                    "included": 500,
+                    "market": "EU",
+                    "overage": "0.01",
+                    "period": "month",
+                    "product": "Alpha"
+                  },
+                  "source": "alpha",
+                  "units_per_month": 900
+                },
+                {
+                  "commitment": "12.00",
+                  "excess_units": 0,
+                  "monthly_equivalent": "12.000000",
+                  "offer": {
+                    "base": "12",
+                    "currency": "USD",
+                    "fees": "0",
+                    "included": 1200,
+                    "market": "EU",
+                    "overage": "0.01",
+                    "period": "month",
+                    "product": "Beta"
+                  },
+                  "source": "beta",
+                  "units_per_month": 900
+                }
+              ]
+            },
+            "sources": [
+              {
+                "attribution": "Caller supplied, not independently retrieved",
+                "hash": "2757ea6069525ec85aec744ab467c0d3e84ea304b8e813f6f69be62ef6f87098",
+                "id": "alpha",
+                "observed": "2026-12-01",
+                "origin": "supplied",
+                "published": null,
+                "reference": null,
+                "retrieved": null,
+                "role": "record"
+              },
+              {
+                "attribution": "Caller supplied, not independently retrieved",
+                "hash": "5d9cf27f92aaa8d710b1f6dd3128f557923162be1092c5e789198f6716658f53",
+                "id": "beta",
+                "observed": "2026-12-01",
+                "origin": "supplied",
+                "published": null,
+                "reference": null,
+                "retrieved": null,
+                "role": "record"
+              }
+            ],
+            "status": "complete",
+            "summary": "Compare products — complete. 2 eligible records, 0 conflicts. Lowest comparable cost for supplied usage — Beta.",
+            "uncertainty": [
+              "Supplied records and identities are unverified."
+            ],
+            "version": "1.0.0-beta.1"
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "price": {
+      "amount": "0.090",
+      "currency": "USD",
+      "mode": "fixed"
+    },
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ]
+  },
+  "description": "Compare products by cost for a usage scenario"
+}

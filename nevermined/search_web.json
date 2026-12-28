@@ -1,0 +1,471 @@
+{
+  "operationId": "search_web",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "additionalProperties": false,
+          "description": "Ranked links with date and relevance rationale where display is licensed. No claim verification.",
+          "properties": {
+            "as_of": {
+              "description": "Evidence cutoff in UTC. Dates after this day are excluded.",
+              "format": "date",
+              "maxLength": 10,
+              "minLength": 1,
+              "type": "string"
+            },
+            "query": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            "sources": {
+              "description": "Authorized nonconfidential records. Supplied facts remain unverified.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "authority": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "body": {
+                    "maxLength": 80000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "country": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "doi": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "facts": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "field": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "locator": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "period": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "region": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "subject": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "tolerance": {
+                          "maxLength": 24,
+                          "minLength": 1,
+                          "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                          "type": "string"
+                        },
+                        "unit": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "value": {
+                          "maxLength": 512,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "subject",
+                        "field",
+                        "value",
+                        "locator"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 40,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "family": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "html": {
+                    "maxLength": 80000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "journal": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "jurisdiction": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "observed": {
+                    "format": "date",
+                    "maxLength": 10,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "offer": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "base": {
+                        "maxLength": 24,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                        "type": "string"
+                      },
+                      "currency": {
+                        "maxLength": 4,
+                        "minLength": 1,
+                        "pattern": "^([A-Z]{3}|USDC)$",
+                        "type": "string"
+                      },
+                      "fees": {
+                        "maxLength": 24,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                        "type": "string"
+                      },
+                      "included": {
+                        "maximum": 100000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "market": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "overage": {
+                        "maxLength": 24,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                        "type": "string"
+                      },
+                      "period": {
+                        "enum": [
+                          "month",
+                          "year"
+                        ],
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "product": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "product",
+                      "currency",
+                      "market",
+                      "period",
+                      "base",
+                      "included",
+                      "overage"
+                    ],
+                    "type": "object"
+                  },
+                  "organization": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "pdf": {
+                    "maxLength": 150000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "population": {
+                    "maximum": 20000000000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "published": {
+                    "format": "date",
+                    "maxLength": 10,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "series": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "status": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "title": {
+                    "maxLength": 300,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "url": {
+                    "maxLength": 1024,
+                    "minLength": 1,
+                    "pattern": "^https://",
+                    "type": "string"
+                  },
+                  "year": {
+                    "maximum": 2200,
+                    "minimum": 1800,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              },
+              "maxItems": 20,
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "as_of",
+            "query",
+            "sources"
+          ],
+          "type": "object"
+        },
+        "example": {
+          "as_of": "2026-12-26",
+          "query": "water quality",
+          "sources": [
+            {
+              "authority": "regulator",
+              "body": "Drinking water results",
+              "id": "notice",
+              "published": "2026-11-02",
+              "title": "Water quality report",
+              "url": "https://agency.example/water"
+            },
+            {
+              "body": "Sample locations",
+              "id": "update",
+              "published": "2026-12-04",
+              "title": "Updates about water",
+              "url": "https://news.example/update"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "accounting": {
+                "type": "object"
+              },
+              "as_of": {
+                "type": "string"
+              },
+              "contradictions": {
+                "type": "array"
+              },
+              "coverage": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              },
+              "missing": {
+                "type": "array"
+              },
+              "operation": {
+                "type": "string"
+              },
+              "result": {
+                "anyOf": [
+                  {
+                    "type": "array"
+                  },
+                  {
+                    "type": "object"
+                  }
+                ]
+              },
+              "sources": {
+                "type": "array"
+              },
+              "status": {
+                "enum": [
+                  "complete",
+                  "partial",
+                  "insufficient"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              },
+              "uncertainty": {
+                "type": "array"
+              },
+              "version": {
+                "const": "1.0.0-beta.1"
+              }
+            },
+            "required": [
+              "operation",
+              "version",
+              "status",
+              "as_of",
+              "summary",
+              "markdown",
+              "result",
+              "coverage",
+              "accounting",
+              "sources",
+              "missing",
+              "uncertainty",
+              "contradictions"
+            ],
+            "type": "object"
+          },
+          "example": {
+            "accounting": {
+              "bytes": 0,
+              "deduplicated": 0,
+              "hits": 0,
+              "requests": 0,
+              "reserved_micro_usd": 0,
+              "searches": 0
+            },
+            "as_of": "2026-12-26",
+            "contradictions": [],
+            "coverage": {
+              "answered": 2,
+              "basis": "source eligibility, not verification",
+              "required": 2
+            },
+            "markdown": "# Axivor Research Intelligence\nsearch_web · 1.0.0-beta.1 · complete · 2026-12-26\n\nSearch web — complete. 2 eligible records, 0 conflicts.\n\nCoverage 2 / 2\n\n## Result\n\n- {\"authority\": \"regulator\", \"published\": \"2026-11-02\", \"reference\": \"https://agency.example/water\", \"role\": \"candidate only\", \"score\": 2, \"source\": \"notice\", \"term_matches\": \\[\\[\"quality\", \"water\"\\]\\], \"title\": \"Water quality report\"}\n- {\"authority\": null, \"published\": \"2026-12-04\", \"reference\": \"https://news.example/update\", \"role\": \"candidate only\", \"score\": 1, \"source\": \"update\", \"term_matches\": \\[\\[\"water\"\\]\\], \"title\": \"Updates about water\"}\n\n## Sources\n\n- {\"attribution\": \"Caller supplied, not independently retrieved\", \"hash\": \"52822d6fdb4503d64c9f46d17fd7aa83a4a7c05b3a29db250f4ab8dd0763dd54\", \"id\": \"notice\", \"observed\": null, \"origin\": \"supplied\", \"published\": \"2026-11-02\", \"reference\": \"https://agency.example/water\", \"retrieved\": null, \"role\": \"record\"}\n- {\"attribution\": \"Caller supplied, not independently retrieved\", \"hash\": \"d92830a2dd52ee06d58b1c2ae794895c25a2ec0773fd1fc5b02f55c601c2207b\", \"id\": \"update\", \"observed\": null, \"origin\": \"supplied\", \"published\": \"2026-12-04\", \"reference\": \"https://news.example/update\", \"retrieved\": null, \"role\": \"record\"}\n\n## Contradictions\n\n\n## Missing\n\n\n## Uncertainty\n\n- \"Supplied records and identities are unverified.\"\n\n## Accounting\n\n- {\"bytes\": 0, \"deduplicated\": 0, \"hits\": 0, \"requests\": 0, \"reserved_micro_usd\": 0, \"searches\": 0}",
+            "missing": [],
+            "operation": "search_web",
+            "result": [
+              {
+                "authority": "regulator",
+                "published": "2026-11-02",
+                "reference": "https://agency.example/water",
+                "role": "candidate only",
+                "score": 2,
+                "source": "notice",
+                "term_matches": [
+                  [
+                    "quality",
+                    "water"
+                  ]
+                ],
+                "title": "Water quality report"
+              },
+              {
+                "authority": null,
+                "published": "2026-12-04",
+                "reference": "https://news.example/update",
+                "role": "candidate only",
+                "score": 1,
+                "source": "update",
+                "term_matches": [
+                  [
+                    "water"
+                  ]
+                ],
+                "title": "Updates about water"
+              }
+            ],
+            "sources": [
+              {
+                "attribution": "Caller supplied, not independently retrieved",
+                "hash": "52822d6fdb4503d64c9f46d17fd7aa83a4a7c05b3a29db250f4ab8dd0763dd54",
+                "id": "notice",
+                "observed": null,
+                "origin": "supplied",
+                "published": "2026-11-02",
+                "reference": "https://agency.example/water",
+                "retrieved": null,
+                "role": "record"
+              },
+              {
+                "attribution": "Caller supplied, not independently retrieved",
+                "hash": "d92830a2dd52ee06d58b1c2ae794895c25a2ec0773fd1fc5b02f55c601c2207b",
+                "id": "update",
+                "observed": null,
+                "origin": "supplied",
+                "published": "2026-12-04",
+                "reference": "https://news.example/update",
+                "retrieved": null,
+                "role": "record"
+              }
+            ],
+            "status": "complete",
+            "summary": "Search web — complete. 2 eligible records, 0 conflicts.",
+            "uncertainty": [
+              "Supplied records and identities are unverified."
+            ],
+            "version": "1.0.0-beta.1"
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "price": {
+      "amount": "0.010",
+      "currency": "USD",
+      "mode": "fixed"
+    },
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ]
+  },
+  "description": "Rank supplied web search results by relevance"
+}

@@ -1,0 +1,1579 @@
+{
+  "operationId": "data_audit_migration",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "type": "object",
+          "examples": [
+            {
+              "contract": "adi.v1",
+              "scope": {
+                "name": "demo-catalog",
+                "cutoff": "2026-12-01T00:00:00Z",
+                "extent": "sample"
+              },
+              "datasets": {
+                "source": {
+                  "format": "csv",
+                  "delimiter": ",",
+                  "text": "sku,price\n001,10.10\n002,20.20\n003,4.00\n"
+                },
+                "target": {
+                  "format": "records",
+                  "rows": [
+                    {
+                      "id": "002",
+                      "amount": "19.20"
+                    },
+                    {
+                      "id": "003",
+                      "amount": "4.00"
+                    },
+                    {
+                      "id": "001",
+                      "amount": "11.10"
+                    }
+                  ]
+                }
+              },
+              "policy": {
+                "version": "catalog-1",
+                "mapping": {
+                  "sku": "id",
+                  "price": "amount"
+                },
+                "key": [
+                  "id"
+                ],
+                "fields": {
+                  "id": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "amount": {
+                    "type": "decimal",
+                    "precision": 8,
+                    "scale": 2,
+                    "unit": "EUR",
+                    "required": true
+                  }
+                },
+                "absoluteTolerance": {
+                  "amount": "0.00"
+                }
+              },
+              "report": {
+                "markdown": true,
+                "maxFindings": 10
+              }
+            }
+          ],
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "contract": {
+                  "enum": [
+                    "adi.v1"
+                  ],
+                  "description": "Input contract version."
+                },
+                "scope": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "cutoff": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "extent": {
+                      "enum": [
+                        "sample",
+                        "full"
+                      ]
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Extract labels, cutoff and extent."
+                },
+                "datasets": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "format": {
+                          "enum": [
+                            "csv",
+                            "tsv",
+                            "records",
+                            "json",
+                            "ndjson"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "CSV, TSV, JSON or NDJSON text."
+                        },
+                        "delimiter": {
+                          "enum": [
+                            ",",
+                            ";",
+                            "\t",
+                            "|",
+                            "auto"
+                          ]
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          },
+                          "minItems": 0,
+                          "maxItems": 10000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "format"
+                      ],
+                      "oneOf": [
+                        {
+                          "properties": {
+                            "format": {
+                              "enum": [
+                                "records"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "rows"
+                          ],
+                          "not": {
+                            "required": [
+                              "text"
+                            ]
+                          }
+                        },
+                        {
+                          "properties": {
+                            "format": {
+                              "not": {
+                                "enum": [
+                                  "records"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "text"
+                          ],
+                          "not": {
+                            "required": [
+                              "rows"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "target": {
+                      "type": "object",
+                      "properties": {
+                        "format": {
+                          "enum": [
+                            "csv",
+                            "tsv",
+                            "records",
+                            "json",
+                            "ndjson"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "CSV, TSV, JSON or NDJSON text."
+                        },
+                        "delimiter": {
+                          "enum": [
+                            ",",
+                            ";",
+                            "\t",
+                            "|",
+                            "auto"
+                          ]
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          },
+                          "minItems": 0,
+                          "maxItems": 10000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "format"
+                      ],
+                      "oneOf": [
+                        {
+                          "properties": {
+                            "format": {
+                              "enum": [
+                                "records"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "rows"
+                          ],
+                          "not": {
+                            "required": [
+                              "text"
+                            ]
+                          }
+                        },
+                        {
+                          "properties": {
+                            "format": {
+                              "not": {
+                                "enum": [
+                                  "records"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "text"
+                          ],
+                          "not": {
+                            "required": [
+                              "rows"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "source",
+                    "target"
+                  ],
+                  "description": "Inline evidence by role."
+                },
+                "policy": {
+                  "type": "object",
+                  "properties": {
+                    "absoluteTolerance": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      },
+                      "maxProperties": 64,
+                      "minProperties": 1
+                    },
+                    "columns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "exclude": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "expected": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      },
+                      "maxProperties": 64,
+                      "minProperties": 1
+                    },
+                    "exportSafety": {
+                      "type": "boolean"
+                    },
+                    "fields": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "enum": [
+                              "string",
+                              "integer",
+                              "boolean",
+                              "decimal",
+                              "number",
+                              "date",
+                              "timestamp",
+                              "any"
+                            ]
+                          },
+                          "required": {
+                            "type": "boolean"
+                          },
+                          "nullable": {
+                            "type": "boolean"
+                          },
+                          "allowed": {
+                            "type": "array",
+                            "items": {},
+                            "minItems": 1,
+                            "maxItems": 64
+                          },
+                          "min": {
+                            "type": [
+                              "integer",
+                              "string"
+                            ]
+                          },
+                          "max": {
+                            "type": [
+                              "integer",
+                              "string"
+                            ]
+                          },
+                          "minLength": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 8192
+                          },
+                          "maxLength": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 8192
+                          },
+                          "precision": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 38
+                          },
+                          "scale": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 12
+                          },
+                          "unit": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "severity": {
+                            "enum": [
+                              "warning",
+                              "error"
+                            ]
+                          },
+                          "unique": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "minProperties": 1
+                      },
+                      "maxProperties": 64,
+                      "minProperties": 1
+                    },
+                    "foldHeaders": {
+                      "type": "boolean"
+                    },
+                    "group": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "invariants": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "left": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "right": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "op": {
+                            "enum": [
+                              "eq",
+                              "ne",
+                              "lt",
+                              "le",
+                              "ge",
+                              "gt"
+                            ]
+                          },
+                          "numeric": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "left",
+                          "right",
+                          "op"
+                        ]
+                      },
+                      "minItems": 1,
+                      "maxItems": 64
+                    },
+                    "key": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "mapping": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "maxProperties": 64,
+                      "minProperties": 1
+                    },
+                    "measures": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "minimumGroup": {
+                      "type": "integer",
+                      "minimum": 4,
+                      "maximum": 10000
+                    },
+                    "outliers": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "required": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "reserved": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "schema": {
+                      "type": [
+                        "object",
+                        "boolean"
+                      ]
+                    },
+                    "sentinels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "thresholds": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "maxProperties": 64,
+                      "minProperties": 1
+                    },
+                    "unitField": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "key",
+                    "mapping"
+                  ],
+                  "description": "Rules. Supply decimals as strings."
+                },
+                "report": {
+                  "type": "object",
+                  "properties": {
+                    "markdown": {
+                      "type": "boolean"
+                    },
+                    "maxFindings": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Finding cap and Markdown preference."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "datasets",
+                "policy"
+              ],
+              "title": "General commercial input"
+            },
+            {
+              "title": "Guided synthetic example",
+              "type": "object",
+              "default": {
+                "contract": "adi.v1",
+                "scope": {
+                  "name": "demo-catalog",
+                  "cutoff": "2026-12-01T00:00:00Z",
+                  "extent": "sample"
+                },
+                "datasets": {
+                  "source": {
+                    "format": "csv",
+                    "delimiter": ",",
+                    "text": "sku,price\n001,10.10\n002,20.20\n003,4.00\n"
+                  },
+                  "target": {
+                    "format": "records",
+                    "rows": [
+                      {
+                        "id": "002",
+                        "amount": "19.20"
+                      },
+                      {
+                        "id": "003",
+                        "amount": "4.00"
+                      },
+                      {
+                        "id": "001",
+                        "amount": "11.10"
+                      }
+                    ]
+                  }
+                },
+                "policy": {
+                  "version": "catalog-1",
+                  "mapping": {
+                    "sku": "id",
+                    "price": "amount"
+                  },
+                  "key": [
+                    "id"
+                  ],
+                  "fields": {
+                    "id": {
+                      "type": "string",
+                      "required": true
+                    },
+                    "amount": {
+                      "type": "decimal",
+                      "precision": 8,
+                      "scale": 2,
+                      "unit": "EUR",
+                      "required": true
+                    }
+                  },
+                  "absoluteTolerance": {
+                    "amount": "0.00"
+                  }
+                },
+                "report": {
+                  "markdown": true,
+                  "maxFindings": 10
+                }
+              },
+              "properties": {
+                "contract": {
+                  "type": "string",
+                  "default": "adi.v1",
+                  "enum": [
+                    "adi.v1"
+                  ]
+                },
+                "scope": {
+                  "type": "object",
+                  "default": {
+                    "name": "demo-catalog",
+                    "cutoff": "2026-12-01T00:00:00Z",
+                    "extent": "sample"
+                  },
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "default": "demo-catalog",
+                      "enum": [
+                        "demo-catalog"
+                      ]
+                    },
+                    "cutoff": {
+                      "type": "string",
+                      "default": "2026-12-01T00:00:00Z",
+                      "enum": [
+                        "2026-12-01T00:00:00Z"
+                      ]
+                    },
+                    "extent": {
+                      "type": "string",
+                      "default": "sample",
+                      "enum": [
+                        "sample"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "name",
+                    "cutoff",
+                    "extent"
+                  ]
+                },
+                "datasets": {
+                  "type": "object",
+                  "default": {
+                    "source": {
+                      "format": "csv",
+                      "delimiter": ",",
+                      "text": "sku,price\n001,10.10\n002,20.20\n003,4.00\n"
+                    },
+                    "target": {
+                      "format": "records",
+                      "rows": [
+                        {
+                          "id": "002",
+                          "amount": "19.20"
+                        },
+                        {
+                          "id": "003",
+                          "amount": "4.00"
+                        },
+                        {
+                          "id": "001",
+                          "amount": "11.10"
+                        }
+                      ]
+                    }
+                  },
+                  "properties": {
+                    "source": {
+                      "type": "object",
+                      "default": {
+                        "format": "csv",
+                        "delimiter": ",",
+                        "text": "sku,price\n001,10.10\n002,20.20\n003,4.00\n"
+                      },
+                      "properties": {
+                        "format": {
+                          "type": "string",
+                          "default": "csv",
+                          "enum": [
+                            "csv"
+                          ]
+                        },
+                        "delimiter": {
+                          "type": "string",
+                          "default": ",",
+                          "enum": [
+                            ","
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "default": "sku,price\n001,10.10\n002,20.20\n003,4.00\n",
+                          "enum": [
+                            "sku,price\n001,10.10\n002,20.20\n003,4.00\n"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "format",
+                        "delimiter",
+                        "text"
+                      ]
+                    },
+                    "target": {
+                      "type": "object",
+                      "default": {
+                        "format": "records",
+                        "rows": [
+                          {
+                            "id": "002",
+                            "amount": "19.20"
+                          },
+                          {
+                            "id": "003",
+                            "amount": "4.00"
+                          },
+                          {
+                            "id": "001",
+                            "amount": "11.10"
+                          }
+                        ]
+                      },
+                      "properties": {
+                        "format": {
+                          "type": "string",
+                          "default": "records",
+                          "enum": [
+                            "records"
+                          ]
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "default": {
+                                  "id": "002",
+                                  "amount": "19.20"
+                                },
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "default": "002",
+                                    "enum": [
+                                      "002"
+                                    ]
+                                  },
+                                  "amount": {
+                                    "type": "string",
+                                    "default": "19.20",
+                                    "enum": [
+                                      "19.20"
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "id",
+                                  "amount"
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "default": {
+                                  "id": "003",
+                                  "amount": "4.00"
+                                },
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "default": "003",
+                                    "enum": [
+                                      "003"
+                                    ]
+                                  },
+                                  "amount": {
+                                    "type": "string",
+                                    "default": "4.00",
+                                    "enum": [
+                                      "4.00"
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "id",
+                                  "amount"
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "default": {
+                                  "id": "001",
+                                  "amount": "11.10"
+                                },
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "default": "001",
+                                    "enum": [
+                                      "001"
+                                    ]
+                                  },
+                                  "amount": {
+                                    "type": "string",
+                                    "default": "11.10",
+                                    "enum": [
+                                      "11.10"
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "id",
+                                  "amount"
+                                ]
+                              }
+                            ]
+                          },
+                          "minItems": 3,
+                          "maxItems": 3,
+                          "default": [
+                            {
+                              "id": "002",
+                              "amount": "19.20"
+                            },
+                            {
+                              "id": "003",
+                              "amount": "4.00"
+                            },
+                            {
+                              "id": "001",
+                              "amount": "11.10"
+                            }
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "format",
+                        "rows"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "source",
+                    "target"
+                  ]
+                },
+                "policy": {
+                  "type": "object",
+                  "default": {
+                    "version": "catalog-1",
+                    "mapping": {
+                      "sku": "id",
+                      "price": "amount"
+                    },
+                    "key": [
+                      "id"
+                    ],
+                    "fields": {
+                      "id": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "amount": {
+                        "type": "decimal",
+                        "precision": 8,
+                        "scale": 2,
+                        "unit": "EUR",
+                        "required": true
+                      }
+                    },
+                    "absoluteTolerance": {
+                      "amount": "0.00"
+                    }
+                  },
+                  "properties": {
+                    "version": {
+                      "type": "string",
+                      "default": "catalog-1",
+                      "enum": [
+                        "catalog-1"
+                      ]
+                    },
+                    "mapping": {
+                      "type": "object",
+                      "default": {
+                        "sku": "id",
+                        "price": "amount"
+                      },
+                      "properties": {
+                        "sku": {
+                          "type": "string",
+                          "default": "id",
+                          "enum": [
+                            "id"
+                          ]
+                        },
+                        "price": {
+                          "type": "string",
+                          "default": "amount",
+                          "enum": [
+                            "amount"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "sku",
+                        "price"
+                      ]
+                    },
+                    "key": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "default": "id",
+                        "enum": [
+                          "id"
+                        ]
+                      },
+                      "minItems": 1,
+                      "maxItems": 1,
+                      "default": [
+                        "id"
+                      ]
+                    },
+                    "fields": {
+                      "type": "object",
+                      "default": {
+                        "id": {
+                          "type": "string",
+                          "required": true
+                        },
+                        "amount": {
+                          "type": "decimal",
+                          "precision": 8,
+                          "scale": 2,
+                          "unit": "EUR",
+                          "required": true
+                        }
+                      },
+                      "properties": {
+                        "id": {
+                          "type": "object",
+                          "default": {
+                            "type": "string",
+                            "required": true
+                          },
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "default": "string",
+                              "enum": [
+                                "string"
+                              ]
+                            },
+                            "required": {
+                              "type": "boolean",
+                              "default": true,
+                              "enum": [
+                                true
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "type",
+                            "required"
+                          ]
+                        },
+                        "amount": {
+                          "type": "object",
+                          "default": {
+                            "type": "decimal",
+                            "precision": 8,
+                            "scale": 2,
+                            "unit": "EUR",
+                            "required": true
+                          },
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "default": "decimal",
+                              "enum": [
+                                "decimal"
+                              ]
+                            },
+                            "precision": {
+                              "type": "integer",
+                              "default": 8,
+                              "enum": [
+                                8
+                              ]
+                            },
+                            "scale": {
+                              "type": "integer",
+                              "default": 2,
+                              "enum": [
+                                2
+                              ]
+                            },
+                            "unit": {
+                              "type": "string",
+                              "default": "EUR",
+                              "enum": [
+                                "EUR"
+                              ]
+                            },
+                            "required": {
+                              "type": "boolean",
+                              "default": true,
+                              "enum": [
+                                true
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "type",
+                            "precision",
+                            "scale",
+                            "unit",
+                            "required"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "amount"
+                      ]
+                    },
+                    "absoluteTolerance": {
+                      "type": "object",
+                      "default": {
+                        "amount": "0.00"
+                      },
+                      "properties": {
+                        "amount": {
+                          "type": "string",
+                          "default": "0.00",
+                          "enum": [
+                            "0.00"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "amount"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "version",
+                    "mapping",
+                    "key",
+                    "fields",
+                    "absoluteTolerance"
+                  ]
+                },
+                "report": {
+                  "type": "object",
+                  "default": {
+                    "markdown": true,
+                    "maxFindings": 10
+                  },
+                  "properties": {
+                    "markdown": {
+                      "type": "boolean",
+                      "default": true,
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "maxFindings": {
+                      "type": "integer",
+                      "default": 10,
+                      "enum": [
+                        10
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "markdown",
+                    "maxFindings"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "contract",
+                "scope",
+                "datasets",
+                "policy",
+                "report"
+              ],
+              "enum": [
+                {
+                  "contract": "adi.v1",
+                  "scope": {
+                    "name": "demo-catalog",
+                    "cutoff": "2026-12-01T00:00:00Z",
+                    "extent": "sample"
+                  },
+                  "datasets": {
+                    "source": {
+                      "format": "csv",
+                      "delimiter": ",",
+                      "text": "sku,price\n001,10.10\n002,20.20\n003,4.00\n"
+                    },
+                    "target": {
+                      "format": "records",
+                      "rows": [
+                        {
+                          "id": "002",
+                          "amount": "19.20"
+                        },
+                        {
+                          "id": "003",
+                          "amount": "4.00"
+                        },
+                        {
+                          "id": "001",
+                          "amount": "11.10"
+                        }
+                      ]
+                    }
+                  },
+                  "policy": {
+                    "version": "catalog-1",
+                    "mapping": {
+                      "sku": "id",
+                      "price": "amount"
+                    },
+                    "key": [
+                      "id"
+                    ],
+                    "fields": {
+                      "id": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "amount": {
+                        "type": "decimal",
+                        "precision": 8,
+                        "scale": 2,
+                        "unit": "EUR",
+                        "required": true
+                      }
+                    },
+                    "absoluteTolerance": {
+                      "amount": "0.00"
+                    }
+                  },
+                  "report": {
+                    "markdown": true,
+                    "maxFindings": 10
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "example": {
+          "contract": "adi.v1",
+          "scope": {
+            "name": "demo-catalog",
+            "cutoff": "2026-12-01T00:00:00Z",
+            "extent": "sample"
+          },
+          "datasets": {
+            "source": {
+              "format": "csv",
+              "delimiter": ",",
+              "text": "sku,price\n001,10.10\n002,20.20\n003,4.00\n"
+            },
+            "target": {
+              "format": "records",
+              "rows": [
+                {
+                  "id": "002",
+                  "amount": "19.20"
+                },
+                {
+                  "id": "003",
+                  "amount": "4.00"
+                },
+                {
+                  "id": "001",
+                  "amount": "11.10"
+                }
+              ]
+            }
+          },
+          "policy": {
+            "version": "catalog-1",
+            "mapping": {
+              "sku": "id",
+              "price": "amount"
+            },
+            "key": [
+              "id"
+            ],
+            "fields": {
+              "id": {
+                "type": "string",
+                "required": true
+              },
+              "amount": {
+                "type": "decimal",
+                "precision": 8,
+                "scale": 2,
+                "unit": "EUR",
+                "required": true
+              }
+            },
+            "absoluteTolerance": {
+              "amount": "0.00"
+            }
+          },
+          "report": {
+            "markdown": false,
+            "maxFindings": 1
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "contract": {
+                "enum": [
+                  "adi.v1"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "decision": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "indeterminate",
+                  "profile",
+                  "preview"
+                ]
+              },
+              "coverage": {
+                "type": "object",
+                "description": "Checks performed and omissions."
+              },
+              "result": {
+                "type": "object",
+                "description": "Measurements, dispositions or preview."
+              },
+              "metrics": {
+                "type": "object",
+                "description": "Observed counts and denominators."
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "policyDigest": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "inputDigest": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "scope": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "operation",
+              "contract",
+              "version",
+              "decision",
+              "coverage",
+              "metrics",
+              "findings",
+              "result",
+              "policyDigest",
+              "inputDigest",
+              "scope"
+            ]
+          },
+          "example": {
+            "contract": "adi.v1",
+            "coverage": {
+              "checks": [
+                "audit_migration",
+                "mapping",
+                "completeness",
+                "fields",
+                "keys",
+                "record_comparison",
+                "totals"
+              ],
+              "complete": true,
+              "skipped": []
+            },
+            "decision": "fail",
+            "findings": [
+              {
+                "action": "Review both linked records",
+                "dataset": "source",
+                "delta": "1.00",
+                "field": "amount",
+                "row": 1,
+                "rule": "changed",
+                "severity": "error",
+                "sourceColumn": "price",
+                "sourceState": "present",
+                "targetPath": "/rows/2/amount",
+                "targetRow": 3,
+                "targetState": "present"
+              }
+            ],
+            "inputDigest": "0ee749566dd37b4e0569e70dd4c7d890884474ca03d2935d124b0a7df3ef73f6",
+            "markdown": "## Audit Migration — fail\n\nViolations: 2 · affected rows: 2 · omitted findings: 1\n\nChecked: audit_migration, mapping, completeness, fields, keys, record_comparison, totals\n\nScope: {\"cutoff\":\"2026-12-01T00:00:00Z\",\"extent\":\"sample\",\"name\":\"demo-catalog\"}\n\n**Records** {\"source\":3,\"target\":3}\n\n**Counts** {\"changed\":2,\"exact\":1,\"matched\":3,\"source\":3,\"source\\_missing\":0,\"source\\_unexpected\":0,\"source\\_unresolved\":0,\"target\":3,\"target\\_missing\":0,\"target\\_unexpected\":0,\"target\\_unresolved\":0}\n\n**Totals** \\[{\"delta\":\"0.00\",\"group\":\\[\\],\"groupFields\":\\[\\],\"measure\":\"amount\",\"source\":{\"excluded\":0,\"n\":3,\"sum\":\"34.30\"},\"target\":{\"excluded\":0,\"n\":3,\"sum\":\"34.30\"},\"unit\":\"EUR\"}\\]\n\n**Summary** {\"advisory\":0,\"blocking\":2,\"complete\":true}\n\n- {\"dataset\":\"source\",\"delta\":\"1.00\",\"field\":\"amount\",\"row\":1,\"rule\":\"changed\",\"severity\":\"error\",\"sourceColumn\":\"price\",\"sourceState\":\"present\",\"targetPath\":\"/rows/2/amount\",\"targetRow\":3,\"targetState\":\"present\"} — Review both linked records",
+            "metrics": {
+              "affectedRows": 2,
+              "byDimension": {
+                "[\"changed\",\"amount\",null]": 2
+              },
+              "byRule": {
+                "changed": 2
+              },
+              "omitted": 1,
+              "violations": 2
+            },
+            "operation": "audit_migration",
+            "policyDigest": "e2e2d7b20cc006ace3a55e4c514e810d19a428a92e029b6cdf1c809faf6b66cb",
+            "result": {
+              "comparedFields": [
+                "amount",
+                "id"
+              ],
+              "completeness": {
+                "amount": {
+                  "denominator": 3,
+                  "present": 3,
+                  "states": {
+                    "present": 3
+                  }
+                },
+                "id": {
+                  "denominator": 3,
+                  "present": 3,
+                  "states": {
+                    "present": 3
+                  }
+                }
+              },
+              "counts": {
+                "changed": 2,
+                "exact": 1,
+                "matched": 3,
+                "source": 3,
+                "source_missing": 0,
+                "source_unexpected": 0,
+                "source_unresolved": 0,
+                "target": 3,
+                "target_missing": 0,
+                "target_unexpected": 0,
+                "target_unresolved": 0
+              },
+              "dispositions": {
+                "source": {
+                  "changed": [
+                    1,
+                    2
+                  ],
+                  "exact": [
+                    3
+                  ]
+                },
+                "target": {
+                  "changed": [
+                    3,
+                    1
+                  ],
+                  "exact": [
+                    2
+                  ]
+                }
+              },
+              "layouts": {
+                "source": {
+                  "delimiter": ",",
+                  "headers": [
+                    "sku",
+                    "price"
+                  ]
+                }
+              },
+              "pairs": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "projection": {
+                "excluded": [],
+                "mapping": {
+                  "price": "amount",
+                  "sku": "id"
+                },
+                "unmapped": []
+              },
+              "records": {
+                "source": 3,
+                "target": 3
+              },
+              "summary": {
+                "advisory": 0,
+                "blocking": 2,
+                "complete": true
+              },
+              "totals": [
+                {
+                  "delta": "0.00",
+                  "group": [],
+                  "groupFields": [],
+                  "measure": "amount",
+                  "source": {
+                    "excluded": 0,
+                    "n": 3,
+                    "sum": "34.30"
+                  },
+                  "target": {
+                    "excluded": 0,
+                    "n": 3,
+                    "sum": "34.30"
+                  },
+                  "unit": "EUR"
+                }
+              ]
+            },
+            "scope": {
+              "cutoff": "2026-12-01T00:00:00Z",
+              "extent": "sample",
+              "name": "demo-catalog"
+            },
+            "version": "1.0.0-beta.1"
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Data migration checks for source and target records"
+}

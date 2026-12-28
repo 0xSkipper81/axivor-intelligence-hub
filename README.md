@@ -2,7 +2,7 @@
 
 **Turn evidence into decisions. Give your agents the tools to check, reconcile and explain.**
 
-[Axivor](https://axivor.eu) · [Live tool catalog](https://ax-x201-vgd7cd74bq-ew.a.run.app/) · [Developer quickstart](axivor-kit/README.md) · [OpenAPI](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json)
+[Axivor](https://axivor.eu) · [Live tool catalog](https://ax-x201-vgd7cd74bq-ew.a.run.app/) · [Developer quickstart](axivor-kit/README.md) · [Nevermined contracts and unsigned quote](NEVERMINED.md) · [OpenAPI](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json)
 
 ![161 operations](https://img.shields.io/badge/operations-161-00BCD4)
 ![36 workflows](https://img.shields.io/badge/workflows-36-8B5CF6)

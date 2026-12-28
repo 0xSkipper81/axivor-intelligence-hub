@@ -1,0 +1,2042 @@
+{
+  "operationId": "api_compare_mcp_catalogs",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "anyOf": [
+            {
+              "default": {
+                "oldTools": [
+                  {
+                    "name": "get_invoice",
+                    "description": "Read one invoice by identifier.",
+                    "inputSchema": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Invoice alias."
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "outputSchema": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "annotations": {
+                      "readOnlyHint": true,
+                      "destructiveHint": false,
+                      "openWorldHint": false
+                    }
+                  }
+                ],
+                "tools": [
+                  {
+                    "name": "get_invoice",
+                    "description": "Read one invoice by identifier.",
+                    "inputSchema": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Invoice alias.",
+                          "minLength": 3
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "outputSchema": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "annotations": {
+                      "readOnlyHint": true,
+                      "destructiveHint": false,
+                      "openWorldHint": false
+                    }
+                  }
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "oldTools": {
+                  "default": [
+                    {
+                      "name": "get_invoice",
+                      "description": "Read one invoice by identifier.",
+                      "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Invoice alias."
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "outputSchema": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "annotations": {
+                        "readOnlyHint": true,
+                        "destructiveHint": false,
+                        "openWorldHint": false
+                      }
+                    }
+                  ],
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "prefixItems": [
+                    {
+                      "default": {
+                        "name": "get_invoice",
+                        "description": "Read one invoice by identifier.",
+                        "inputSchema": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "description": "Invoice alias."
+                            }
+                          },
+                          "required": [
+                            "id"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "outputSchema": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "annotations": {
+                          "readOnlyHint": true,
+                          "destructiveHint": false,
+                          "openWorldHint": false
+                        }
+                      },
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "default": "get_invoice",
+                          "type": "string"
+                        },
+                        "description": {
+                          "default": "Read one invoice by identifier.",
+                          "type": "string"
+                        },
+                        "inputSchema": {
+                          "default": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "Invoice alias."
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "default": "object",
+                              "type": "string"
+                            },
+                            "properties": {
+                              "default": {
+                                "id": {
+                                  "type": "string",
+                                  "description": "Invoice alias."
+                                }
+                              },
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "default": {
+                                    "type": "string",
+                                    "description": "Invoice alias."
+                                  },
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "default": "string",
+                                      "type": "string"
+                                    },
+                                    "description": {
+                                      "default": "Invoice alias.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "description"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "required": {
+                              "default": [
+                                "id"
+                              ],
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 1,
+                              "prefixItems": [
+                                {
+                                  "default": "id",
+                                  "type": "string"
+                                }
+                              ],
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "default": "id",
+                                    "type": "string"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "properties",
+                            "required",
+                            "additionalProperties"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "outputSchema": {
+                          "default": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "default": "object",
+                              "type": "string"
+                            },
+                            "properties": {
+                              "default": {
+                                "id": {
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "default": {
+                                    "type": "string"
+                                  },
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "default": "string",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "type"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "required": {
+                              "default": [
+                                "id"
+                              ],
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 1,
+                              "prefixItems": [
+                                {
+                                  "default": "id",
+                                  "type": "string"
+                                }
+                              ],
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "default": "id",
+                                    "type": "string"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "properties",
+                            "required",
+                            "additionalProperties"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "annotations": {
+                          "default": {
+                            "readOnlyHint": true,
+                            "destructiveHint": false,
+                            "openWorldHint": false
+                          },
+                          "type": "object",
+                          "properties": {
+                            "readOnlyHint": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "destructiveHint": {
+                              "default": false,
+                              "type": "boolean"
+                            },
+                            "openWorldHint": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "readOnlyHint",
+                            "destructiveHint",
+                            "openWorldHint"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "description",
+                        "inputSchema",
+                        "outputSchema",
+                        "annotations"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ],
+                  "items": {
+                    "anyOf": [
+                      {
+                        "default": {
+                          "name": "get_invoice",
+                          "description": "Read one invoice by identifier.",
+                          "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "Invoice alias."
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "outputSchema": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "annotations": {
+                            "readOnlyHint": true,
+                            "destructiveHint": false,
+                            "openWorldHint": false
+                          }
+                        },
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "default": "get_invoice",
+                            "type": "string"
+                          },
+                          "description": {
+                            "default": "Read one invoice by identifier.",
+                            "type": "string"
+                          },
+                          "inputSchema": {
+                            "default": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "description": "Invoice alias."
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "default": "object",
+                                "type": "string"
+                              },
+                              "properties": {
+                                "default": {
+                                  "id": {
+                                    "type": "string",
+                                    "description": "Invoice alias."
+                                  }
+                                },
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "default": {
+                                      "type": "string",
+                                      "description": "Invoice alias."
+                                    },
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "default": "string",
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "default": "Invoice alias.",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "description"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "id"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "required": {
+                                "default": [
+                                  "id"
+                                ],
+                                "type": "array",
+                                "minItems": 1,
+                                "maxItems": 1,
+                                "prefixItems": [
+                                  {
+                                    "default": "id",
+                                    "type": "string"
+                                  }
+                                ],
+                                "items": {
+                                  "anyOf": [
+                                    {
+                                      "default": "id",
+                                      "type": "string"
+                                    }
+                                  ]
+                                }
+                              },
+                              "additionalProperties": {
+                                "default": false,
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "properties",
+                              "required",
+                              "additionalProperties"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "outputSchema": {
+                            "default": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "default": "object",
+                                "type": "string"
+                              },
+                              "properties": {
+                                "default": {
+                                  "id": {
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "default": {
+                                      "type": "string"
+                                    },
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "default": "string",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "id"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "required": {
+                                "default": [
+                                  "id"
+                                ],
+                                "type": "array",
+                                "minItems": 1,
+                                "maxItems": 1,
+                                "prefixItems": [
+                                  {
+                                    "default": "id",
+                                    "type": "string"
+                                  }
+                                ],
+                                "items": {
+                                  "anyOf": [
+                                    {
+                                      "default": "id",
+                                      "type": "string"
+                                    }
+                                  ]
+                                }
+                              },
+                              "additionalProperties": {
+                                "default": false,
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "properties",
+                              "required",
+                              "additionalProperties"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "annotations": {
+                            "default": {
+                              "readOnlyHint": true,
+                              "destructiveHint": false,
+                              "openWorldHint": false
+                            },
+                            "type": "object",
+                            "properties": {
+                              "readOnlyHint": {
+                                "default": true,
+                                "type": "boolean"
+                              },
+                              "destructiveHint": {
+                                "default": false,
+                                "type": "boolean"
+                              },
+                              "openWorldHint": {
+                                "default": false,
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "readOnlyHint",
+                              "destructiveHint",
+                              "openWorldHint"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "description",
+                          "inputSchema",
+                          "outputSchema",
+                          "annotations"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "tools": {
+                  "default": [
+                    {
+                      "name": "get_invoice",
+                      "description": "Read one invoice by identifier.",
+                      "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Invoice alias.",
+                            "minLength": 3
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "outputSchema": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "annotations": {
+                        "readOnlyHint": true,
+                        "destructiveHint": false,
+                        "openWorldHint": false
+                      }
+                    }
+                  ],
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "prefixItems": [
+                    {
+                      "default": {
+                        "name": "get_invoice",
+                        "description": "Read one invoice by identifier.",
+                        "inputSchema": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "description": "Invoice alias.",
+                              "minLength": 3
+                            }
+                          },
+                          "required": [
+                            "id"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "outputSchema": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "annotations": {
+                          "readOnlyHint": true,
+                          "destructiveHint": false,
+                          "openWorldHint": false
+                        }
+                      },
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "default": "get_invoice",
+                          "type": "string"
+                        },
+                        "description": {
+                          "default": "Read one invoice by identifier.",
+                          "type": "string"
+                        },
+                        "inputSchema": {
+                          "default": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "Invoice alias.",
+                                "minLength": 3
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "default": "object",
+                              "type": "string"
+                            },
+                            "properties": {
+                              "default": {
+                                "id": {
+                                  "type": "string",
+                                  "description": "Invoice alias.",
+                                  "minLength": 3
+                                }
+                              },
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "default": {
+                                    "type": "string",
+                                    "description": "Invoice alias.",
+                                    "minLength": 3
+                                  },
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "default": "string",
+                                      "type": "string"
+                                    },
+                                    "description": {
+                                      "default": "Invoice alias.",
+                                      "type": "string"
+                                    },
+                                    "minLength": {
+                                      "default": 3,
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "type",
+                                    "description",
+                                    "minLength"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "required": {
+                              "default": [
+                                "id"
+                              ],
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 1,
+                              "prefixItems": [
+                                {
+                                  "default": "id",
+                                  "type": "string"
+                                }
+                              ],
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "default": "id",
+                                    "type": "string"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "properties",
+                            "required",
+                            "additionalProperties"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "outputSchema": {
+                          "default": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "default": "object",
+                              "type": "string"
+                            },
+                            "properties": {
+                              "default": {
+                                "id": {
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "default": {
+                                    "type": "string"
+                                  },
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "default": "string",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "type"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "required": {
+                              "default": [
+                                "id"
+                              ],
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 1,
+                              "prefixItems": [
+                                {
+                                  "default": "id",
+                                  "type": "string"
+                                }
+                              ],
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "default": "id",
+                                    "type": "string"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "properties",
+                            "required",
+                            "additionalProperties"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "annotations": {
+                          "default": {
+                            "readOnlyHint": true,
+                            "destructiveHint": false,
+                            "openWorldHint": false
+                          },
+                          "type": "object",
+                          "properties": {
+                            "readOnlyHint": {
+                              "default": true,
+                              "type": "boolean"
+                            },
+                            "destructiveHint": {
+                              "default": false,
+                              "type": "boolean"
+                            },
+                            "openWorldHint": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "readOnlyHint",
+                            "destructiveHint",
+                            "openWorldHint"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "description",
+                        "inputSchema",
+                        "outputSchema",
+                        "annotations"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ],
+                  "items": {
+                    "anyOf": [
+                      {
+                        "default": {
+                          "name": "get_invoice",
+                          "description": "Read one invoice by identifier.",
+                          "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "Invoice alias.",
+                                "minLength": 3
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "outputSchema": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "annotations": {
+                            "readOnlyHint": true,
+                            "destructiveHint": false,
+                            "openWorldHint": false
+                          }
+                        },
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "default": "get_invoice",
+                            "type": "string"
+                          },
+                          "description": {
+                            "default": "Read one invoice by identifier.",
+                            "type": "string"
+                          },
+                          "inputSchema": {
+                            "default": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "description": "Invoice alias.",
+                                  "minLength": 3
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "default": "object",
+                                "type": "string"
+                              },
+                              "properties": {
+                                "default": {
+                                  "id": {
+                                    "type": "string",
+                                    "description": "Invoice alias.",
+                                    "minLength": 3
+                                  }
+                                },
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "default": {
+                                      "type": "string",
+                                      "description": "Invoice alias.",
+                                      "minLength": 3
+                                    },
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "default": "string",
+                                        "type": "string"
+                                      },
+                                      "description": {
+                                        "default": "Invoice alias.",
+                                        "type": "string"
+                                      },
+                                      "minLength": {
+                                        "default": 3,
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "description",
+                                      "minLength"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "id"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "required": {
+                                "default": [
+                                  "id"
+                                ],
+                                "type": "array",
+                                "minItems": 1,
+                                "maxItems": 1,
+                                "prefixItems": [
+                                  {
+                                    "default": "id",
+                                    "type": "string"
+                                  }
+                                ],
+                                "items": {
+                                  "anyOf": [
+                                    {
+                                      "default": "id",
+                                      "type": "string"
+                                    }
+                                  ]
+                                }
+                              },
+                              "additionalProperties": {
+                                "default": false,
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "properties",
+                              "required",
+                              "additionalProperties"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "outputSchema": {
+                            "default": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "default": "object",
+                                "type": "string"
+                              },
+                              "properties": {
+                                "default": {
+                                  "id": {
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "default": {
+                                      "type": "string"
+                                    },
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "default": "string",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "id"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "required": {
+                                "default": [
+                                  "id"
+                                ],
+                                "type": "array",
+                                "minItems": 1,
+                                "maxItems": 1,
+                                "prefixItems": [
+                                  {
+                                    "default": "id",
+                                    "type": "string"
+                                  }
+                                ],
+                                "items": {
+                                  "anyOf": [
+                                    {
+                                      "default": "id",
+                                      "type": "string"
+                                    }
+                                  ]
+                                }
+                              },
+                              "additionalProperties": {
+                                "default": false,
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "properties",
+                              "required",
+                              "additionalProperties"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "annotations": {
+                            "default": {
+                              "readOnlyHint": true,
+                              "destructiveHint": false,
+                              "openWorldHint": false
+                            },
+                            "type": "object",
+                            "properties": {
+                              "readOnlyHint": {
+                                "default": true,
+                                "type": "boolean"
+                              },
+                              "destructiveHint": {
+                                "default": false,
+                                "type": "boolean"
+                              },
+                              "openWorldHint": {
+                                "default": false,
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "readOnlyHint",
+                              "destructiveHint",
+                              "openWorldHint"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "description",
+                          "inputSchema",
+                          "outputSchema",
+                          "annotations"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "oldTools",
+                "tools"
+              ],
+              "additionalProperties": false,
+              "title": "Guided example",
+              "allOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "oldTools": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "name",
+                          "inputSchema"
+                        ],
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "inputSchema": {
+                            "type": "object"
+                          },
+                          "outputSchema": {
+                            "type": "object"
+                          },
+                          "annotations": {
+                            "type": "object"
+                          },
+                          "examples": {
+                            "type": "array",
+                            "items": {
+                              "type": "object"
+                            },
+                            "maxItems": 500,
+                            "minItems": 0
+                          }
+                        }
+                      },
+                      "maxItems": 250,
+                      "minItems": 1,
+                      "description": "Earlier MCP catalog."
+                    },
+                    "tools": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "name",
+                          "inputSchema"
+                        ],
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "inputSchema": {
+                            "type": "object"
+                          },
+                          "outputSchema": {
+                            "type": "object"
+                          },
+                          "annotations": {
+                            "type": "object"
+                          },
+                          "examples": {
+                            "type": "array",
+                            "items": {
+                              "type": "object"
+                            },
+                            "maxItems": 500,
+                            "minItems": 0
+                          }
+                        }
+                      },
+                      "maxItems": 250,
+                      "minItems": 1,
+                      "description": "Current MCP tool definitions."
+                    },
+                    "toolMap": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "maxProperties": 500,
+                      "description": "Confirmed old to new tool names."
+                    },
+                    "policy": {
+                      "type": "object",
+                      "properties": {
+                        "exceptions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "pattern": "^[A-Za-z0-9._:-]+$"
+                              },
+                              "code": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "pattern": "^[A-Za-z0-9._:-]+$"
+                              },
+                              "op": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "consumer": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "pointer": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "pattern": "^(/([^~]|~[01])*)?$"
+                              },
+                              "justification": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "op",
+                              "consumer",
+                              "pointer",
+                              "justification"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 50,
+                          "minItems": 0
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "description": "Scoped exceptions with justification. Unknown checks cannot be waived."
+                    }
+                  },
+                  "required": [
+                    "oldTools",
+                    "tools"
+                  ],
+                  "additionalProperties": false,
+                  "examples": [
+                    {
+                      "oldTools": [
+                        {
+                          "name": "get_invoice",
+                          "description": "Read one invoice by identifier.",
+                          "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "Invoice alias."
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "outputSchema": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "annotations": {
+                            "readOnlyHint": true,
+                            "destructiveHint": false,
+                            "openWorldHint": false
+                          }
+                        }
+                      ],
+                      "tools": [
+                        {
+                          "name": "get_invoice",
+                          "description": "Read one invoice by identifier.",
+                          "inputSchema": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "Invoice alias.",
+                                "minLength": 3
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "outputSchema": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "annotations": {
+                            "readOnlyHint": true,
+                            "destructiveHint": false,
+                            "openWorldHint": false
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "oldTools": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "inputSchema"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "inputSchema": {
+                        "type": "object"
+                      },
+                      "outputSchema": {
+                        "type": "object"
+                      },
+                      "annotations": {
+                        "type": "object"
+                      },
+                      "examples": {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        },
+                        "maxItems": 500,
+                        "minItems": 0
+                      }
+                    }
+                  },
+                  "maxItems": 250,
+                  "minItems": 1,
+                  "description": "Earlier MCP catalog."
+                },
+                "tools": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "inputSchema"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "inputSchema": {
+                        "type": "object"
+                      },
+                      "outputSchema": {
+                        "type": "object"
+                      },
+                      "annotations": {
+                        "type": "object"
+                      },
+                      "examples": {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        },
+                        "maxItems": 500,
+                        "minItems": 0
+                      }
+                    }
+                  },
+                  "maxItems": 250,
+                  "minItems": 1,
+                  "description": "Current MCP tool definitions."
+                },
+                "toolMap": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "maxLength": 256
+                  },
+                  "maxProperties": 500,
+                  "description": "Confirmed old to new tool names."
+                },
+                "policy": {
+                  "type": "object",
+                  "properties": {
+                    "exceptions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "code": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "op": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "consumer": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "pointer": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "pattern": "^(/([^~]|~[01])*)?$"
+                          },
+                          "justification": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "code",
+                          "op",
+                          "consumer",
+                          "pointer",
+                          "justification"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 50,
+                      "minItems": 0
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "description": "Scoped exceptions with justification. Unknown checks cannot be waived."
+                }
+              },
+              "required": [
+                "oldTools",
+                "tools"
+              ],
+              "additionalProperties": false,
+              "examples": [
+                {
+                  "oldTools": [
+                    {
+                      "name": "get_invoice",
+                      "description": "Read one invoice by identifier.",
+                      "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Invoice alias."
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "outputSchema": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "annotations": {
+                        "readOnlyHint": true,
+                        "destructiveHint": false,
+                        "openWorldHint": false
+                      }
+                    }
+                  ],
+                  "tools": [
+                    {
+                      "name": "get_invoice",
+                      "description": "Read one invoice by identifier.",
+                      "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Invoice alias.",
+                            "minLength": 3
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "outputSchema": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "annotations": {
+                        "readOnlyHint": true,
+                        "destructiveHint": false,
+                        "openWorldHint": false
+                      }
+                    }
+                  ]
+                }
+              ],
+              "title": "Commercial input"
+            }
+          ],
+          "default": {
+            "oldTools": [
+              {
+                "name": "get_invoice",
+                "description": "Read one invoice by identifier.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Invoice alias."
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                "outputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                "annotations": {
+                  "readOnlyHint": true,
+                  "destructiveHint": false,
+                  "openWorldHint": false
+                }
+              }
+            ],
+            "tools": [
+              {
+                "name": "get_invoice",
+                "description": "Read one invoice by identifier.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Invoice alias.",
+                      "minLength": 3
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                "outputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "additionalProperties": false
+                },
+                "annotations": {
+                  "readOnlyHint": true,
+                  "destructiveHint": false,
+                  "openWorldHint": false
+                }
+              }
+            ]
+          }
+        },
+        "example": {
+          "oldTools": [
+            {
+              "name": "get_invoice",
+              "description": "Read one invoice by identifier.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Invoice alias."
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": false
+              }
+            }
+          ],
+          "tools": [
+            {
+              "name": "get_invoice",
+              "description": "Read one invoice by identifier.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Invoice alias.",
+                    "minLength": 3
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "outputSchema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true,
+                "destructiveHint": false,
+                "openWorldHint": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "ruleset": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "scope": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "block",
+                  "inconclusive",
+                  "review",
+                  "clear_within_scope"
+                ]
+              },
+              "coverage": {
+                "type": "object"
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "level",
+                    "action",
+                    "evidence"
+                  ]
+                },
+                "maxItems": 250,
+                "minItems": 0
+              },
+              "counts": {
+                "type": "object"
+              },
+              "impacted": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9._:-]+$"
+                },
+                "maxItems": 500,
+                "minItems": 0
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 10000,
+                "minItems": 0
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 500,
+                "minItems": 0
+              },
+              "truncated": {
+                "type": "boolean"
+              },
+              "details": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "version",
+              "ruleset",
+              "scope",
+              "decision",
+              "coverage",
+              "findings",
+              "counts",
+              "impacted",
+              "actions",
+              "limitations",
+              "truncated",
+              "details"
+            ],
+            "additionalProperties": false
+          },
+          "example": {
+            "version": "1.0.0-beta.1",
+            "ruleset": "compat-1",
+            "scope": "compare_mcp_catalogs",
+            "decision": "block",
+            "coverage": {
+              "tools": 1,
+              "oldTools": 1
+            },
+            "findings": [
+              {
+                "code": "request.incompatible",
+                "action": "Restore the accepted input range or preserve the previous output guarantee.",
+                "evidence": "counterexample",
+                "op": "get_invoice",
+                "witness": {
+                  "id": ""
+                },
+                "constraint": "minLength",
+                "at": "/id",
+                "level": "block"
+              }
+            ],
+            "counts": {
+              "block": 1,
+              "unknown": 0,
+              "review": 0,
+              "info": 0
+            },
+            "impacted": [],
+            "details": {
+              "addedTools": []
+            },
+            "limitations": [],
+            "truncated": false,
+            "actions": [
+              "Restore the accepted input range or preserve the previous output guarantee."
+            ]
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "MCP tool changes between versions"
+}

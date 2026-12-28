@@ -1,0 +1,650 @@
+{
+  "operationId": "research_topic",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "additionalProperties": false,
+          "anyOf": [
+            {
+              "required": [
+                "sources"
+              ]
+            },
+            {
+              "required": [
+                "acquire"
+              ]
+            }
+          ],
+          "description": "Evidence brief with supported findings, conflicting sources and next checks.",
+          "properties": {
+            "acquire": {
+              "description": "Explicit permitted connectors only. Limits apply before any network call.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "countries": {
+                    "items": {
+                      "maxLength": 3,
+                      "minLength": 1,
+                      "pattern": "^[A-Z]{3}$",
+                      "type": "string"
+                    },
+                    "maxItems": 4,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "doi": {
+                    "maxLength": 150,
+                    "minLength": 1,
+                    "pattern": "^10\\.[0-9]{4,9}/[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "end": {
+                    "maximum": 2100,
+                    "minimum": 1960,
+                    "type": "integer"
+                  },
+                  "kind": {
+                    "enum": [
+                      "doi",
+                      "population",
+                      "publications",
+                      "series"
+                    ],
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "query": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "start": {
+                    "maximum": 2100,
+                    "minimum": 1960,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              "maxItems": 6,
+              "minItems": 1,
+              "type": "array"
+            },
+            "as_of": {
+              "description": "Evidence cutoff in UTC. Dates after this day are excluded.",
+              "format": "date",
+              "maxLength": 10,
+              "minLength": 1,
+              "type": "string"
+            },
+            "claims": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "operator": {
+                    "enum": [
+                      "eq",
+                      "gt",
+                      "ge",
+                      "lt",
+                      "le"
+                    ],
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "period": {
+                    "maxLength": 48,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "region": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "subject": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "unit": {
+                    "maxLength": 48,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "value": {
+                    "maxLength": 512,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "weight": {
+                    "maximum": 100,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "subject",
+                  "field",
+                  "value"
+                ],
+                "type": "object"
+              },
+              "maxItems": 16,
+              "minItems": 1,
+              "type": "array"
+            },
+            "max_age_days": {
+              "maximum": 3650,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "question": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "sources": {
+              "description": "Authorized nonconfidential records. Supplied facts remain unverified.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "authority": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "body": {
+                    "maxLength": 80000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "country": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "doi": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "facts": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "field": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "locator": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "period": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "region": {
+                          "maxLength": 64,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "subject": {
+                          "maxLength": 200,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "tolerance": {
+                          "maxLength": 24,
+                          "minLength": 1,
+                          "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                          "type": "string"
+                        },
+                        "unit": {
+                          "maxLength": 48,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "value": {
+                          "maxLength": 512,
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "subject",
+                        "field",
+                        "value",
+                        "locator"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 40,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "family": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "html": {
+                    "maxLength": 80000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "id": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "journal": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "jurisdiction": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "observed": {
+                    "format": "date",
+                    "maxLength": 10,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "offer": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "base": {
+                        "maxLength": 24,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                        "type": "string"
+                      },
+                      "currency": {
+                        "maxLength": 4,
+                        "minLength": 1,
+                        "pattern": "^([A-Z]{3}|USDC)$",
+                        "type": "string"
+                      },
+                      "fees": {
+                        "maxLength": 24,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                        "type": "string"
+                      },
+                      "included": {
+                        "maximum": 100000000,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "market": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "overage": {
+                        "maxLength": 24,
+                        "minLength": 1,
+                        "pattern": "^[0-9]{1,12}(?:\\.[0-9]{1,6})?$",
+                        "type": "string"
+                      },
+                      "period": {
+                        "enum": [
+                          "month",
+                          "year"
+                        ],
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "product": {
+                        "maxLength": 200,
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "product",
+                      "currency",
+                      "market",
+                      "period",
+                      "base",
+                      "included",
+                      "overage"
+                    ],
+                    "type": "object"
+                  },
+                  "organization": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "pdf": {
+                    "maxLength": 150000,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "population": {
+                    "maximum": 20000000000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "published": {
+                    "format": "date",
+                    "maxLength": 10,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "series": {
+                    "maxLength": 64,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9._-]+$",
+                    "type": "string"
+                  },
+                  "status": {
+                    "maxLength": 200,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "title": {
+                    "maxLength": 300,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "url": {
+                    "maxLength": 1024,
+                    "minLength": 1,
+                    "pattern": "^https://",
+                    "type": "string"
+                  },
+                  "year": {
+                    "maximum": 2200,
+                    "minimum": 1800,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              },
+              "maxItems": 20,
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "as_of",
+            "question"
+          ],
+          "type": "object"
+        },
+        "example": {
+          "as_of": "2026-12-26",
+          "question": "What monthly fee does Atlas charge?",
+          "sources": [
+            {
+              "facts": [
+                {
+                  "field": "fee",
+                  "locator": "row/1",
+                  "period": "month",
+                  "region": "EU",
+                  "subject": "Atlas",
+                  "unit": "USD",
+                  "value": "12"
+                }
+              ],
+              "id": "fee-a",
+              "observed": "2026-12-12"
+            },
+            {
+              "facts": [
+                {
+                  "field": "fee",
+                  "locator": "row/1",
+                  "period": "month",
+                  "region": "EU",
+                  "subject": "Atlas",
+                  "unit": "USD",
+                  "value": "19"
+                }
+              ],
+              "id": "fee-b",
+              "observed": "2026-12-13"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "accounting": {
+                "type": "object"
+              },
+              "as_of": {
+                "type": "string"
+              },
+              "contradictions": {
+                "type": "array"
+              },
+              "coverage": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              },
+              "missing": {
+                "type": "array"
+              },
+              "operation": {
+                "type": "string"
+              },
+              "result": {
+                "anyOf": [
+                  {
+                    "type": "array"
+                  },
+                  {
+                    "type": "object"
+                  }
+                ]
+              },
+              "sources": {
+                "type": "array"
+              },
+              "status": {
+                "enum": [
+                  "complete",
+                  "partial",
+                  "insufficient"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              },
+              "uncertainty": {
+                "type": "array"
+              },
+              "version": {
+                "const": "1.0.0-beta.1"
+              }
+            },
+            "required": [
+              "operation",
+              "version",
+              "status",
+              "as_of",
+              "summary",
+              "markdown",
+              "result",
+              "coverage",
+              "accounting",
+              "sources",
+              "missing",
+              "uncertainty",
+              "contradictions"
+            ],
+            "type": "object"
+          },
+          "example": {
+            "accounting": {
+              "bytes": 0,
+              "deduplicated": 0,
+              "hits": 0,
+              "requests": 0,
+              "reserved_micro_usd": 0,
+              "searches": 0
+            },
+            "as_of": "2026-12-26",
+            "contradictions": [
+              {
+                "left": {
+                  "field": "fee",
+                  "locator": "row/1",
+                  "period": "month",
+                  "region": "EU",
+                  "source": "fee-b",
+                  "subject": "Atlas",
+                  "unit": "USD",
+                  "value": "19"
+                },
+                "right": {
+                  "field": "fee",
+                  "locator": "row/1",
+                  "period": "month",
+                  "region": "EU",
+                  "source": "fee-a",
+                  "subject": "Atlas",
+                  "unit": "USD",
+                  "value": "12"
+                },
+                "scope": [
+                  "atlas",
+                  "fee",
+                  "usd",
+                  "month",
+                  "eu"
+                ]
+              }
+            ],
+            "coverage": {
+              "answered": 2,
+              "basis": "source eligibility, not verification",
+              "required": 2
+            },
+            "markdown": "# Axivor Research Intelligence\nresearch_topic · 1.0.0-beta.1 · partial · 2026-12-26\n\nResearch topic — partial. 2 eligible records, 1 conflicts. 2 relevant facts. Check primary references.\n\nCoverage 2 / 2\n\n## Result\n\n- {\"claims\": \\[\\], \"findings\": \\[{\"field\": \"fee\", \"locator\": \"row/1\", \"period\": \"month\", \"region\": \"EU\", \"source\": \"fee-a\", \"subject\": \"Atlas\", \"unit\": \"USD\", \"value\": \"12\"}, {\"field\": \"fee\", \"locator\": \"row/1\", \"period\": \"month\", \"region\": \"EU\", \"source\": \"fee-b\", \"subject\": \"Atlas\", \"unit\": \"USD\", \"value\": \"19\"}\\], \"next_step\": \"Check primary references\", \"passages\": \\[\\]}\n\n## Sources\n\n- {\"attribution\": \"Caller supplied, not independently retrieved\", \"hash\": \"fa97541393a35743b41dc6abb8b5ac383dac364f29bc4cbaf3345066f98ccc5e\", \"id\": \"fee-a\", \"observed\": \"2026-12-12\", \"origin\": \"supplied\", \"published\": null, \"reference\": null, \"retrieved\": null, \"role\": \"record\"}\n- {\"attribution\": \"Caller supplied, not independently retrieved\", \"hash\": \"5125d85753bfc12fb2fd73b71e63f4cce461dfc4a0a649b851ecb36b4eab4b91\", \"id\": \"fee-b\", \"observed\": \"2026-12-13\", \"origin\": \"supplied\", \"published\": null, \"reference\": null, \"retrieved\": null, \"role\": \"record\"}\n\n## Contradictions\n\n- {\"left\": {\"field\": \"fee\", \"locator\": \"row/1\", \"period\": \"month\", \"region\": \"EU\", \"source\": \"fee-b\", \"subject\": \"Atlas\", \"unit\": \"USD\", \"value\": \"19\"}, \"right\": {\"field\": \"fee\", \"locator\": \"row/1\", \"period\": \"month\", \"region\": \"EU\", \"source\": \"fee-a\", \"subject\": \"Atlas\", \"unit\": \"USD\", \"value\": \"12\"}, \"scope\": \\[\"atlas\", \"fee\", \"usd\", \"month\", \"eu\"\\]}\n\n## Missing\n\n\n## Uncertainty\n\n- \"Supplied records and identities are unverified.\"\n- \"Resolve incompatible assertions before relying on the result.\"\n\n## Accounting\n\n- {\"bytes\": 0, \"deduplicated\": 0, \"hits\": 0, \"requests\": 0, \"reserved_micro_usd\": 0, \"searches\": 0}",
+            "missing": [],
+            "operation": "research_topic",
+            "result": {
+              "claims": [],
+              "findings": [
+                {
+                  "field": "fee",
+                  "locator": "row/1",
+                  "period": "month",
+                  "region": "EU",
+                  "source": "fee-a",
+                  "subject": "Atlas",
+                  "unit": "USD",
+                  "value": "12"
+                },
+                {
+                  "field": "fee",
+                  "locator": "row/1",
+                  "period": "month",
+                  "region": "EU",
+                  "source": "fee-b",
+                  "subject": "Atlas",
+                  "unit": "USD",
+                  "value": "19"
+                }
+              ],
+              "next_step": "Check primary references",
+              "passages": []
+            },
+            "sources": [
+              {
+                "attribution": "Caller supplied, not independently retrieved",
+                "hash": "fa97541393a35743b41dc6abb8b5ac383dac364f29bc4cbaf3345066f98ccc5e",
+                "id": "fee-a",
+                "observed": "2026-12-12",
+                "origin": "supplied",
+                "published": null,
+                "reference": null,
+                "retrieved": null,
+                "role": "record"
+              },
+              {
+                "attribution": "Caller supplied, not independently retrieved",
+                "hash": "5125d85753bfc12fb2fd73b71e63f4cce461dfc4a0a649b851ecb36b4eab4b91",
+                "id": "fee-b",
+                "observed": "2026-12-13",
+                "origin": "supplied",
+                "published": null,
+                "reference": null,
+                "retrieved": null,
+                "role": "record"
+              }
+            ],
+            "status": "partial",
+            "summary": "Research topic — partial. 2 eligible records, 1 conflicts. 2 relevant facts. Check primary references.",
+            "uncertainty": [
+              "Supplied records and identities are unverified.",
+              "Resolve incompatible assertions before relying on the result."
+            ],
+            "version": "1.0.0-beta.1"
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "price": {
+      "amount": "0.090",
+      "currency": "USD",
+      "mode": "fixed"
+    },
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ]
+  },
+  "description": "Research a topic with citations and evidence gaps"
+}

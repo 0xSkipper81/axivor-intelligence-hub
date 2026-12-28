@@ -1,0 +1,1717 @@
+{
+  "operationId": "api_validate_api_request",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "anyOf": [
+            {
+              "default": {
+                "api": {
+                  "openapi": "3.1.1",
+                  "info": {
+                    "title": "Synthetic invoices",
+                    "version": "1"
+                  },
+                  "paths": {
+                    "/invoices": {
+                      "get": {
+                        "operationId": "invoices",
+                        "responses": {
+                          "200": {
+                            "description": "Invoice",
+                            "content": {
+                              "application/json": {
+                                "schema": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "total": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "total"
+                                  ]
+                                },
+                                "example": {
+                                  "id": "INV-3",
+                                  "total": "11.00"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "parameters": [
+                          {
+                            "name": "region",
+                            "in": "query",
+                            "required": true,
+                            "schema": {
+                              "type": "string",
+                              "enum": [
+                                "EU",
+                                "US"
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "requests": [
+                  {
+                    "id": "missing-region",
+                    "op": "GET /invoices"
+                  }
+                ]
+              },
+              "type": "object",
+              "properties": {
+                "api": {
+                  "default": {
+                    "openapi": "3.1.1",
+                    "info": {
+                      "title": "Synthetic invoices",
+                      "version": "1"
+                    },
+                    "paths": {
+                      "/invoices": {
+                        "get": {
+                          "operationId": "invoices",
+                          "responses": {
+                            "200": {
+                              "description": "Invoice",
+                              "content": {
+                                "application/json": {
+                                  "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "total": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "total"
+                                    ]
+                                  },
+                                  "example": {
+                                    "id": "INV-3",
+                                    "total": "11.00"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "parameters": [
+                            {
+                              "name": "region",
+                              "in": "query",
+                              "required": true,
+                              "schema": {
+                                "type": "string",
+                                "enum": [
+                                  "EU",
+                                  "US"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "type": "object",
+                  "properties": {
+                    "openapi": {
+                      "default": "3.1.1",
+                      "type": "string"
+                    },
+                    "info": {
+                      "default": {
+                        "title": "Synthetic invoices",
+                        "version": "1"
+                      },
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "default": "Synthetic invoices",
+                          "type": "string"
+                        },
+                        "version": {
+                          "default": "1",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "title",
+                        "version"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "paths": {
+                      "default": {
+                        "/invoices": {
+                          "get": {
+                            "operationId": "invoices",
+                            "responses": {
+                              "200": {
+                                "description": "Invoice",
+                                "content": {
+                                  "application/json": {
+                                    "schema": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string"
+                                        },
+                                        "total": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "total"
+                                      ]
+                                    },
+                                    "example": {
+                                      "id": "INV-3",
+                                      "total": "11.00"
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            "parameters": [
+                              {
+                                "name": "region",
+                                "in": "query",
+                                "required": true,
+                                "schema": {
+                                  "type": "string",
+                                  "enum": [
+                                    "EU",
+                                    "US"
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "type": "object",
+                      "properties": {
+                        "/invoices": {
+                          "default": {
+                            "get": {
+                              "operationId": "invoices",
+                              "responses": {
+                                "200": {
+                                  "description": "Invoice",
+                                  "content": {
+                                    "application/json": {
+                                      "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "string"
+                                          },
+                                          "total": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "id",
+                                          "total"
+                                        ]
+                                      },
+                                      "example": {
+                                        "id": "INV-3",
+                                        "total": "11.00"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "parameters": [
+                                {
+                                  "name": "region",
+                                  "in": "query",
+                                  "required": true,
+                                  "schema": {
+                                    "type": "string",
+                                    "enum": [
+                                      "EU",
+                                      "US"
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "type": "object",
+                          "properties": {
+                            "get": {
+                              "default": {
+                                "operationId": "invoices",
+                                "responses": {
+                                  "200": {
+                                    "description": "Invoice",
+                                    "content": {
+                                      "application/json": {
+                                        "schema": {
+                                          "type": "object",
+                                          "properties": {
+                                            "id": {
+                                              "type": "string"
+                                            },
+                                            "total": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "id",
+                                            "total"
+                                          ]
+                                        },
+                                        "example": {
+                                          "id": "INV-3",
+                                          "total": "11.00"
+                                        }
+                                      }
+                                    }
+                                  }
+                                },
+                                "parameters": [
+                                  {
+                                    "name": "region",
+                                    "in": "query",
+                                    "required": true,
+                                    "schema": {
+                                      "type": "string",
+                                      "enum": [
+                                        "EU",
+                                        "US"
+                                      ]
+                                    }
+                                  }
+                                ]
+                              },
+                              "type": "object",
+                              "properties": {
+                                "operationId": {
+                                  "default": "invoices",
+                                  "type": "string"
+                                },
+                                "responses": {
+                                  "default": {
+                                    "200": {
+                                      "description": "Invoice",
+                                      "content": {
+                                        "application/json": {
+                                          "schema": {
+                                            "type": "object",
+                                            "properties": {
+                                              "id": {
+                                                "type": "string"
+                                              },
+                                              "total": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "required": [
+                                              "id",
+                                              "total"
+                                            ]
+                                          },
+                                          "example": {
+                                            "id": "INV-3",
+                                            "total": "11.00"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "type": "object",
+                                  "properties": {
+                                    "200": {
+                                      "default": {
+                                        "description": "Invoice",
+                                        "content": {
+                                          "application/json": {
+                                            "schema": {
+                                              "type": "object",
+                                              "properties": {
+                                                "id": {
+                                                  "type": "string"
+                                                },
+                                                "total": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "required": [
+                                                "id",
+                                                "total"
+                                              ]
+                                            },
+                                            "example": {
+                                              "id": "INV-3",
+                                              "total": "11.00"
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "type": "object",
+                                      "properties": {
+                                        "description": {
+                                          "default": "Invoice",
+                                          "type": "string"
+                                        },
+                                        "content": {
+                                          "default": {
+                                            "application/json": {
+                                              "schema": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "id": {
+                                                    "type": "string"
+                                                  },
+                                                  "total": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "id",
+                                                  "total"
+                                                ]
+                                              },
+                                              "example": {
+                                                "id": "INV-3",
+                                                "total": "11.00"
+                                              }
+                                            }
+                                          },
+                                          "type": "object",
+                                          "properties": {
+                                            "application/json": {
+                                              "default": {
+                                                "schema": {
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "id": {
+                                                      "type": "string"
+                                                    },
+                                                    "total": {
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "id",
+                                                    "total"
+                                                  ]
+                                                },
+                                                "example": {
+                                                  "id": "INV-3",
+                                                  "total": "11.00"
+                                                }
+                                              },
+                                              "type": "object",
+                                              "properties": {
+                                                "schema": {
+                                                  "default": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "id": {
+                                                        "type": "string"
+                                                      },
+                                                      "total": {
+                                                        "type": "string"
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "id",
+                                                      "total"
+                                                    ]
+                                                  },
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "type": {
+                                                      "default": "object",
+                                                      "type": "string"
+                                                    },
+                                                    "properties": {
+                                                      "default": {
+                                                        "id": {
+                                                          "type": "string"
+                                                        },
+                                                        "total": {
+                                                          "type": "string"
+                                                        }
+                                                      },
+                                                      "type": "object",
+                                                      "properties": {
+                                                        "id": {
+                                                          "default": {
+                                                            "type": "string"
+                                                          },
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "type": {
+                                                              "default": "string",
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "type"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        },
+                                                        "total": {
+                                                          "default": {
+                                                            "type": "string"
+                                                          },
+                                                          "type": "object",
+                                                          "properties": {
+                                                            "type": {
+                                                              "default": "string",
+                                                              "type": "string"
+                                                            }
+                                                          },
+                                                          "required": [
+                                                            "type"
+                                                          ],
+                                                          "additionalProperties": false
+                                                        }
+                                                      },
+                                                      "required": [
+                                                        "id",
+                                                        "total"
+                                                      ],
+                                                      "additionalProperties": false
+                                                    },
+                                                    "required": {
+                                                      "default": [
+                                                        "id",
+                                                        "total"
+                                                      ],
+                                                      "type": "array",
+                                                      "minItems": 2,
+                                                      "maxItems": 2,
+                                                      "prefixItems": [
+                                                        {
+                                                          "default": "id",
+                                                          "type": "string"
+                                                        },
+                                                        {
+                                                          "default": "total",
+                                                          "type": "string"
+                                                        }
+                                                      ],
+                                                      "items": {
+                                                        "anyOf": [
+                                                          {
+                                                            "default": "id",
+                                                            "type": "string"
+                                                          },
+                                                          {
+                                                            "default": "total",
+                                                            "type": "string"
+                                                          }
+                                                        ]
+                                                      }
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "type",
+                                                    "properties",
+                                                    "required"
+                                                  ],
+                                                  "additionalProperties": false
+                                                },
+                                                "example": {
+                                                  "default": {
+                                                    "id": "INV-3",
+                                                    "total": "11.00"
+                                                  },
+                                                  "type": "object",
+                                                  "properties": {
+                                                    "id": {
+                                                      "default": "INV-3",
+                                                      "type": "string"
+                                                    },
+                                                    "total": {
+                                                      "default": "11.00",
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "required": [
+                                                    "id",
+                                                    "total"
+                                                  ],
+                                                  "additionalProperties": false
+                                                }
+                                              },
+                                              "required": [
+                                                "schema",
+                                                "example"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "required": [
+                                            "application/json"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "required": [
+                                        "description",
+                                        "content"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "200"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "parameters": {
+                                  "default": [
+                                    {
+                                      "name": "region",
+                                      "in": "query",
+                                      "required": true,
+                                      "schema": {
+                                        "type": "string",
+                                        "enum": [
+                                          "EU",
+                                          "US"
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "type": "array",
+                                  "minItems": 1,
+                                  "maxItems": 1,
+                                  "prefixItems": [
+                                    {
+                                      "default": {
+                                        "name": "region",
+                                        "in": "query",
+                                        "required": true,
+                                        "schema": {
+                                          "type": "string",
+                                          "enum": [
+                                            "EU",
+                                            "US"
+                                          ]
+                                        }
+                                      },
+                                      "type": "object",
+                                      "properties": {
+                                        "name": {
+                                          "default": "region",
+                                          "type": "string"
+                                        },
+                                        "in": {
+                                          "default": "query",
+                                          "type": "string"
+                                        },
+                                        "required": {
+                                          "default": true,
+                                          "type": "boolean"
+                                        },
+                                        "schema": {
+                                          "default": {
+                                            "type": "string",
+                                            "enum": [
+                                              "EU",
+                                              "US"
+                                            ]
+                                          },
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "default": "string",
+                                              "type": "string"
+                                            },
+                                            "enum": {
+                                              "default": [
+                                                "EU",
+                                                "US"
+                                              ],
+                                              "type": "array",
+                                              "minItems": 2,
+                                              "maxItems": 2,
+                                              "prefixItems": [
+                                                {
+                                                  "default": "EU",
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "default": "US",
+                                                  "type": "string"
+                                                }
+                                              ],
+                                              "items": {
+                                                "anyOf": [
+                                                  {
+                                                    "default": "EU",
+                                                    "type": "string"
+                                                  },
+                                                  {
+                                                    "default": "US",
+                                                    "type": "string"
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "enum"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "required": [
+                                        "name",
+                                        "in",
+                                        "required",
+                                        "schema"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  ],
+                                  "items": {
+                                    "anyOf": [
+                                      {
+                                        "default": {
+                                          "name": "region",
+                                          "in": "query",
+                                          "required": true,
+                                          "schema": {
+                                            "type": "string",
+                                            "enum": [
+                                              "EU",
+                                              "US"
+                                            ]
+                                          }
+                                        },
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "default": "region",
+                                            "type": "string"
+                                          },
+                                          "in": {
+                                            "default": "query",
+                                            "type": "string"
+                                          },
+                                          "required": {
+                                            "default": true,
+                                            "type": "boolean"
+                                          },
+                                          "schema": {
+                                            "default": {
+                                              "type": "string",
+                                              "enum": [
+                                                "EU",
+                                                "US"
+                                              ]
+                                            },
+                                            "type": "object",
+                                            "properties": {
+                                              "type": {
+                                                "default": "string",
+                                                "type": "string"
+                                              },
+                                              "enum": {
+                                                "default": [
+                                                  "EU",
+                                                  "US"
+                                                ],
+                                                "type": "array",
+                                                "minItems": 2,
+                                                "maxItems": 2,
+                                                "prefixItems": [
+                                                  {
+                                                    "default": "EU",
+                                                    "type": "string"
+                                                  },
+                                                  {
+                                                    "default": "US",
+                                                    "type": "string"
+                                                  }
+                                                ],
+                                                "items": {
+                                                  "anyOf": [
+                                                    {
+                                                      "default": "EU",
+                                                      "type": "string"
+                                                    },
+                                                    {
+                                                      "default": "US",
+                                                      "type": "string"
+                                                    }
+                                                  ]
+                                                }
+                                              }
+                                            },
+                                            "required": [
+                                              "type",
+                                              "enum"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "in",
+                                          "required",
+                                          "schema"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
+                              "required": [
+                                "operationId",
+                                "responses",
+                                "parameters"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "get"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "/invoices"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "openapi",
+                    "info",
+                    "paths"
+                  ],
+                  "additionalProperties": false
+                },
+                "requests": {
+                  "default": [
+                    {
+                      "id": "missing-region",
+                      "op": "GET /invoices"
+                    }
+                  ],
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "prefixItems": [
+                    {
+                      "default": {
+                        "id": "missing-region",
+                        "op": "GET /invoices"
+                      },
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "default": "missing-region",
+                          "type": "string"
+                        },
+                        "op": {
+                          "default": "GET /invoices",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "op"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ],
+                  "items": {
+                    "anyOf": [
+                      {
+                        "default": {
+                          "id": "missing-region",
+                          "op": "GET /invoices"
+                        },
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "default": "missing-region",
+                            "type": "string"
+                          },
+                          "op": {
+                            "default": "GET /invoices",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "op"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "api",
+                "requests"
+              ],
+              "additionalProperties": false,
+              "title": "Guided example",
+              "allOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "api": {
+                      "type": "object",
+                      "required": [
+                        "openapi",
+                        "info",
+                        "paths"
+                      ],
+                      "properties": {
+                        "openapi": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "info": {
+                          "type": "object",
+                          "required": [
+                            "title",
+                            "version"
+                          ],
+                          "properties": {
+                            "title": {
+                              "type": "string",
+                              "maxLength": 256
+                            },
+                            "version": {
+                              "type": "string",
+                              "maxLength": 256
+                            }
+                          }
+                        },
+                        "paths": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "object"
+                          },
+                          "maxProperties": 500
+                        },
+                        "components": {
+                          "type": "object"
+                        },
+                        "security": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "maxItems": 500,
+                              "minItems": 0
+                            },
+                            "maxProperties": 500
+                          },
+                          "maxItems": 500,
+                          "minItems": 0
+                        },
+                        "jsonSchemaDialect": {
+                          "type": "string",
+                          "maxLength": 256
+                        }
+                      },
+                      "description": "Inline OpenAPI JSON, 3.0 or 3.1."
+                    },
+                    "requests": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "op": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "pattern": "^(GET|HEAD|POST|PATCH|PUT|DELETE|OPTIONS|TRACE) /[^?#\\s]*$"
+                          },
+                          "pathValues": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string",
+                              "maxLength": 256
+                            },
+                            "maxProperties": 500
+                          },
+                          "query": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 2048
+                              },
+                              "maxItems": 2,
+                              "minItems": 2
+                            },
+                            "maxItems": 500,
+                            "minItems": 0
+                          },
+                          "headers": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 2048
+                              },
+                              "maxItems": 2,
+                              "minItems": 2
+                            },
+                            "maxItems": 500,
+                            "minItems": 0
+                          },
+                          "media": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "body": {}
+                        },
+                        "required": [
+                          "id",
+                          "op"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 500,
+                      "minItems": 1,
+                      "description": "Named wire samples with ordered query and header pairs."
+                    },
+                    "policy": {
+                      "type": "object",
+                      "properties": {
+                        "exceptions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "pattern": "^[A-Za-z0-9._:-]+$"
+                              },
+                              "code": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "pattern": "^[A-Za-z0-9._:-]+$"
+                              },
+                              "op": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "consumer": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "pointer": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "pattern": "^(/([^~]|~[01])*)?$"
+                              },
+                              "justification": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "op",
+                              "consumer",
+                              "pointer",
+                              "justification"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 50,
+                          "minItems": 0
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "description": "Scoped exceptions with justification. Unknown checks cannot be waived."
+                    }
+                  },
+                  "required": [
+                    "api",
+                    "requests"
+                  ],
+                  "additionalProperties": false,
+                  "examples": [
+                    {
+                      "api": {
+                        "openapi": "3.1.1",
+                        "info": {
+                          "title": "Synthetic invoices",
+                          "version": "1"
+                        },
+                        "paths": {
+                          "/invoices": {
+                            "get": {
+                              "operationId": "invoices",
+                              "responses": {
+                                "200": {
+                                  "description": "Invoice",
+                                  "content": {
+                                    "application/json": {
+                                      "schema": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "string"
+                                          },
+                                          "total": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "id",
+                                          "total"
+                                        ]
+                                      },
+                                      "example": {
+                                        "id": "INV-3",
+                                        "total": "11.00"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "parameters": [
+                                {
+                                  "name": "region",
+                                  "in": "query",
+                                  "required": true,
+                                  "schema": {
+                                    "type": "string",
+                                    "enum": [
+                                      "EU",
+                                      "US"
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "requests": [
+                        {
+                          "id": "missing-region",
+                          "op": "GET /invoices"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "api": {
+                  "type": "object",
+                  "required": [
+                    "openapi",
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "openapi": {
+                      "type": "string",
+                      "maxLength": 256
+                    },
+                    "info": {
+                      "type": "object",
+                      "required": [
+                        "title",
+                        "version"
+                      ],
+                      "properties": {
+                        "title": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "version": {
+                          "type": "string",
+                          "maxLength": 256
+                        }
+                      }
+                    },
+                    "paths": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object"
+                      },
+                      "maxProperties": 500
+                    },
+                    "components": {
+                      "type": "object"
+                    },
+                    "security": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "maxItems": 500,
+                          "minItems": 0
+                        },
+                        "maxProperties": 500
+                      },
+                      "maxItems": 500,
+                      "minItems": 0
+                    },
+                    "jsonSchemaDialect": {
+                      "type": "string",
+                      "maxLength": 256
+                    }
+                  },
+                  "description": "Inline OpenAPI JSON, 3.0 or 3.1."
+                },
+                "requests": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "maxLength": 256,
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9._:-]+$"
+                      },
+                      "op": {
+                        "type": "string",
+                        "maxLength": 256,
+                        "pattern": "^(GET|HEAD|POST|PATCH|PUT|DELETE|OPTIONS|TRACE) /[^?#\\s]*$"
+                      },
+                      "pathValues": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "maxProperties": 500
+                      },
+                      "query": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 2048
+                          },
+                          "maxItems": 2,
+                          "minItems": 2
+                        },
+                        "maxItems": 500,
+                        "minItems": 0
+                      },
+                      "headers": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "maxLength": 2048
+                          },
+                          "maxItems": 2,
+                          "minItems": 2
+                        },
+                        "maxItems": 500,
+                        "minItems": 0
+                      },
+                      "media": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "body": {}
+                    },
+                    "required": [
+                      "id",
+                      "op"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 500,
+                  "minItems": 1,
+                  "description": "Named wire samples with ordered query and header pairs."
+                },
+                "policy": {
+                  "type": "object",
+                  "properties": {
+                    "exceptions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "code": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "op": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "consumer": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "pointer": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "pattern": "^(/([^~]|~[01])*)?$"
+                          },
+                          "justification": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "code",
+                          "op",
+                          "consumer",
+                          "pointer",
+                          "justification"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 50,
+                      "minItems": 0
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "description": "Scoped exceptions with justification. Unknown checks cannot be waived."
+                }
+              },
+              "required": [
+                "api",
+                "requests"
+              ],
+              "additionalProperties": false,
+              "examples": [
+                {
+                  "api": {
+                    "openapi": "3.1.1",
+                    "info": {
+                      "title": "Synthetic invoices",
+                      "version": "1"
+                    },
+                    "paths": {
+                      "/invoices": {
+                        "get": {
+                          "operationId": "invoices",
+                          "responses": {
+                            "200": {
+                              "description": "Invoice",
+                              "content": {
+                                "application/json": {
+                                  "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "string"
+                                      },
+                                      "total": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "id",
+                                      "total"
+                                    ]
+                                  },
+                                  "example": {
+                                    "id": "INV-3",
+                                    "total": "11.00"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "parameters": [
+                            {
+                              "name": "region",
+                              "in": "query",
+                              "required": true,
+                              "schema": {
+                                "type": "string",
+                                "enum": [
+                                  "EU",
+                                  "US"
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "requests": [
+                    {
+                      "id": "missing-region",
+                      "op": "GET /invoices"
+                    }
+                  ]
+                }
+              ],
+              "title": "Commercial input"
+            }
+          ],
+          "default": {
+            "api": {
+              "openapi": "3.1.1",
+              "info": {
+                "title": "Synthetic invoices",
+                "version": "1"
+              },
+              "paths": {
+                "/invoices": {
+                  "get": {
+                    "operationId": "invoices",
+                    "responses": {
+                      "200": {
+                        "description": "Invoice",
+                        "content": {
+                          "application/json": {
+                            "schema": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "total": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "total"
+                              ]
+                            },
+                            "example": {
+                              "id": "INV-3",
+                              "total": "11.00"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "parameters": [
+                      {
+                        "name": "region",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                          "type": "string",
+                          "enum": [
+                            "EU",
+                            "US"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "requests": [
+              {
+                "id": "missing-region",
+                "op": "GET /invoices"
+              }
+            ]
+          }
+        },
+        "example": {
+          "api": {
+            "openapi": "3.1.1",
+            "info": {
+              "title": "Synthetic invoices",
+              "version": "1"
+            },
+            "paths": {
+              "/invoices": {
+                "get": {
+                  "operationId": "invoices",
+                  "responses": {
+                    "200": {
+                      "description": "Invoice",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "total": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "total"
+                            ]
+                          },
+                          "example": {
+                            "id": "INV-3",
+                            "total": "11.00"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "parameters": [
+                    {
+                      "name": "region",
+                      "in": "query",
+                      "required": true,
+                      "schema": {
+                        "type": "string",
+                        "enum": [
+                          "EU",
+                          "US"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "requests": [
+            {
+              "id": "missing-region",
+              "op": "GET /invoices"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "ruleset": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "scope": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "block",
+                  "inconclusive",
+                  "review",
+                  "clear_within_scope"
+                ]
+              },
+              "coverage": {
+                "type": "object"
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "level",
+                    "action",
+                    "evidence"
+                  ]
+                },
+                "maxItems": 250,
+                "minItems": 0
+              },
+              "counts": {
+                "type": "object"
+              },
+              "impacted": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9._:-]+$"
+                },
+                "maxItems": 500,
+                "minItems": 0
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 10000,
+                "minItems": 0
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 500,
+                "minItems": 0
+              },
+              "truncated": {
+                "type": "boolean"
+              },
+              "details": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "version",
+              "ruleset",
+              "scope",
+              "decision",
+              "coverage",
+              "findings",
+              "counts",
+              "impacted",
+              "actions",
+              "limitations",
+              "truncated",
+              "details"
+            ],
+            "additionalProperties": false
+          },
+          "example": {
+            "version": "1.0.0-beta.1",
+            "ruleset": "compat-1",
+            "scope": "validate_api_request",
+            "decision": "block",
+            "coverage": {
+              "apiOperations": 1,
+              "samples": 1
+            },
+            "findings": [
+              {
+                "code": "parameter.missing",
+                "action": "Supply the required parameter.",
+                "pointer": "query:region",
+                "op": "GET /invoices",
+                "case": "missing-region",
+                "side": "api",
+                "level": "block",
+                "evidence": "constraint"
+              }
+            ],
+            "counts": {
+              "block": 1,
+              "unknown": 0,
+              "review": 0,
+              "info": 0
+            },
+            "impacted": [],
+            "details": {
+              "samples": [
+                {
+                  "id": "missing-region",
+                  "result": "invalid"
+                }
+              ]
+            },
+            "limitations": [],
+            "truncated": false,
+            "actions": [
+              "Supply the required parameter."
+            ]
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "API request validation against OpenAPI"
+}

@@ -1,0 +1,452 @@
+{
+  "operationId": "api_compare_schema_acceptance",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "anyOf": [
+            {
+              "default": {
+                "beforeSchema": {
+                  "type": "integer"
+                },
+                "afterSchema": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "direction": "request"
+              },
+              "type": "object",
+              "properties": {
+                "beforeSchema": {
+                  "default": {
+                    "type": "integer"
+                  },
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "default": "integer",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false
+                },
+                "afterSchema": {
+                  "default": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "default": "integer",
+                      "type": "string"
+                    },
+                    "minimum": {
+                      "default": 1,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "minimum"
+                  ],
+                  "additionalProperties": false
+                },
+                "direction": {
+                  "default": "request",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "beforeSchema",
+                "afterSchema",
+                "direction"
+              ],
+              "additionalProperties": false,
+              "title": "Guided example",
+              "allOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "beforeSchema": {
+                      "type": "object",
+                      "description": "Original 2020-12 constraints."
+                    },
+                    "afterSchema": {
+                      "type": "object",
+                      "description": "Candidate 2020-12 constraints."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "request",
+                        "response"
+                      ],
+                      "description": "Request checks old into new. Response checks new into old."
+                    },
+                    "policy": {
+                      "type": "object",
+                      "properties": {
+                        "exceptions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "pattern": "^[A-Za-z0-9._:-]+$"
+                              },
+                              "code": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1,
+                                "pattern": "^[A-Za-z0-9._:-]+$"
+                              },
+                              "op": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "consumer": {
+                                "type": "string",
+                                "maxLength": 256
+                              },
+                              "pointer": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "pattern": "^(/([^~]|~[01])*)?$"
+                              },
+                              "justification": {
+                                "type": "string",
+                                "maxLength": 256,
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "code",
+                              "op",
+                              "consumer",
+                              "pointer",
+                              "justification"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 50,
+                          "minItems": 0
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "description": "Scoped exceptions with justification. Unknown checks cannot be waived."
+                    }
+                  },
+                  "required": [
+                    "beforeSchema",
+                    "afterSchema",
+                    "direction"
+                  ],
+                  "additionalProperties": false,
+                  "examples": [
+                    {
+                      "beforeSchema": {
+                        "type": "integer"
+                      },
+                      "afterSchema": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "direction": "request"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "beforeSchema": {
+                  "type": "object",
+                  "description": "Original 2020-12 constraints."
+                },
+                "afterSchema": {
+                  "type": "object",
+                  "description": "Candidate 2020-12 constraints."
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "request",
+                    "response"
+                  ],
+                  "description": "Request checks old into new. Response checks new into old."
+                },
+                "policy": {
+                  "type": "object",
+                  "properties": {
+                    "exceptions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "code": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9._:-]+$"
+                          },
+                          "op": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "consumer": {
+                            "type": "string",
+                            "maxLength": 256
+                          },
+                          "pointer": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "pattern": "^(/([^~]|~[01])*)?$"
+                          },
+                          "justification": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "code",
+                          "op",
+                          "consumer",
+                          "pointer",
+                          "justification"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 50,
+                      "minItems": 0
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "description": "Scoped exceptions with justification. Unknown checks cannot be waived."
+                }
+              },
+              "required": [
+                "beforeSchema",
+                "afterSchema",
+                "direction"
+              ],
+              "additionalProperties": false,
+              "examples": [
+                {
+                  "beforeSchema": {
+                    "type": "integer"
+                  },
+                  "afterSchema": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "direction": "request"
+                }
+              ],
+              "title": "Commercial input"
+            }
+          ],
+          "default": {
+            "beforeSchema": {
+              "type": "integer"
+            },
+            "afterSchema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "direction": "request"
+          }
+        },
+        "example": {
+          "beforeSchema": {
+            "type": "integer"
+          },
+          "afterSchema": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "direction": "request"
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "ruleset": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "scope": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "block",
+                  "inconclusive",
+                  "review",
+                  "clear_within_scope"
+                ]
+              },
+              "coverage": {
+                "type": "object"
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "level",
+                    "action",
+                    "evidence"
+                  ]
+                },
+                "maxItems": 250,
+                "minItems": 0
+              },
+              "counts": {
+                "type": "object"
+              },
+              "impacted": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9._:-]+$"
+                },
+                "maxItems": 500,
+                "minItems": 0
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 10000,
+                "minItems": 0
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 500,
+                "minItems": 0
+              },
+              "truncated": {
+                "type": "boolean"
+              },
+              "details": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "version",
+              "ruleset",
+              "scope",
+              "decision",
+              "coverage",
+              "findings",
+              "counts",
+              "impacted",
+              "actions",
+              "limitations",
+              "truncated",
+              "details"
+            ],
+            "additionalProperties": false
+          },
+          "example": {
+            "version": "1.0.0-beta.1",
+            "ruleset": "compat-1",
+            "scope": "compare_schema_acceptance",
+            "decision": "block",
+            "coverage": {
+              "schemaPairs": 1
+            },
+            "findings": [
+              {
+                "code": "request.incompatible",
+                "action": "Restore the accepted input range or preserve the previous output guarantee.",
+                "evidence": "counterexample",
+                "witness": 0,
+                "constraint": "minimum",
+                "at": "",
+                "level": "block"
+              }
+            ],
+            "counts": {
+              "block": 1,
+              "unknown": 0,
+              "review": 0,
+              "info": 0
+            },
+            "impacted": [],
+            "details": {
+              "direction": "request",
+              "relation": "incompatible"
+            },
+            "limitations": [],
+            "truncated": false,
+            "actions": [
+              "Restore the accepted input range or preserve the previous output guarantee."
+            ]
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Schema compatibility and acceptance changes"
+}

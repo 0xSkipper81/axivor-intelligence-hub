@@ -1,0 +1,86 @@
+{
+  "operationId": "web_validate_product_feed",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "additionalProperties": false,
+          "examples": [
+            {
+              "feed": "{\"version\":1,\"coverage\":\"complete\",\"rows\":[{\"row\":\"one\",\"sku\":\"Item\",\"title\":\"Sample\",\"target\":\"item\",\"price\":\"19.90\",\"currency\":\"EUR\",\"availability\":\"in_stock\"}]}"
+            }
+          ],
+          "properties": {
+            "feed": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "feed"
+          ],
+          "type": "object"
+        },
+        "example": {
+          "feed": "{\"version\":1,\"coverage\":\"complete\",\"rows\":[{\"row\":\"one\",\"sku\":\"Item\",\"title\":\"Sample\",\"target\":\"item\",\"price\":\"19.90\",\"currency\":\"EUR\",\"availability\":\"in_stock\"}]}"
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "additionalProperties": false,
+            "description": "Example result excerpt (selected fields only) {\"feed\":{\"coverage\":\"complete\",\"rows\":{\"one\":[]}}}",
+            "properties": {
+              "feed": {
+                "type": "object"
+              },
+              "status": {
+                "const": "ok"
+              },
+              "version": {
+                "const": 1
+              }
+            },
+            "required": [
+              "status",
+              "version",
+              "feed"
+            ],
+            "type": "object"
+          },
+          "example": {
+            "version": 1,
+            "status": "ok",
+            "feed": {
+              "coverage": "complete",
+              "rows": {
+                "one": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Product feed quality before submission"
+}

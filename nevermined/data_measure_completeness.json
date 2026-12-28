@@ -1,0 +1,782 @@
+{
+  "operationId": "data_measure_completeness",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "type": "object",
+          "examples": [
+            {
+              "datasets": {
+                "data": {
+                  "format": "records",
+                  "rows": [
+                    {
+                      "sku": "A",
+                      "color": "red",
+                      "stock": 2
+                    },
+                    {
+                      "sku": "B",
+                      "color": null,
+                      "stock": -1
+                    },
+                    {
+                      "sku": "C",
+                      "color": "red",
+                      "stock": 1
+                    }
+                  ]
+                }
+              },
+              "policy": {
+                "thresholds": {
+                  "color": 95
+                }
+              }
+            }
+          ],
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "contract": {
+                  "enum": [
+                    "adi.v1"
+                  ],
+                  "description": "Input contract version."
+                },
+                "scope": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "cutoff": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "extent": {
+                      "enum": [
+                        "sample",
+                        "full"
+                      ]
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Extract labels, cutoff and extent."
+                },
+                "datasets": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "format": {
+                          "enum": [
+                            "csv",
+                            "tsv",
+                            "records",
+                            "json",
+                            "ndjson"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "CSV, TSV, JSON or NDJSON text."
+                        },
+                        "delimiter": {
+                          "enum": [
+                            ",",
+                            ";",
+                            "\t",
+                            "|",
+                            "auto"
+                          ]
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          },
+                          "minItems": 0,
+                          "maxItems": 10000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "format"
+                      ],
+                      "oneOf": [
+                        {
+                          "properties": {
+                            "format": {
+                              "enum": [
+                                "records"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "rows"
+                          ],
+                          "not": {
+                            "required": [
+                              "text"
+                            ]
+                          }
+                        },
+                        {
+                          "properties": {
+                            "format": {
+                              "not": {
+                                "enum": [
+                                  "records"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "text"
+                          ],
+                          "not": {
+                            "required": [
+                              "rows"
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ],
+                  "description": "Inline evidence by role."
+                },
+                "policy": {
+                  "type": "object",
+                  "properties": {
+                    "columns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "foldHeaders": {
+                      "type": "boolean"
+                    },
+                    "group": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "required": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "reserved": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "sentinels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "thresholds": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "maxProperties": 64,
+                      "minProperties": 1
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Rules. Supply decimals as strings."
+                },
+                "report": {
+                  "type": "object",
+                  "properties": {
+                    "markdown": {
+                      "type": "boolean"
+                    },
+                    "maxFindings": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Finding cap and Markdown preference."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "datasets"
+              ],
+              "title": "General commercial input"
+            },
+            {
+              "title": "Guided synthetic example",
+              "type": "object",
+              "default": {
+                "datasets": {
+                  "data": {
+                    "format": "records",
+                    "rows": [
+                      {
+                        "sku": "A",
+                        "color": "red",
+                        "stock": 2
+                      },
+                      {
+                        "sku": "B",
+                        "color": null,
+                        "stock": -1
+                      },
+                      {
+                        "sku": "C",
+                        "color": "red",
+                        "stock": 1
+                      }
+                    ]
+                  }
+                },
+                "policy": {
+                  "thresholds": {
+                    "color": 95
+                  }
+                }
+              },
+              "properties": {
+                "datasets": {
+                  "type": "object",
+                  "default": {
+                    "data": {
+                      "format": "records",
+                      "rows": [
+                        {
+                          "sku": "A",
+                          "color": "red",
+                          "stock": 2
+                        },
+                        {
+                          "sku": "B",
+                          "color": null,
+                          "stock": -1
+                        },
+                        {
+                          "sku": "C",
+                          "color": "red",
+                          "stock": 1
+                        }
+                      ]
+                    }
+                  },
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "default": {
+                        "format": "records",
+                        "rows": [
+                          {
+                            "sku": "A",
+                            "color": "red",
+                            "stock": 2
+                          },
+                          {
+                            "sku": "B",
+                            "color": null,
+                            "stock": -1
+                          },
+                          {
+                            "sku": "C",
+                            "color": "red",
+                            "stock": 1
+                          }
+                        ]
+                      },
+                      "properties": {
+                        "format": {
+                          "type": "string",
+                          "default": "records",
+                          "enum": [
+                            "records"
+                          ]
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "default": {
+                                  "sku": "A",
+                                  "color": "red",
+                                  "stock": 2
+                                },
+                                "properties": {
+                                  "sku": {
+                                    "type": "string",
+                                    "default": "A",
+                                    "enum": [
+                                      "A"
+                                    ]
+                                  },
+                                  "color": {
+                                    "type": "string",
+                                    "default": "red",
+                                    "enum": [
+                                      "red"
+                                    ]
+                                  },
+                                  "stock": {
+                                    "type": "integer",
+                                    "default": 2,
+                                    "enum": [
+                                      2
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "sku",
+                                  "color",
+                                  "stock"
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "default": {
+                                  "sku": "B",
+                                  "color": null,
+                                  "stock": -1
+                                },
+                                "properties": {
+                                  "sku": {
+                                    "type": "string",
+                                    "default": "B",
+                                    "enum": [
+                                      "B"
+                                    ]
+                                  },
+                                  "color": {
+                                    "type": "null",
+                                    "default": null,
+                                    "enum": [
+                                      null
+                                    ]
+                                  },
+                                  "stock": {
+                                    "type": "integer",
+                                    "default": -1,
+                                    "enum": [
+                                      -1
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "sku",
+                                  "color",
+                                  "stock"
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "default": {
+                                  "sku": "C",
+                                  "color": "red",
+                                  "stock": 1
+                                },
+                                "properties": {
+                                  "sku": {
+                                    "type": "string",
+                                    "default": "C",
+                                    "enum": [
+                                      "C"
+                                    ]
+                                  },
+                                  "color": {
+                                    "type": "string",
+                                    "default": "red",
+                                    "enum": [
+                                      "red"
+                                    ]
+                                  },
+                                  "stock": {
+                                    "type": "integer",
+                                    "default": 1,
+                                    "enum": [
+                                      1
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "sku",
+                                  "color",
+                                  "stock"
+                                ]
+                              }
+                            ]
+                          },
+                          "minItems": 3,
+                          "maxItems": 3,
+                          "default": [
+                            {
+                              "sku": "A",
+                              "color": "red",
+                              "stock": 2
+                            },
+                            {
+                              "sku": "B",
+                              "color": null,
+                              "stock": -1
+                            },
+                            {
+                              "sku": "C",
+                              "color": "red",
+                              "stock": 1
+                            }
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "format",
+                        "rows"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "data"
+                  ]
+                },
+                "policy": {
+                  "type": "object",
+                  "default": {
+                    "thresholds": {
+                      "color": 95
+                    }
+                  },
+                  "properties": {
+                    "thresholds": {
+                      "type": "object",
+                      "default": {
+                        "color": 95
+                      },
+                      "properties": {
+                        "color": {
+                          "type": "integer",
+                          "default": 95,
+                          "enum": [
+                            95
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "color"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "thresholds"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "datasets",
+                "policy"
+              ],
+              "enum": [
+                {
+                  "datasets": {
+                    "data": {
+                      "format": "records",
+                      "rows": [
+                        {
+                          "sku": "A",
+                          "color": "red",
+                          "stock": 2
+                        },
+                        {
+                          "sku": "B",
+                          "color": null,
+                          "stock": -1
+                        },
+                        {
+                          "sku": "C",
+                          "color": "red",
+                          "stock": 1
+                        }
+                      ]
+                    }
+                  },
+                  "policy": {
+                    "thresholds": {
+                      "color": 95
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "example": {
+          "datasets": {
+            "data": {
+              "format": "records",
+              "rows": [
+                {
+                  "sku": "A",
+                  "color": "red",
+                  "stock": 2
+                },
+                {
+                  "sku": "B",
+                  "color": null,
+                  "stock": -1
+                },
+                {
+                  "sku": "C",
+                  "color": "red",
+                  "stock": 1
+                }
+              ]
+            }
+          },
+          "policy": {
+            "thresholds": {
+              "color": 95
+            }
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "contract": {
+                "enum": [
+                  "adi.v1"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "decision": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "indeterminate",
+                  "profile",
+                  "preview"
+                ]
+              },
+              "coverage": {
+                "type": "object",
+                "description": "Checks performed and omissions."
+              },
+              "result": {
+                "type": "object",
+                "description": "Measurements, dispositions or preview."
+              },
+              "metrics": {
+                "type": "object",
+                "description": "Observed counts and denominators."
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "policyDigest": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "inputDigest": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "scope": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "operation",
+              "contract",
+              "version",
+              "decision",
+              "coverage",
+              "metrics",
+              "findings",
+              "result",
+              "policyDigest",
+              "inputDigest",
+              "scope"
+            ]
+          },
+          "example": {
+            "contract": "adi.v1",
+            "coverage": {
+              "checks": [
+                "measure_completeness"
+              ],
+              "complete": true,
+              "skipped": []
+            },
+            "decision": "fail",
+            "findings": [
+              {
+                "action": "Check the required percentage and missing markers",
+                "dataset": "data",
+                "field": "color",
+                "rule": "completeness_threshold",
+                "severity": "error"
+              }
+            ],
+            "inputDigest": "c193911e6f6be75b8b7babf3def54254140a7628875cfacb888a19d51ebed5fa",
+            "metrics": {
+              "affectedRows": 0,
+              "byDimension": {
+                "[\"completeness_threshold\",\"color\",null]": 1
+              },
+              "byRule": {
+                "completeness_threshold": 1
+              },
+              "omitted": 0,
+              "violations": 1
+            },
+            "operation": "measure_completeness",
+            "policyDigest": "e361222fd2caa1e87be023e33ad637aadb0dcea49de2ba31b15e7a0708bdb5a0",
+            "result": {
+              "completeness": {
+                "color": {
+                  "denominator": 3,
+                  "present": 2,
+                  "states": {
+                    "null": 1,
+                    "present": 2
+                  }
+                },
+                "sku": {
+                  "denominator": 3,
+                  "present": 3,
+                  "states": {
+                    "present": 3
+                  }
+                },
+                "stock": {
+                  "denominator": 3,
+                  "present": 3,
+                  "states": {
+                    "present": 3
+                  }
+                }
+              },
+              "records": {
+                "data": 3
+              }
+            },
+            "scope": {},
+            "version": "1.0.0-beta.1"
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Missing data by column"
+}

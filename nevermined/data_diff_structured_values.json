@@ -1,0 +1,488 @@
+{
+  "operationId": "data_diff_structured_values",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "type": "object",
+          "examples": [
+            {
+              "datasets": {
+                "source": {
+                  "document": {
+                    "v": [
+                      true
+                    ]
+                  }
+                },
+                "target": {
+                  "document": {
+                    "v": [
+                      1
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "contract": {
+                  "enum": [
+                    "adi.v1"
+                  ],
+                  "description": "Input contract version."
+                },
+                "scope": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "cutoff": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "extent": {
+                      "enum": [
+                        "sample",
+                        "full"
+                      ]
+                    },
+                    "source": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    },
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Extract labels, cutoff and extent."
+                },
+                "datasets": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "object",
+                      "properties": {
+                        "document": {}
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "document"
+                      ]
+                    },
+                    "target": {
+                      "type": "object",
+                      "properties": {
+                        "document": {}
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "document"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "source",
+                    "target"
+                  ],
+                  "description": "Inline evidence by role."
+                },
+                "policy": {
+                  "type": "object",
+                  "properties": {
+                    "foldHeaders": {
+                      "type": "boolean"
+                    },
+                    "reserved": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "sentinels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 64,
+                      "uniqueItems": true
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Rules. Supply decimals as strings."
+                },
+                "report": {
+                  "type": "object",
+                  "properties": {
+                    "markdown": {
+                      "type": "boolean"
+                    },
+                    "maxFindings": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Finding cap and Markdown preference."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "datasets"
+              ],
+              "title": "General commercial input"
+            },
+            {
+              "title": "Guided synthetic example",
+              "type": "object",
+              "default": {
+                "datasets": {
+                  "source": {
+                    "document": {
+                      "v": [
+                        true
+                      ]
+                    }
+                  },
+                  "target": {
+                    "document": {
+                      "v": [
+                        1
+                      ]
+                    }
+                  }
+                }
+              },
+              "properties": {
+                "datasets": {
+                  "type": "object",
+                  "default": {
+                    "source": {
+                      "document": {
+                        "v": [
+                          true
+                        ]
+                      }
+                    },
+                    "target": {
+                      "document": {
+                        "v": [
+                          1
+                        ]
+                      }
+                    }
+                  },
+                  "properties": {
+                    "source": {
+                      "type": "object",
+                      "default": {
+                        "document": {
+                          "v": [
+                            true
+                          ]
+                        }
+                      },
+                      "properties": {
+                        "document": {
+                          "type": "object",
+                          "default": {
+                            "v": [
+                              true
+                            ]
+                          },
+                          "properties": {
+                            "v": {
+                              "type": "array",
+                              "items": {
+                                "type": "boolean",
+                                "default": true,
+                                "enum": [
+                                  true
+                                ]
+                              },
+                              "minItems": 1,
+                              "maxItems": 1,
+                              "default": [
+                                true
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "v"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "document"
+                      ]
+                    },
+                    "target": {
+                      "type": "object",
+                      "default": {
+                        "document": {
+                          "v": [
+                            1
+                          ]
+                        }
+                      },
+                      "properties": {
+                        "document": {
+                          "type": "object",
+                          "default": {
+                            "v": [
+                              1
+                            ]
+                          },
+                          "properties": {
+                            "v": {
+                              "type": "array",
+                              "items": {
+                                "type": "integer",
+                                "default": 1,
+                                "enum": [
+                                  1
+                                ]
+                              },
+                              "minItems": 1,
+                              "maxItems": 1,
+                              "default": [
+                                1
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "v"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "document"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "source",
+                    "target"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "datasets"
+              ],
+              "enum": [
+                {
+                  "datasets": {
+                    "source": {
+                      "document": {
+                        "v": [
+                          true
+                        ]
+                      }
+                    },
+                    "target": {
+                      "document": {
+                        "v": [
+                          1
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "example": {
+          "datasets": {
+            "source": {
+              "document": {
+                "v": [
+                  true
+                ]
+              }
+            },
+            "target": {
+              "document": {
+                "v": [
+                  1
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "contract": {
+                "enum": [
+                  "adi.v1"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "decision": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "indeterminate",
+                  "profile",
+                  "preview"
+                ]
+              },
+              "coverage": {
+                "type": "object",
+                "description": "Checks performed and omissions."
+              },
+              "result": {
+                "type": "object",
+                "description": "Measurements, dispositions or preview."
+              },
+              "metrics": {
+                "type": "object",
+                "description": "Observed counts and denominators."
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "policyDigest": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "inputDigest": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "scope": {
+                "type": "object"
+              },
+              "markdown": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "operation",
+              "contract",
+              "version",
+              "decision",
+              "coverage",
+              "metrics",
+              "findings",
+              "result",
+              "policyDigest",
+              "inputDigest",
+              "scope"
+            ]
+          },
+          "example": {
+            "contract": "adi.v1",
+            "coverage": {
+              "checks": [
+                "diff_structured_values"
+              ],
+              "complete": true,
+              "skipped": []
+            },
+            "decision": "fail",
+            "findings": [
+              {
+                "action": "Review against the supplied policy",
+                "dataset": "data",
+                "path": "/v/0",
+                "rule": "changed",
+                "severity": "error"
+              }
+            ],
+            "inputDigest": "d5661f576834c4f8de0b5e88a87f6362c931f7f8863f2daba2df707203ff5310",
+            "metrics": {
+              "affectedRows": 0,
+              "byDimension": {
+                "[\"changed\",null,null]": 1
+              },
+              "byRule": {
+                "changed": 1
+              },
+              "omitted": 0,
+              "violations": 1
+            },
+            "operation": "diff_structured_values",
+            "policyDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "result": {},
+            "scope": {},
+            "version": "1.0.0-beta.1"
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.006"
+    }
+  },
+  "description": "Nested JSON differences by field"
+}

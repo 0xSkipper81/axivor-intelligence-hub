@@ -1,0 +1,1254 @@
+{
+  "operationId": "commerce_review_commercial_change",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "type": "object",
+          "description": "Distinguish new, persistent and resolved margin breaches across comparable windows and optional paired snapshots.",
+          "properties": {
+            "context": {
+              "type": "object",
+              "description": "Shared scope. Normalize units and dates before submitting.",
+              "properties": {
+                "currency": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$",
+                  "description": "Single uppercase currency code, no conversion."
+                },
+                "scale": {
+                  "type": "integer",
+                  "description": "Fractional digits per amount.",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "unit": {
+                  "type": "string",
+                  "description": "Common quantity unit after pack conversion.",
+                  "minLength": 1,
+                  "maxLength": 96,
+                  "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                },
+                "tax": {
+                  "type": "string",
+                  "enum": [
+                    "excluded"
+                  ],
+                  "description": "Supply amounts excluding tax."
+                },
+                "zone": {
+                  "type": "string",
+                  "enum": [
+                    "UTC"
+                  ],
+                  "description": "Dates aligned to UTC."
+                },
+                "start": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                  "description": "Inclusive first sales date."
+                },
+                "end": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                  "description": "Exclusive end of the sales period."
+                },
+                "as_of": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                  "description": "Exclusive evidence cutoff."
+                },
+                "return_days": {
+                  "type": "integer",
+                  "description": "Attribution days from each sale, including sale day.",
+                  "minimum": 1,
+                  "maximum": 366
+                }
+              },
+              "required": [
+                "currency",
+                "scale",
+                "unit",
+                "tax",
+                "zone",
+                "start",
+                "end",
+                "as_of",
+                "return_days"
+              ],
+              "additionalProperties": false
+            },
+            "sales": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "Sales before returns. One record.",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Unique opaque row identifier. Preserve leading zeros.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "sku": {
+                    "type": "string",
+                    "description": "Stable item key.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "location": {
+                    "type": "string",
+                    "description": "Optional consistent stock location.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "category": {
+                    "type": "string",
+                    "description": "Stable category for profitability rollups.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "channel": {
+                    "type": "string",
+                    "description": "Selling channel label.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "promo": {
+                    "type": "string",
+                    "description": "Single campaign attribution.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "Sale date."
+                  },
+                  "qty": {
+                    "type": "integer",
+                    "description": "Sold units.",
+                    "minimum": 1,
+                    "maximum": 1000000000
+                  },
+                  "list": {
+                    "type": "string",
+                    "description": "List price per unit. Decimal text at context scale or coarser.",
+                    "x-commerce-money": true,
+                    "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                  },
+                  "discount": {
+                    "type": "string",
+                    "description": "Extended line discount. Decimal text at context scale or coarser.",
+                    "x-commerce-money": true,
+                    "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                  },
+                  "cost": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Extended cost shipped, null if unknown. Decimal text at context scale or coarser.",
+                    "x-commerce-money": true,
+                    "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                  },
+                  "fees": {
+                    "type": "string",
+                    "description": "Extended channel deductions. Decimal text at context scale or coarser.",
+                    "x-commerce-money": true,
+                    "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                  },
+                  "variable": {
+                    "type": "string",
+                    "description": "Other extended variable costs. Excluded unless supplied. Decimal text at context scale or coarser.",
+                    "x-commerce-money": true,
+                    "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "sku",
+                  "date",
+                  "qty",
+                  "list",
+                  "discount",
+                  "cost",
+                  "fees"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 10000,
+              "description": "Sales before returns."
+            },
+            "returns": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "Linked adjustments. Empty means none. One record.",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Unique opaque row identifier. Preserve leading zeros.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "line": {
+                    "type": "string",
+                    "description": "Original sales line ID.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "Refund or return date."
+                  },
+                  "qty": {
+                    "type": "integer",
+                    "description": "Physical units, zero for cash-only adjustments.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "refund": {
+                    "type": "string",
+                    "description": "Merchandise refunded. Decimal text at context scale or coarser.",
+                    "x-commerce-money": true,
+                    "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                  },
+                  "recovered": {
+                    "type": "string",
+                    "description": "Recovered inventory cost. Decimal text at context scale or coarser.",
+                    "x-commerce-money": true,
+                    "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                  },
+                  "handling": {
+                    "type": "string",
+                    "description": "Incremental return expense. Decimal text at context scale or coarser.",
+                    "x-commerce-money": true,
+                    "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                  },
+                  "fee_credit": {
+                    "type": "string",
+                    "description": "Previously deducted fees credited back. Decimal text at context scale or coarser.",
+                    "x-commerce-money": true,
+                    "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "description": "Return reason code.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "line",
+                  "date",
+                  "qty",
+                  "refund",
+                  "recovered",
+                  "handling",
+                  "fee_credit"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 10000,
+              "description": "Linked adjustments. Empty means none."
+            },
+            "prior": {
+              "type": "object",
+              "description": "Earlier comparable period.",
+              "properties": {
+                "start": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                  "description": "Inclusive first sales date."
+                },
+                "end": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                  "description": "Exclusive end of the sales period."
+                },
+                "sales": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "description": "Sales before returns. One record.",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Unique opaque row identifier. Preserve leading zeros.",
+                        "minLength": 1,
+                        "maxLength": 96,
+                        "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                      },
+                      "sku": {
+                        "type": "string",
+                        "description": "Stable item key.",
+                        "minLength": 1,
+                        "maxLength": 96,
+                        "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                      },
+                      "location": {
+                        "type": "string",
+                        "description": "Optional consistent stock location.",
+                        "minLength": 1,
+                        "maxLength": 96,
+                        "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                      },
+                      "category": {
+                        "type": "string",
+                        "description": "Stable category for profitability rollups.",
+                        "minLength": 1,
+                        "maxLength": 96,
+                        "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                      },
+                      "channel": {
+                        "type": "string",
+                        "description": "Selling channel label.",
+                        "minLength": 1,
+                        "maxLength": 96,
+                        "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                      },
+                      "promo": {
+                        "type": "string",
+                        "description": "Single campaign attribution.",
+                        "minLength": 1,
+                        "maxLength": 96,
+                        "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                      },
+                      "date": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                        "description": "Sale date."
+                      },
+                      "qty": {
+                        "type": "integer",
+                        "description": "Sold units.",
+                        "minimum": 1,
+                        "maximum": 1000000000
+                      },
+                      "list": {
+                        "type": "string",
+                        "description": "List price per unit. Decimal text at context scale or coarser.",
+                        "x-commerce-money": true,
+                        "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                      },
+                      "discount": {
+                        "type": "string",
+                        "description": "Extended line discount. Decimal text at context scale or coarser.",
+                        "x-commerce-money": true,
+                        "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                      },
+                      "cost": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Extended cost shipped, null if unknown. Decimal text at context scale or coarser.",
+                        "x-commerce-money": true,
+                        "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                      },
+                      "fees": {
+                        "type": "string",
+                        "description": "Extended channel deductions. Decimal text at context scale or coarser.",
+                        "x-commerce-money": true,
+                        "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                      },
+                      "variable": {
+                        "type": "string",
+                        "description": "Other extended variable costs. Excluded unless supplied. Decimal text at context scale or coarser.",
+                        "x-commerce-money": true,
+                        "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "sku",
+                      "date",
+                      "qty",
+                      "list",
+                      "discount",
+                      "cost",
+                      "fees"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 10000,
+                  "description": "Sales before returns."
+                },
+                "returns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "description": "Linked adjustments. Empty means none. One record.",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Unique opaque row identifier. Preserve leading zeros.",
+                        "minLength": 1,
+                        "maxLength": 96,
+                        "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                      },
+                      "line": {
+                        "type": "string",
+                        "description": "Original sales line ID.",
+                        "minLength": 1,
+                        "maxLength": 96,
+                        "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                      },
+                      "date": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                        "description": "Refund or return date."
+                      },
+                      "qty": {
+                        "type": "integer",
+                        "description": "Physical units, zero for cash-only adjustments.",
+                        "minimum": 0,
+                        "maximum": 1000000000
+                      },
+                      "refund": {
+                        "type": "string",
+                        "description": "Merchandise refunded. Decimal text at context scale or coarser.",
+                        "x-commerce-money": true,
+                        "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                      },
+                      "recovered": {
+                        "type": "string",
+                        "description": "Recovered inventory cost. Decimal text at context scale or coarser.",
+                        "x-commerce-money": true,
+                        "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                      },
+                      "handling": {
+                        "type": "string",
+                        "description": "Incremental return expense. Decimal text at context scale or coarser.",
+                        "x-commerce-money": true,
+                        "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                      },
+                      "fee_credit": {
+                        "type": "string",
+                        "description": "Previously deducted fees credited back. Decimal text at context scale or coarser.",
+                        "x-commerce-money": true,
+                        "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                      },
+                      "reason": {
+                        "type": "string",
+                        "description": "Return reason code.",
+                        "minLength": 1,
+                        "maxLength": 96,
+                        "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "line",
+                      "date",
+                      "qty",
+                      "refund",
+                      "recovered",
+                      "handling",
+                      "fee_credit"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0,
+                  "maxItems": 10000,
+                  "description": "Linked adjustments. Empty means none."
+                },
+                "stock": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "description": "Prior stock. One record.",
+                    "properties": {
+                      "sku": {
+                        "type": "string",
+                        "description": "Stable item key.",
+                        "minLength": 1,
+                        "maxLength": 96,
+                        "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                      },
+                      "location": {
+                        "type": "string",
+                        "description": "Optional consistent stock location.",
+                        "minLength": 1,
+                        "maxLength": 96,
+                        "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                      },
+                      "opening": {
+                        "type": "integer",
+                        "description": "Opening units.",
+                        "minimum": 0,
+                        "maximum": 1000000000
+                      },
+                      "received": {
+                        "type": "integer",
+                        "description": "Units received.",
+                        "minimum": 0,
+                        "maximum": 1000000000
+                      },
+                      "shipped": {
+                        "type": "integer",
+                        "description": "Outbound units.",
+                        "minimum": 0,
+                        "maximum": 1000000000
+                      },
+                      "restored": {
+                        "type": "integer",
+                        "description": "Returned units put back into inventory.",
+                        "minimum": 0,
+                        "maximum": 1000000000
+                      },
+                      "adjustments": {
+                        "type": "integer",
+                        "description": "Signed stock movements outside normal flow.",
+                        "minimum": -1000000000,
+                        "maximum": 1000000000
+                      },
+                      "closing": {
+                        "type": "integer",
+                        "description": "Observed closing units.",
+                        "minimum": 0,
+                        "maximum": 1000000000
+                      },
+                      "reserved": {
+                        "type": "integer",
+                        "description": "Committed units.",
+                        "minimum": 0,
+                        "maximum": 1000000000
+                      },
+                      "inbound": {
+                        "type": "integer",
+                        "description": "Confirmed inbound within horizon.",
+                        "minimum": 0,
+                        "maximum": 1000000000
+                      },
+                      "available_days": {
+                        "type": "integer",
+                        "description": "Observed in-stock days in sales window.",
+                        "minimum": 0,
+                        "maximum": 1000000000
+                      },
+                      "samples": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "description": "On-hand units.",
+                          "minimum": 0,
+                          "maximum": 1000000000
+                        },
+                        "minItems": 2,
+                        "maxItems": 10000,
+                        "description": "Equally spaced on-hand counts over period."
+                      },
+                      "unit_cost": {
+                        "type": "string",
+                        "description": "Constant unit valuation. Decimal text at context scale or coarser.",
+                        "x-commerce-money": true,
+                        "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                      }
+                    },
+                    "required": [
+                      "sku",
+                      "closing",
+                      "reserved",
+                      "shipped",
+                      "available_days"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 10000,
+                  "description": "Prior stock."
+                },
+                "buyers": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "description": "Complete observed cohort or explicit sample. One record.",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Unique opaque row identifier. Preserve leading zeros.",
+                        "minLength": 1,
+                        "maxLength": 96,
+                        "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                      },
+                      "first": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                        "description": "First observed order."
+                      },
+                      "second": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "format": "date",
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                        "description": "Second order date or null if none."
+                      },
+                      "segment": {
+                        "type": "string",
+                        "description": "Supplied segment.",
+                        "minLength": 1,
+                        "maxLength": 96,
+                        "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "first",
+                      "second"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0,
+                  "maxItems": 10000,
+                  "description": "Complete observed cohort or explicit sample."
+                }
+              },
+              "required": [
+                "start",
+                "end",
+                "sales",
+                "returns"
+              ],
+              "additionalProperties": false
+            },
+            "buyers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "Complete observed cohort or explicit sample. One record.",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Unique opaque row identifier. Preserve leading zeros.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "first": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "First observed order."
+                  },
+                  "second": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "Second order date or null if none."
+                  },
+                  "segment": {
+                    "type": "string",
+                    "description": "Supplied segment.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "first",
+                  "second"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 10000,
+              "description": "Complete observed cohort or explicit sample."
+            },
+            "horizon_days": {
+              "type": "integer",
+              "description": "Complete repeat observation horizon.",
+              "minimum": 1,
+              "maximum": 366
+            },
+            "minimum_margin": {
+              "type": "string",
+              "description": "Threshold compared in both periods.",
+              "pattern": "^(0(\\.[0-9]{1,6})?|1(\\.0{1,6})?)$"
+            },
+            "stock": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "description": "Period stock position. One record.",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "Stable item key.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "location": {
+                    "type": "string",
+                    "description": "Optional consistent stock location.",
+                    "minLength": 1,
+                    "maxLength": 96,
+                    "pattern": "^[^\\x00-\\x1f\\x7f]+$"
+                  },
+                  "opening": {
+                    "type": "integer",
+                    "description": "Opening units.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "received": {
+                    "type": "integer",
+                    "description": "Units received.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "shipped": {
+                    "type": "integer",
+                    "description": "Outbound units.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "restored": {
+                    "type": "integer",
+                    "description": "Returned units put back into inventory.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "adjustments": {
+                    "type": "integer",
+                    "description": "Signed stock movements outside normal flow.",
+                    "minimum": -1000000000,
+                    "maximum": 1000000000
+                  },
+                  "closing": {
+                    "type": "integer",
+                    "description": "Observed closing units.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "reserved": {
+                    "type": "integer",
+                    "description": "Committed units.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "inbound": {
+                    "type": "integer",
+                    "description": "Confirmed inbound within horizon.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "available_days": {
+                    "type": "integer",
+                    "description": "Observed in-stock days in sales window.",
+                    "minimum": 0,
+                    "maximum": 1000000000
+                  },
+                  "samples": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "description": "On-hand units.",
+                      "minimum": 0,
+                      "maximum": 1000000000
+                    },
+                    "minItems": 2,
+                    "maxItems": 10000,
+                    "description": "Equally spaced on-hand counts over period."
+                  },
+                  "unit_cost": {
+                    "type": "string",
+                    "description": "Constant unit valuation. Decimal text at context scale or coarser.",
+                    "x-commerce-money": true,
+                    "pattern": "^(0|[1-9][0-9]{0,17})(\\.[0-9]{1,4})?$"
+                  }
+                },
+                "required": [
+                  "sku",
+                  "closing",
+                  "reserved",
+                  "shipped",
+                  "available_days"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 10000,
+              "description": "Period stock position."
+            }
+          },
+          "required": [
+            "context",
+            "sales",
+            "returns",
+            "prior",
+            "minimum_margin"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "buyers": [
+              "horizon_days"
+            ],
+            "horizon_days": [
+              "buyers"
+            ]
+          },
+          "examples": [
+            {
+              "context": {
+                "currency": "EUR",
+                "scale": 2,
+                "unit": "each",
+                "tax": "excluded",
+                "zone": "UTC",
+                "start": "2026-09-01",
+                "end": "2026-09-11",
+                "as_of": "2026-09-21",
+                "return_days": 10
+              },
+              "sales": [
+                {
+                  "id": "L1",
+                  "sku": "A",
+                  "category": "Home",
+                  "date": "2026-09-01",
+                  "qty": 10,
+                  "list": "12.00",
+                  "discount": "20.00",
+                  "cost": "60.00",
+                  "fees": "10.00",
+                  "promo": "P"
+                },
+                {
+                  "id": "L2",
+                  "sku": "B",
+                  "category": "Home",
+                  "date": "2026-09-01",
+                  "qty": 5,
+                  "list": "20.00",
+                  "discount": "0.00",
+                  "cost": "50.00",
+                  "fees": "10.00"
+                }
+              ],
+              "returns": [
+                {
+                  "id": "R1",
+                  "line": "L1",
+                  "date": "2026-09-05",
+                  "qty": 2,
+                  "refund": "20.00",
+                  "recovered": "12.00",
+                  "handling": "2.00",
+                  "fee_credit": "0.00"
+                }
+              ],
+              "prior": {
+                "start": "2026-08-22",
+                "end": "2026-09-01",
+                "sales": [
+                  {
+                    "id": "L0",
+                    "sku": "A",
+                    "category": "Home",
+                    "date": "2026-08-22",
+                    "qty": 5,
+                    "list": "12.00",
+                    "discount": "0.00",
+                    "cost": "30.00",
+                    "fees": "5.00"
+                  },
+                  {
+                    "id": "LB",
+                    "sku": "B",
+                    "category": "Home",
+                    "date": "2026-08-22",
+                    "qty": 5,
+                    "list": "20.00",
+                    "discount": "0.00",
+                    "cost": "50.00",
+                    "fees": "10.00"
+                  }
+                ],
+                "returns": []
+              },
+              "minimum_margin": "0.30"
+            }
+          ]
+        },
+        "example": {
+          "context": {
+            "currency": "EUR",
+            "scale": 2,
+            "unit": "each",
+            "tax": "excluded",
+            "zone": "UTC",
+            "start": "2026-09-01",
+            "end": "2026-09-11",
+            "as_of": "2026-09-21",
+            "return_days": 10
+          },
+          "sales": [
+            {
+              "id": "L1",
+              "sku": "A",
+              "category": "Home",
+              "date": "2026-09-01",
+              "qty": 10,
+              "list": "12.00",
+              "discount": "20.00",
+              "cost": "60.00",
+              "fees": "10.00",
+              "promo": "P"
+            }
+          ],
+          "returns": [],
+          "prior": {
+            "start": "2026-08-22",
+            "end": "2026-09-01",
+            "sales": [
+              {
+                "id": "L0",
+                "sku": "A",
+                "category": "Home",
+                "date": "2026-08-22",
+                "qty": 5,
+                "list": "12.00",
+                "discount": "0.00",
+                "cost": "30.00",
+                "fees": "5.00"
+              }
+            ],
+            "returns": []
+          },
+          "minimum_margin": "0.30"
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "type": "object",
+            "description": "Distinguish new, persistent and resolved margin breaches across comparable windows and optional paired snapshots.",
+            "properties": {
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "review_commercial_change"
+                ]
+              },
+              "version": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "complete",
+                  "partial",
+                  "indeterminate"
+                ],
+                "description": "Evidence status."
+              },
+              "metrics": {
+                "type": "object",
+                "description": "Eligible results only. Rates are fractions and money is decimal text. Multi-row breakdowns are in rows.",
+                "properties": {
+                  "entered": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Entered identifiers."
+                  },
+                  "exited": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Exited identifiers."
+                  },
+                  "new_below": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "New below identifiers."
+                  },
+                  "persistent": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Persistent identifiers."
+                  },
+                  "resolved": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Resolved identifiers."
+                  },
+                  "margin": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Margin. Null when undefined."
+                  },
+                  "prior_margin": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Prior margin. Null when undefined."
+                  },
+                  "margin_delta": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Margin delta. Null when undefined."
+                  },
+                  "net_sales": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Net sales. Null when undefined."
+                  },
+                  "prior_net_sales": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Prior net sales. Null when undefined."
+                  },
+                  "current_cohort": {
+                    "type": "object",
+                    "description": "Current cohort by supplied identity or cohort."
+                  },
+                  "prior_cohort": {
+                    "type": "object",
+                    "description": "Prior cohort by supplied identity or cohort."
+                  },
+                  "repeat_delta": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Repeat delta. Null when undefined."
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "coverage": {
+                "type": "object"
+              },
+              "assumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "priority": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "action": {
+                "type": "string"
+              },
+              "markdown": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "operation",
+              "version",
+              "status",
+              "metrics",
+              "coverage",
+              "rows",
+              "assumptions",
+              "limitations",
+              "findings",
+              "priority",
+              "action",
+              "markdown"
+            ],
+            "additionalProperties": false
+          },
+          "example": {
+            "action": "No priority exception established. Review coverage before acting.",
+            "assumptions": [
+              "EUR excluding tax. Quantity unit `each`. UTC, end and cutoff exclusive.",
+              "Results reflect supplied evidence only. No causal or forecast inference.",
+              "Return window is 10 days including sale day.",
+              "Other variable expenses excluded because no allocation was supplied."
+            ],
+            "coverage": {
+              "details": {
+                "findings": 0,
+                "limit_each": 200,
+                "rows": 0
+              },
+              "follow_up": {
+                "eligible": 1,
+                "excluded": 0,
+                "reasons": {
+                  "immature": 0
+                },
+                "supplied": 1
+              },
+              "matched": {
+                "eligible": 1,
+                "excluded": 0,
+                "reasons": {
+                  "entered": 0,
+                  "exited": 0,
+                  "incomparable": 0
+                },
+                "supplied": 1
+              },
+              "prior_follow_up": {
+                "eligible": 1,
+                "excluded": 0,
+                "reasons": {
+                  "immature": 0
+                },
+                "supplied": 1
+              },
+              "prior_returns": {
+                "eligible": 0,
+                "excluded": 0,
+                "reasons": {
+                  "outside_window": 0
+                },
+                "supplied": 0
+              },
+              "prior_sales": {
+                "eligible": 1,
+                "excluded": 0,
+                "reasons": {},
+                "supplied": 1
+              },
+              "returns": {
+                "eligible": 0,
+                "excluded": 0,
+                "reasons": {
+                  "outside_window": 0
+                },
+                "supplied": 0
+              },
+              "sales": {
+                "eligible": 1,
+                "excluded": 0,
+                "reasons": {},
+                "supplied": 1
+              },
+              "scope": {
+                "as_of": "2026-09-21",
+                "currency": "EUR",
+                "end": "2026-09-11",
+                "return_days": 10,
+                "scale": 2,
+                "start": "2026-09-01",
+                "tax": "excluded",
+                "unit": "each",
+                "zone": "UTC"
+              }
+            },
+            "findings": [],
+            "limitations": [],
+            "markdown": "# Review Commercial Change\n\n**Complete** · EUR · 2026-09-01 to 2026-09-11 (exclusive)\n\nNo priority exception established. Review coverage before acting.\n\n## Commercial findings\n- entered: `[]`\n- exited: `[]`\n- new below: `[]`\n- persistent: `[]`\n- resolved: `[]`\n- margin: `0.300000`\n- prior margin: `0.416667`\n- margin delta: `-0.116667`\n- net sales: `100.00`\n- prior net sales: `60.00`\n\n## Evidence and next checks\nNo exception identified in the assessed scope.\n\n## Scope\n- EUR excluding tax. Quantity unit `each`. UTC, end and cutoff exclusive.\n- Results reflect supplied evidence only. No causal or forecast inference.\n- Return window is 10 days including sale day.\n- Other variable expenses excluded because no allocation was supplied.\n- sales: 1 of 1 eligible.\n- returns: 0 of 0 eligible.\n- follow up: 1 of 1 eligible.\n- prior sales: 1 of 1 eligible.\n- prior returns: 0 of 0 eligible.\n- prior follow up: 1 of 1 eligible.\n- matched: 1 of 1 eligible.",
+            "metrics": {
+              "entered": [],
+              "exited": [],
+              "margin": "0.300000",
+              "margin_delta": "-0.116667",
+              "net_sales": "100.00",
+              "new_below": [],
+              "persistent": [],
+              "prior_margin": "0.416667",
+              "prior_net_sales": "60.00",
+              "resolved": []
+            },
+            "operation": "review_commercial_change",
+            "priority": null,
+            "rows": [],
+            "status": "complete",
+            "version": "1.0.0-beta.1"
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Margin threshold breaches across periods"
+}

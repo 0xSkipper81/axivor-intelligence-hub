@@ -1,0 +1,850 @@
+{
+  "operationId": "web_recurring_website_quality_review",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "additionalProperties": false,
+          "examples": [
+            {
+              "options": {
+                "as_of": "2024-03-01",
+                "baseline": "1.body1.fb34645189bc18b5f26161c0eaf02223a5cc27de294178a5e3a9af66bf056cfa.4ea140588150773ce3aace786aeef7f4049ce100fa649c94fbbddb960f1da942",
+                "before": {
+                  "inventory": {
+                    "a": {
+                      "evidence": "olda",
+                      "identity": "ida",
+                      "state": "complete"
+                    },
+                    "r": {
+                      "evidence": "oldr",
+                      "identity": "idr",
+                      "state": "complete"
+                    },
+                    "s": {
+                      "evidence": "olds",
+                      "identity": "ids",
+                      "state": "complete"
+                    }
+                  },
+                  "inventoryVersion": 1,
+                  "profile": 1,
+                  "snapshot": {
+                    "coverage": "complete",
+                    "findings": [],
+                    "rules": {
+                      "status": 1
+                    },
+                    "schema": 1,
+                    "scope": "shop"
+                  }
+                },
+                "dates": {
+                  "a": {
+                    "response": {
+                      "body": "complete",
+                      "date": [
+                        "Fri, 01 Mar 2024 00:00:00 GMT"
+                      ],
+                      "evidence": "ea",
+                      "modified": [
+                        "Fri, 01 Mar 2024 00:00:00 GMT"
+                      ],
+                      "state": "complete"
+                    },
+                    "sitemap": {
+                      "evidence": "es",
+                      "lastmod": [
+                        "2024-03-01T00:00:00Z"
+                      ],
+                      "state": "complete"
+                    }
+                  }
+                },
+                "inventory": {
+                  "a": "ida",
+                  "r": "idr",
+                  "s": "ids"
+                },
+                "observations": {
+                  "a": {
+                    "evidence": "ea",
+                    "headers": {
+                      "pairs": [
+                        [
+                          "cache-control",
+                          "max-age=120"
+                        ],
+                        [
+                          "content-type",
+                          "text/html"
+                        ],
+                        [
+                          "content-encoding",
+                          "gzip"
+                        ],
+                        [
+                          "strict-transport-security",
+                          "max-age=500"
+                        ],
+                        [
+                          "content-security-policy",
+                          "Example"
+                        ],
+                        [
+                          "x-content-type-options",
+                          "nosniff"
+                        ],
+                        [
+                          "referrer-policy",
+                          "same-origin"
+                        ],
+                        [
+                          "x-frame-options",
+                          "deny"
+                        ]
+                      ],
+                      "state": "complete"
+                    },
+                    "scheme": "https",
+                    "size": 100,
+                    "timing": {
+                      "first_byte_ms": 1,
+                      "state": "observed",
+                      "total_ms": 100
+                    },
+                    "tls": {
+                      "chain_valid": true,
+                      "days_remaining": 100,
+                      "hostname_match": true,
+                      "protocol": "1.3",
+                      "state": "observed"
+                    }
+                  }
+                },
+                "target": "a"
+              },
+              "sample": {
+                "pages": {
+                  "a": {
+                    "html": "<html lang=\"en\"><head><title>Home</title><link rel=\"canonical\" href=\"/a\"><meta name=\"description\" content=\"Info\"><meta property=\"og:title\" content=\"Home\"><meta property=\"og:description\" content=\"Info\"><meta property=\"og:image\" content=\"https://audit.test/a\"><meta property=\"og:url\" content=\"https://audit.test/a\"><meta property=\"twitter:card\" content=\"summary\"><meta property=\"twitter:title\" content=\"Home\"><meta property=\"twitter:description\" content=\"Info\"><meta property=\"twitter:image\" content=\"https://audit.test/a\"></head><body><h1>Spring catalog</h1><script type=\"application/ld+json\">[{\"@type\": \"Organization\", \"name\": \"Example\", \"@id\": \"https://audit.test/a\", \"url\": \"https://audit.test/a\"}, {\"@type\": \"Product\", \"name\": \"Example\", \"sku\": \"Item\", \"datePublished\": \"2024-02-29\", \"dateModified\": \"2024-03-01T00:00:00Z\", \"offers\": {\"@type\": \"Offer\", \"price\": \"19.90\", \"priceCurrency\": \"EUR\", \"availability\": \"InStock\"}}]</script></body></html>",
+                    "location": null,
+                    "path": "/a"
+                  },
+                  "r": {
+                    "html": "User-agent: *\nAllow: /",
+                    "location": null,
+                    "path": "/r"
+                  },
+                  "s": {
+                    "html": "<urlset><url><loc>https://audit.test/a</loc></url></urlset>",
+                    "location": null,
+                    "path": "/s"
+                  }
+                },
+                "request": {
+                  "budget": {
+                    "bytes": 65536,
+                    "fetch": 16,
+                    "resolve": 16
+                  },
+                  "checks": [
+                    "status"
+                  ],
+                  "resolver": {
+                    "a": "allow",
+                    "r": "allow",
+                    "s": "allow"
+                  },
+                  "scope": "shop",
+                  "targets": [
+                    "a",
+                    "r",
+                    "s"
+                  ],
+                  "transport": {
+                    "a": {
+                      "bytes": 949,
+                      "evidence": "ea",
+                      "facts": {
+                        "status": 200
+                      }
+                    },
+                    "r": {
+                      "bytes": 22,
+                      "evidence": "er",
+                      "facts": {
+                        "status": 200
+                      }
+                    },
+                    "s": {
+                      "bytes": 59,
+                      "evidence": "es",
+                      "facts": {
+                        "status": 200
+                      }
+                    }
+                  },
+                  "origin": "https://audit.test"
+                },
+                "robots": "r",
+                "root": "a",
+                "sitemap": "s"
+              },
+              "version": 1
+            }
+          ],
+          "properties": {
+            "options": {
+              "additionalProperties": false,
+              "properties": {
+                "as_of": {
+                  "type": "string"
+                },
+                "baseline": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "before": {
+                  "type": "object"
+                },
+                "dates": {
+                  "type": "object"
+                },
+                "inventory": {
+                  "type": "object"
+                },
+                "observations": {
+                  "type": "object"
+                },
+                "target": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "target",
+                "baseline",
+                "before",
+                "inventory",
+                "as_of",
+                "dates",
+                "observations"
+              ],
+              "type": "object"
+            },
+            "retain": {
+              "description": "Return private snapshots in structured output only.",
+              "type": "boolean"
+            },
+            "sample": {
+              "additionalProperties": false,
+              "properties": {
+                "pages": {
+                  "additionalProperties": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "html": {
+                        "type": "string"
+                      },
+                      "location": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "path": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string",
+                        "maxLength": 2048,
+                        "description": "Absolute page URL matching path. Used to infer one site origin."
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "html",
+                      "location"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "object"
+                },
+                "request": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "budget": {
+                      "type": "object"
+                    },
+                    "checks": {
+                      "const": [
+                        "status"
+                      ]
+                    },
+                    "resolver": {
+                      "type": "object"
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "targets": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 16,
+                      "type": "array"
+                    },
+                    "transport": {
+                      "type": "object"
+                    },
+                    "origin": {
+                      "type": "string",
+                      "maxLength": 2048,
+                      "description": "Optional HTTP(S) site origin such as https://axivor.eu. Exact scheme, host and effective port. Offline only."
+                    }
+                  },
+                  "required": [
+                    "scope",
+                    "targets",
+                    "checks",
+                    "resolver",
+                    "transport",
+                    "budget"
+                  ],
+                  "type": "object"
+                },
+                "robots": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "root": {
+                  "type": "string"
+                },
+                "sitemap": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "root",
+                "pages",
+                "request",
+                "robots",
+                "sitemap"
+              ],
+              "type": "object"
+            },
+            "version": {
+              "const": 1
+            },
+            "synthetic_demo": {
+              "type": "boolean",
+              "description": "Set true only for a synthetic demonstration. Default false."
+            }
+          },
+          "required": [
+            "version",
+            "sample",
+            "options"
+          ],
+          "type": "object"
+        },
+        "example": {
+          "version": 1,
+          "sample": {
+            "root": "a",
+            "pages": {
+              "a": {
+                "path": "/a",
+                "html": "<html lang=\"en\"><head><title>Home</title><link rel=\"canonical\" href=\"/a\"><meta name=\"description\" content=\"Info\"><meta property=\"og:title\" content=\"Home\"><meta property=\"og:description\" content=\"Info\"><meta property=\"og:image\" content=\"https://audit.test/a\"><meta property=\"og:url\" content=\"https://audit.test/a\"><meta property=\"twitter:card\" content=\"summary\"><meta property=\"twitter:title\" content=\"Home\"><meta property=\"twitter:description\" content=\"Info\"><meta property=\"twitter:image\" content=\"https://audit.test/a\"></head><body><h1>Home</h1><script type=\"application/ld+json\">[{\"@type\": \"Organization\", \"name\": \"Example\", \"@id\": \"https://audit.test/a\", \"url\": \"https://audit.test/a\"}, {\"@type\": \"Product\", \"name\": \"Example\", \"sku\": \"Item\", \"datePublished\": \"2024-02-29\", \"dateModified\": \"2024-03-01T00:00:00Z\", \"offers\": {\"@type\": \"Offer\", \"price\": \"19.90\", \"priceCurrency\": \"EUR\", \"availability\": \"InStock\"}}]</script></body></html>",
+                "location": null
+              },
+              "r": {
+                "path": "/r",
+                "html": "User-agent: *\nAllow: /",
+                "location": null
+              },
+              "s": {
+                "path": "/s",
+                "html": "<urlset><url><loc>https://audit.test/a</loc></url></urlset>",
+                "location": null
+              }
+            },
+            "request": {
+              "scope": "shop",
+              "targets": [
+                "a",
+                "r",
+                "s"
+              ],
+              "checks": [
+                "status"
+              ],
+              "budget": {
+                "resolve": 16,
+                "fetch": 16,
+                "bytes": 65536
+              },
+              "resolver": {
+                "a": "allow",
+                "r": "allow",
+                "s": "allow"
+              },
+              "transport": {
+                "a": {
+                  "bytes": 939,
+                  "evidence": "ea",
+                  "facts": {
+                    "status": 200
+                  }
+                },
+                "r": {
+                  "bytes": 22,
+                  "evidence": "er",
+                  "facts": {
+                    "status": 200
+                  }
+                },
+                "s": {
+                  "bytes": 59,
+                  "evidence": "es",
+                  "facts": {
+                    "status": 200
+                  }
+                }
+              },
+              "origin": "https://audit.test"
+            },
+            "robots": "r",
+            "sitemap": "s"
+          },
+          "options": {
+            "target": "a",
+            "baseline": "1.body1.fb34645189bc18b5f26161c0eaf02223a5cc27de294178a5e3a9af66bf056cfa.4ea140588150773ce3aace786aeef7f4049ce100fa649c94fbbddb960f1da942",
+            "before": {
+              "profile": 1,
+              "inventoryVersion": 1,
+              "inventory": {
+                "a": {
+                  "identity": "ida",
+                  "state": "complete",
+                  "evidence": "olda"
+                },
+                "r": {
+                  "identity": "idr",
+                  "state": "complete",
+                  "evidence": "oldr"
+                },
+                "s": {
+                  "identity": "ids",
+                  "state": "complete",
+                  "evidence": "olds"
+                }
+              },
+              "snapshot": {
+                "schema": 1,
+                "scope": "shop",
+                "coverage": "complete",
+                "rules": {
+                  "status": 1
+                },
+                "findings": []
+              }
+            },
+            "inventory": {
+              "a": "ida",
+              "r": "idr",
+              "s": "ids"
+            },
+            "as_of": "2024-03-01",
+            "dates": {
+              "a": {
+                "response": {
+                  "evidence": "ea",
+                  "body": "complete",
+                  "state": "complete",
+                  "date": [
+                    "Fri, 01 Mar 2024 00:00:00 GMT"
+                  ],
+                  "modified": [
+                    "Fri, 01 Mar 2024 00:00:00 GMT"
+                  ]
+                },
+                "sitemap": {
+                  "evidence": "es",
+                  "state": "complete",
+                  "lastmod": [
+                    "2024-03-01T00:00:00Z"
+                  ]
+                }
+              }
+            },
+            "observations": {
+              "a": {
+                "evidence": "ea",
+                "scheme": "https",
+                "size": 100,
+                "headers": {
+                  "state": "complete",
+                  "pairs": [
+                    [
+                      "cache-control",
+                      "max-age=120"
+                    ],
+                    [
+                      "content-type",
+                      "text/html"
+                    ],
+                    [
+                      "content-encoding",
+                      "gzip"
+                    ],
+                    [
+                      "strict-transport-security",
+                      "max-age=500"
+                    ],
+                    [
+                      "content-security-policy",
+                      "Example"
+                    ],
+                    [
+                      "x-content-type-options",
+                      "nosniff"
+                    ],
+                    [
+                      "referrer-policy",
+                      "same-origin"
+                    ],
+                    [
+                      "x-frame-options",
+                      "deny"
+                    ]
+                  ]
+                },
+                "timing": {
+                  "state": "observed",
+                  "first_byte_ms": 1,
+                  "total_ms": 100
+                },
+                "tls": {
+                  "state": "observed",
+                  "protocol": "1.3",
+                  "chain_valid": true,
+                  "hostname_match": true,
+                  "days_remaining": 100
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "description": "Example result excerpt (selected fields only) {\"summary\":{\"unique\":1,\"byPriority\":{\"P1\":0,\"P2\":0,\"P3\":0,\"review\":1},\"byCoverage\":{\"complete\":1,\"partial\":0},\"returned\":1,\"omitted\":0},\"findings\":[{\"rule\":\"body\",\"priority\":\"review\",\"observed\":[\"changed\"],\"evidence\":[\"ea\"],\"action\":\"Inspect the content change against the retained baseline.\"}]}",
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "coverage": {
+                    "type": "string"
+                  },
+                  "findings": {
+                    "maxItems": 500,
+                    "type": "array"
+                  },
+                  "markdown": {
+                    "type": "string"
+                  },
+                  "private": {
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "scope": {
+                    "type": "string"
+                  },
+                  "sections": {
+                    "type": "object"
+                  },
+                  "summary": {
+                    "type": "object"
+                  },
+                  "usage": {
+                    "type": "object"
+                  },
+                  "version": {
+                    "const": 1
+                  },
+                  "workflow": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "version",
+                  "scope",
+                  "usage",
+                  "sections",
+                  "summary",
+                  "private",
+                  "workflow",
+                  "coverage",
+                  "findings",
+                  "markdown"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "private": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "auditSnapshot": {
+                        "type": "object"
+                      },
+                      "contentSnapshot": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "auditSnapshot",
+                      "contentSnapshot"
+                    ],
+                    "type": "object"
+                  },
+                  "report": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "coverage": {
+                        "type": "string"
+                      },
+                      "findings": {
+                        "maxItems": 500,
+                        "type": "array"
+                      },
+                      "markdown": {
+                        "type": "string"
+                      },
+                      "private": {
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "scope": {
+                        "type": "string"
+                      },
+                      "sections": {
+                        "type": "object"
+                      },
+                      "summary": {
+                        "type": "object"
+                      },
+                      "usage": {
+                        "type": "object"
+                      },
+                      "version": {
+                        "const": 1
+                      },
+                      "workflow": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "scope",
+                      "usage",
+                      "sections",
+                      "summary",
+                      "private",
+                      "workflow",
+                      "coverage",
+                      "findings",
+                      "markdown"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "report",
+                  "private"
+                ],
+                "type": "object"
+              }
+            ],
+            "type": "object"
+          },
+          "example": {
+            "version": 1,
+            "workflow": "recurring_website_quality_review",
+            "scope": "shop",
+            "coverage": "complete",
+            "usage": {
+              "resolve": 3,
+              "fetch": 3,
+              "bytes": 1020
+            },
+            "sections": {
+              "APAI-019": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "APAI-020": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "APAI-021": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "APAI-022": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R01": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R02": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R04": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R07": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R11": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R12": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              },
+              "WEB-R17": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 3,
+                "observed": 3,
+                "omitted": 0,
+                "reasons": [],
+                "domain": "W0 status findings",
+                "counts": {
+                  "new": 0,
+                  "resolved": 0,
+                  "changed": 0,
+                  "unchanged": 0,
+                  "unknown": 0
+                }
+              },
+              "WEB-R19": {
+                "version": 1,
+                "coverage": "complete",
+                "eligible": 1,
+                "observed": 1,
+                "omitted": 0,
+                "reasons": []
+              }
+            },
+            "findings": [],
+            "summary": {
+              "unique": 0,
+              "byPriority": {
+                "P1": 0,
+                "P2": 0,
+                "P3": 0,
+                "review": 0
+              },
+              "byCoverage": {
+                "complete": 0,
+                "partial": 0
+              },
+              "returned": 0,
+              "omitted": 0
+            },
+            "markdown": "# Audit `recurring_website_quality_review`\nScope `shop` · complete · 0 returned · 0 omitted\n\n## Coverage\n- `APAI-019` complete 1/1\n- `APAI-020` complete 1/1\n- `APAI-021` complete 1/1\n- `APAI-022` complete 1/1\n- `WEB-R01` complete 1/1\n- `WEB-R02` complete 1/1\n- `WEB-R04` complete 1/1\n- `WEB-R07` complete 1/1\n- `WEB-R11` complete 1/1\n- `WEB-R12` complete 1/1\n- `WEB-R17` complete 3/3 · W0 status findings · changed 0 · new 0 · resolved 0 · unchanged 0 · unknown 0\n- `WEB-R19` complete 1/1\n\n## Checklist\n",
+            "private": null
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "Website audit changes between snapshots"
+}

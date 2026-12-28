@@ -1,0 +1,478 @@
+{
+  "operationId": "web_analyze_http_delivery",
+  "requestBody": {
+    "required": true,
+    "content": {
+      "application/json": {
+        "schema": {
+          "additionalProperties": false,
+          "examples": [
+            {
+              "dns": {
+                "authorized": true,
+                "evidence": "ed",
+                "scope": "shop",
+                "sets": {
+                  "a": {
+                    "answers": [
+                      "present"
+                    ],
+                    "state": "complete"
+                  },
+                  "aaaa": {
+                    "answers": [
+                      "present"
+                    ],
+                    "state": "complete"
+                  },
+                  "dmarc": {
+                    "answers": [
+                      "v=DMARC1; p=reject"
+                    ],
+                    "state": "complete"
+                  },
+                  "mx": {
+                    "answers": [
+                      "0 mx"
+                    ],
+                    "state": "complete"
+                  },
+                  "spf": {
+                    "answers": [
+                      "v=spf1 -all"
+                    ],
+                    "state": "complete"
+                  }
+                }
+              },
+              "observations": {
+                "a": {
+                  "evidence": "ea",
+                  "headers": {
+                    "pairs": [
+                      [
+                        "cache-control",
+                        "max-age=120"
+                      ],
+                      [
+                        "content-type",
+                        "text/html"
+                      ],
+                      [
+                        "content-encoding",
+                        "gzip"
+                      ],
+                      [
+                        "strict-transport-security",
+                        "max-age=500"
+                      ],
+                      [
+                        "content-security-policy",
+                        "Example"
+                      ],
+                      [
+                        "x-content-type-options",
+                        "nosniff"
+                      ],
+                      [
+                        "referrer-policy",
+                        "same-origin"
+                      ],
+                      [
+                        "x-frame-options",
+                        "deny"
+                      ]
+                    ],
+                    "state": "complete"
+                  },
+                  "scheme": "https",
+                  "size": 100,
+                  "timing": {
+                    "first_byte_ms": 1800,
+                    "state": "observed",
+                    "total_ms": 2400
+                  },
+                  "tls": {
+                    "chain_valid": true,
+                    "days_remaining": 100,
+                    "hostname_match": true,
+                    "protocol": "1.3",
+                    "state": "observed"
+                  }
+                }
+              },
+              "request": {
+                "budget": {
+                  "bytes": 65536,
+                  "fetch": 16,
+                  "resolve": 16
+                },
+                "checks": [
+                  "status"
+                ],
+                "resolver": {
+                  "a": "allow",
+                  "r": "allow",
+                  "s": "allow"
+                },
+                "scope": "shop",
+                "targets": [
+                  "a",
+                  "r",
+                  "s"
+                ],
+                "transport": {
+                  "a": {
+                    "bytes": 1,
+                    "evidence": "ea",
+                    "facts": {
+                      "status": 200
+                    }
+                  },
+                  "r": {
+                    "bytes": 1,
+                    "evidence": "er",
+                    "facts": {
+                      "status": 200
+                    }
+                  },
+                  "s": {
+                    "bytes": 1,
+                    "evidence": "es",
+                    "facts": {
+                      "status": 200
+                    }
+                  }
+                }
+              },
+              "version": 1
+            }
+          ],
+          "properties": {
+            "dns": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "observations": {
+              "type": "object"
+            },
+            "request": {
+              "additionalProperties": false,
+              "properties": {
+                "budget": {
+                  "type": "object"
+                },
+                "checks": {
+                  "const": [
+                    "status"
+                  ]
+                },
+                "resolver": {
+                  "type": "object"
+                },
+                "scope": {
+                  "type": "string"
+                },
+                "targets": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 16,
+                  "type": "array"
+                },
+                "transport": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "scope",
+                "targets",
+                "checks",
+                "resolver",
+                "transport",
+                "budget"
+              ],
+              "type": "object"
+            },
+            "version": {
+              "const": 1
+            }
+          },
+          "required": [
+            "version",
+            "request",
+            "observations",
+            "dns"
+          ],
+          "type": "object"
+        },
+        "example": {
+          "version": 1,
+          "request": {
+            "scope": "shop",
+            "targets": [
+              "a",
+              "r",
+              "s"
+            ],
+            "checks": [
+              "status"
+            ],
+            "budget": {
+              "resolve": 16,
+              "fetch": 16,
+              "bytes": 65536
+            },
+            "resolver": {
+              "a": "allow",
+              "r": "allow",
+              "s": "allow"
+            },
+            "transport": {
+              "a": {
+                "bytes": 1,
+                "evidence": "ea",
+                "facts": {
+                  "status": 200
+                }
+              },
+              "r": {
+                "bytes": 1,
+                "evidence": "er",
+                "facts": {
+                  "status": 200
+                }
+              },
+              "s": {
+                "bytes": 1,
+                "evidence": "es",
+                "facts": {
+                  "status": 200
+                }
+              }
+            }
+          },
+          "observations": {
+            "a": {
+              "evidence": "ea",
+              "scheme": "https",
+              "size": 100,
+              "headers": {
+                "state": "complete",
+                "pairs": [
+                  [
+                    "cache-control",
+                    "max-age=120"
+                  ],
+                  [
+                    "content-type",
+                    "text/html"
+                  ],
+                  [
+                    "content-encoding",
+                    "gzip"
+                  ],
+                  [
+                    "strict-transport-security",
+                    "max-age=500"
+                  ],
+                  [
+                    "content-security-policy",
+                    "Example"
+                  ],
+                  [
+                    "x-content-type-options",
+                    "nosniff"
+                  ],
+                  [
+                    "referrer-policy",
+                    "same-origin"
+                  ],
+                  [
+                    "x-frame-options",
+                    "deny"
+                  ]
+                ]
+              },
+              "timing": {
+                "state": "observed",
+                "first_byte_ms": 1800,
+                "total_ms": 2400
+              },
+              "tls": {
+                "state": "observed",
+                "protocol": "1.3",
+                "chain_valid": true,
+                "hostname_match": true,
+                "days_remaining": 100
+              }
+            }
+          },
+          "dns": {
+            "scope": "shop",
+            "evidence": "ed",
+            "authorized": true,
+            "sets": {
+              "a": {
+                "state": "complete",
+                "answers": [
+                  "present"
+                ]
+              },
+              "aaaa": {
+                "state": "complete",
+                "answers": [
+                  "present"
+                ]
+              },
+              "mx": {
+                "state": "complete",
+                "answers": [
+                  "0 mx"
+                ]
+              },
+              "spf": {
+                "state": "complete",
+                "answers": [
+                  "v=spf1 -all"
+                ]
+              },
+              "dmarc": {
+                "state": "complete",
+                "answers": [
+                  "v=DMARC1; p=reject"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "responses": {
+    "200": {
+      "description": "Result",
+      "content": {
+        "application/json": {
+          "schema": {
+            "additionalProperties": false,
+            "description": "Example result excerpt (selected fields only) {\"delivery\":{\"a\":{\"state\":\"complete\",\"evidence\":\"ea\",\"response\":\"success\",\"size\":\"small\",\"timing\":{\"state\":\"observed\",\"first\":\"high\",\"total\":\"moderate\"},\"headers\":{\"state\":\"complete\",\"cache\":[\"max_age\",\"single\"],\"type\":[\"html\",\"single\"],\"encoding\":[\"compressed\",\"single\"]}},\"r\":{\"state\":\"unobserved\",\"evidence\":\"er\"},\"s\":{\"state\":\"unobserved\",\"evidence\":\"es\"}}}",
+            "properties": {
+              "audit": {
+                "type": "object"
+              },
+              "delivery": {
+                "type": "object"
+              },
+              "status": {
+                "const": "ok"
+              },
+              "version": {
+                "const": 1
+              }
+            },
+            "required": [
+              "status",
+              "version",
+              "audit",
+              "delivery"
+            ],
+            "type": "object"
+          },
+          "example": {
+            "version": 1,
+            "status": "ok",
+            "audit": {
+              "usage": {
+                "resolve": 3,
+                "fetch": 3,
+                "bytes": 3
+              },
+              "ledger": [
+                {
+                  "target": "a",
+                  "state": "complete",
+                  "evidence": "ea"
+                },
+                {
+                  "target": "r",
+                  "state": "complete",
+                  "evidence": "er"
+                },
+                {
+                  "target": "s",
+                  "state": "complete",
+                  "evidence": "es"
+                }
+              ],
+              "snapshot": {
+                "schema": 1,
+                "scope": "shop",
+                "coverage": "complete",
+                "rules": {
+                  "status": 1
+                },
+                "findings": []
+              },
+              "remediation": {}
+            },
+            "delivery": {
+              "a": {
+                "state": "complete",
+                "evidence": "ea",
+                "response": "success",
+                "size": "small",
+                "timing": {
+                  "state": "observed",
+                  "first": "high",
+                  "total": "moderate"
+                },
+                "headers": {
+                  "state": "complete",
+                  "cache": [
+                    "max_age",
+                    "single"
+                  ],
+                  "type": [
+                    "html",
+                    "single"
+                  ],
+                  "encoding": [
+                    "compressed",
+                    "single"
+                  ]
+                }
+              },
+              "r": {
+                "state": "unobserved",
+                "evidence": "er"
+              },
+              "s": {
+                "state": "unobserved",
+                "evidence": "es"
+              }
+            }
+          }
+        }
+      }
+    },
+    "402": {
+      "description": "Payment required"
+    }
+  },
+  "x-payment-info": {
+    "protocols": [
+      {
+        "x402": {}
+      }
+    ],
+    "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.05"
+    }
+  },
+  "description": "HTTP response latency and caching signals"
+}
