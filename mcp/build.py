@@ -10,7 +10,7 @@ files = {
     'LICENSE': 'LICENSE',
     'manifest.json': 'mcp/manifest.json',
     'server/recipes_mcp.py': 'axivor-kit/recipes_mcp.py',
-    'server/recipes.json': 'axivor-kit/recipes.json',
+    'server/recipes.json': 'mcp/recipes-v1.0.0.json',
 }
 target = Path(sys.argv[1])
 with zipfile.ZipFile(target, 'w') as archive:

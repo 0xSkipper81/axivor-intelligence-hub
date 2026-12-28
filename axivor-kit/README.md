@@ -64,3 +64,7 @@ export async function reviewRelease(signer, confirmOnce) {
 For your own authorized data, adapt the body in a local copy of recipes.json and validate it against the live input schema before approval. The included expected output is only for the unchanged sample. Keep the body identical across both POST requests. A payment receipt header is a facilitator report. Reconcile settlement separately when needed. Save the receipt and result privately. On a timeout, missing receipt or failed delivery, stop and reconcile before any retry. Do not switch channels as a retry. If a proxy rejects long headers, use a client that accepts the complete x402 challenge and payment signature.
 
 [SDK](https://github.com/x402-foundation/x402) · [Buyer catalog](https://ax-x201-vgd7cd74bq-ew.a.run.app/) · [VS Code MCP](https://code.visualstudio.com/docs/copilot/customization/mcp-servers)
+
+## Web snapshots and absolute URLs
+
+Set `request.origin` to the site, for example `https://axivor.eu`. For workflows, use `sample.request.origin`. Supply only the scheme, host and optional port. A page may instead carry a matching absolute `url` alongside its path, or an absolute URL in `path`. Use a separate snapshot per origin. A different scheme, port or subdomain is external. Without a site origin, relative links still resolve and absolute links remain unresolved. No URL is fetched. For synthetic report demonstrations only, set top-level `synthetic_demo` to true.

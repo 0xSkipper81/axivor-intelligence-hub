@@ -25,3 +25,5 @@ The [official Registry entry](https://registry.modelcontextprotocol.io/v0.1/serv
 ```sh
 python3 -c 'import hashlib, pathlib; print(hashlib.sha256(pathlib.Path("axivor-recipes.mcpb").read_bytes()).hexdigest())'
 ```
+
+The published 1.0.0 bundle uses the archived recipes-v1.0.0.json for reproducibility. Use the current [Developer Kit](../axivor-kit/README.md) for updated Web snapshot inputs and report examples. The archived bundle is offline and does not execute commercial operations.
