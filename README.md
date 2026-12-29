@@ -14,6 +14,7 @@
 Axivor Intelligence comprises six analytical suites for AI agents, developers and teams. Use a narrow check when you have one question, or an integrated workflow when you need an evidence-linked decision. Every operation in this repository has a synthetic request and expected result you can inspect before purchasing.
 
 [![Axivor Recipes on Glama](https://glama.ai/mcp/servers/0xSkipper81/axivor-intelligence-hub/badges/score.svg)](https://glama.ai/mcp/servers/0xSkipper81/axivor-intelligence-hub)
+[![Axivor Intelligence on x402-list](https://x402-list.com/badge/axivor-intelligence.svg)](https://x402-list.com/services/axivor-intelligence?utm_source=badge&utm_medium=referral&utm_campaign=embed)
 
 **Start free** · [Six executable tutorials](tutorials/README.md) · [OpenAI Agents, LangChain and Google ADK](frameworks/README.md) · [Glama listing](https://glama.ai/mcp/servers/0xSkipper81/axivor-intelligence-hub) · [Request a quote and review a purchase](tutorials/README.md#authorize-one-call)
 
@@ -95,6 +96,7 @@ Browse the tool schema and quality score on [Glama](https://glama.ai/mcp/servers
 | Axivor | [Product website](https://axivor.eu) |
 | Coinbase Agentic Market | [Axivor listing](https://agentic.market/services/ax-x201-vgd7cd74bq-ew-a-run-app) |
 | x402scan | [Axivor server](https://www.x402scan.com/server/172c712d-7497-426e-ab7c-741792c19fe5) |
+| x402 List | [Public listing and independent status monitoring](https://x402-list.com/services/axivor-intelligence) · 36 integrated workflows on Base USDC |
 | Offline MCP | [Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.0xSkipper81%2Faxivor-recipes/versions/latest) · [Download version 1.0.0](https://github.com/0xSkipper81/axivor-intelligence-hub/releases/tag/recipes-v1.0.0) |
 | Agent402 | [Machine-readable inventory](https://agent402.tools/api/index?seller=ax-x201-vgd7cd74bq-ew.a.run.app) · [Directory search](https://agent402.tools/marketplace/tools?q=ax-x201-vgd7cd74bq-ew.a.run.app) |
 | Direct | [Full buyer catalog and developer kit](https://ax-x201-vgd7cd74bq-ew.a.run.app/#developers) |
