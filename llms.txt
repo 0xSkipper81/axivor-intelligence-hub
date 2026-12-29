@@ -20,3 +20,4 @@ This repository includes synthetic request/response examples. Inspect them befor
 - [Six local decision tutorials](https://github.com/0xSkipper81/axivor-intelligence-hub/tree/main/tutorials)
 - [OpenAI Agents SDK, LangChain and Google ADK adapters](https://github.com/0xSkipper81/axivor-intelligence-hub/tree/main/frameworks)
 - [Glama listing for the offline tool](https://glama.ai/mcp/servers/0xSkipper81/axivor-intelligence-hub)
+- [x402 List directory and independent service monitoring](https://x402-list.com/services/axivor-intelligence) — 36 integrated workflows on Base USDC; full portfolio remains in the buyer catalog.
