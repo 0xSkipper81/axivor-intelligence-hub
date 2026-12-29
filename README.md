@@ -14,6 +14,7 @@
 Axivor Intelligence comprises six analytical suites for AI agents, developers and teams. Use a narrow check when you have one question, or an integrated workflow when you need an evidence-linked decision. Every operation in this repository has a synthetic request and expected result you can inspect before purchasing.
 
 [![Axivor Recipes on Glama](https://glama.ai/mcp/servers/0xSkipper81/axivor-intelligence-hub/badges/score.svg)](https://glama.ai/mcp/servers/0xSkipper81/axivor-intelligence-hub)
+[![Axivor Recipes (offline examples) MCP server](https://mcprush.com/badge/axivor-recipes-offline-examples-mcp/card.svg)](https://mcprush.com/to/axivor-recipes-offline-examples-mcp?ref=badge)
 [![Axivor Intelligence on x402-list](https://x402-list.com/badge/axivor-intelligence.svg)](https://x402-list.com/services/axivor-intelligence?utm_source=badge&utm_medium=referral&utm_campaign=embed)
 
 **Start free** · [Six executable tutorials](tutorials/README.md) · [OpenAI Agents, LangChain and Google ADK](frameworks/README.md) · [Glama listing](https://glama.ai/mcp/servers/0xSkipper81/axivor-intelligence-hub) · [Request a quote and review a purchase](tutorials/README.md#authorize-one-call)
