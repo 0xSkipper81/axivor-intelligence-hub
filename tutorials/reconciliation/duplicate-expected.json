@@ -1,0 +1,145 @@
+{
+  "operation": "audit_agent_payments",
+  "version": "1.0.0-beta.1",
+  "status": "complete",
+  "decision": "review",
+  "metrics": {
+    "matched_jobs": 2,
+    "delivered_jobs": 2,
+    "failed_jobs": 0,
+    "duplicate_jobs": 1,
+    "by_asset": {
+      "S": {
+        "paid_atomic": "10",
+        "refunded_atomic": "0",
+        "unresolved_atomic": "0"
+      }
+    },
+    "exceptions": [
+      "job2"
+    ],
+    "paid_atomic": "10",
+    "refunded_atomic": "0",
+    "unresolved_atomic": "0"
+  },
+  "trace": {
+    "matches": [
+      {
+        "job": "job1",
+        "state": "matched",
+        "event": "tx1"
+      },
+      {
+        "job": "job2",
+        "state": "matched",
+        "event": "tx2"
+      }
+    ],
+    "jobs": [
+      {
+        "job": "job1",
+        "state": "delivered",
+        "valid_deliveries": 1,
+        "asset": "S",
+        "refund_atomic": "0",
+        "refs": [
+          "job1",
+          "tx1",
+          "d1"
+        ]
+      },
+      {
+        "job": "job2",
+        "state": "delivered",
+        "valid_deliveries": 2,
+        "asset": "S",
+        "refund_atomic": "0",
+        "refs": [
+          "job2",
+          "tx2",
+          "d3",
+          "d4"
+        ]
+      }
+    ],
+    "method": {
+      "version": "1.0.0-beta.1",
+      "rounding": "half_even",
+      "usd_places": 8,
+      "bps_places": 4,
+      "checked_limits": [],
+      "as_of": "2026-12-25T10:00:00Z"
+    },
+    "source_by_row": {
+      "asset-S": [
+        "synthetic",
+        "2026-12-25T10:00:00Z"
+      ],
+      "d1": [
+        "synthetic",
+        "2026-12-25T10:00:00Z"
+      ],
+      "d3": [
+        "synthetic",
+        "2026-12-25T10:00:00Z"
+      ],
+      "d4": [
+        "synthetic",
+        "2026-12-25T10:00:00Z"
+      ],
+      "tx1": [
+        "synthetic",
+        "2026-12-25T10:00:00Z"
+      ],
+      "tx2": [
+        "synthetic",
+        "2026-12-25T10:00:00Z"
+      ],
+      "job1": [
+        "synthetic",
+        "2026-12-25T10:00:00Z"
+      ],
+      "job2": [
+        "synthetic",
+        "2026-12-25T10:00:00Z"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "code": "duplicate_delivery",
+      "refs": [
+        "job2",
+        "tx2",
+        "d3",
+        "d4"
+      ],
+      "reason": "Multiple valid results for one job.",
+      "action": "Check provider delivery identifiers.",
+      "severity": "review"
+    }
+  ],
+  "coverage": {
+    "eligible": 8,
+    "used": 8,
+    "excluded": [],
+    "finding_count": 1,
+    "counts": {
+      "duplicate_delivery": 1
+    }
+  },
+  "sources": [
+    {
+      "origin": "supplied",
+      "id": "synthetic"
+    }
+  ],
+  "assumptions": [
+    "Evidence is supplied unless a native source is identified. No identity, custody or execution claim."
+  ],
+  "limitations": [
+    "Receipt and finality are supplied attestations. No independent chain confirmation.",
+    "HTTP 200 alone does not establish delivery. Do not automatically pay again. Refunds require evidence."
+  ],
+  "markdown": "# Audit Agent Payments\n\n**Review** · complete. Findings: 1.\n\nMatched 2 of 2 payments. Jobs with valid deliveries: 2. Jobs with failed attempts: 0.\n- S: 10 paid atoms, 0 linked refund atoms, 0 unresolved atoms.\n\n## Investigation order\n- Multiple valid results for one job. Check provider delivery identifiers. Evidence: job2, tx2, d3, d4.\n\n## Scope\n- Receipt and finality are supplied attestations. No independent chain confirmation.\n- HTTP 200 alone does not establish delivery. Do not automatically pay again. Refunds require evidence.\n- Evidence is supplied unless a native source is identified. No identity, custody or execution claim."
+}

@@ -1,0 +1,100 @@
+{
+  "as_of": "2026-12-25T10:00:00Z",
+  "evidence": {
+    "assets": [
+      {
+        "asset": "S",
+        "chain": "synthetic:1",
+        "contract": "contract-S",
+        "decimals": 2,
+        "id": "asset-S",
+        "slug": "fiction-s",
+        "source": "synthetic",
+        "ticker": "S",
+        "time": "2026-12-25T10:00:00Z"
+      }
+    ],
+    "deliveries": [
+      {
+        "http": 200,
+        "id": "d1",
+        "job": "job1",
+        "outcome": "success",
+        "schema_valid": true,
+        "source": "synthetic",
+        "time": "2026-12-25T10:00:00Z"
+      }
+    ],
+    "events": [
+      {
+        "amount_atomic": "5",
+        "asset": "S",
+        "block": "block1",
+        "chain": "synthetic:1",
+        "finality": "final",
+        "from": "agent",
+        "height": 100,
+        "id": "tx1",
+        "index": 0,
+        "receipt": "success",
+        "source": "synthetic",
+        "time": "2026-12-25T10:00:00Z",
+        "to": "merchant",
+        "tx": "tx1"
+      },
+      {
+        "amount_atomic": "5",
+        "asset": "S",
+        "block": "block1",
+        "chain": "synthetic:1",
+        "finality": "pending",
+        "from": "agent",
+        "height": 100,
+        "id": "tx2",
+        "index": 0,
+        "receipt": "success",
+        "source": "synthetic",
+        "time": "2026-12-25T10:00:00Z",
+        "to": "merchant",
+        "tx": "tx2"
+      }
+    ],
+    "orders": [
+      {
+        "amount_atomic": "5",
+        "asset": "S",
+        "chain": "synthetic:1",
+        "end": "2026-12-25T10:00:00Z",
+        "id": "job1",
+        "payer": "agent",
+        "recipient": "merchant",
+        "source": "synthetic",
+        "start": "2026-12-24T10:00:00Z",
+        "time": "2026-12-25T10:00:00Z",
+        "transfer_key": [
+          "synthetic:1",
+          "tx1",
+          0
+        ]
+      },
+      {
+        "amount_atomic": "5",
+        "asset": "S",
+        "chain": "synthetic:1",
+        "end": "2026-12-25T10:00:00Z",
+        "id": "job2",
+        "payer": "agent",
+        "recipient": "merchant",
+        "source": "synthetic",
+        "start": "2026-12-24T10:00:00Z",
+        "time": "2026-12-25T10:00:00Z",
+        "transfer_key": [
+          "synthetic:1",
+          "tx2",
+          0
+        ]
+      }
+    ]
+  },
+  "mode": "supplied"
+}

@@ -1,5 +1,7 @@
 # Axivor Intelligence Hub
 
+[Compare product feed prices and audit paid jobs with missing results](tutorials/reconciliation/README.md) · 10 free synthetic examples
+
 **Turn evidence into decisions. Give your agents the tools to check, reconcile and explain.**
 
 [Axivor](https://axivor.eu) · [Live tool catalog](https://ax-x201-vgd7cd74bq-ew.a.run.app/) · [Developer quickstart](axivor-kit/README.md) · [Nevermined contracts and unsigned quote](NEVERMINED.md) · [OpenAPI](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json)

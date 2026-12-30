@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "status": "ok",
+  "audit": {
+    "usage": {
+      "resolve": 3,
+      "fetch": 3,
+      "bytes": 1020
+    },
+    "ledger": [
+      {
+        "target": "a",
+        "state": "complete",
+        "evidence": "ea"
+      },
+      {
+        "target": "r",
+        "state": "complete",
+        "evidence": "er"
+      },
+      {
+        "target": "s",
+        "state": "complete",
+        "evidence": "es"
+      }
+    ],
+    "snapshot": {
+      "schema": 1,
+      "scope": "shop",
+      "coverage": "complete",
+      "rules": {
+        "status": 1
+      },
+      "findings": []
+    },
+    "remediation": {}
+  },
+  "reconcile": {
+    "coverage": "complete",
+    "rows": {
+      "one": {
+        "target": "a",
+        "evidence": "ea",
+        "item": "a:1:2",
+        "state": "compared",
+        "price": "mismatch",
+        "currency": "agree",
+        "availability": "agree"
+      }
+    }
+  }
+}
