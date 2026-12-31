@@ -18,7 +18,8 @@ def handle(msg):
         result={'tools':[{'name':'axivor_recipe','description':'Get a labeled synthetic request, expected result and price. Offline only. Never executes analytics or payments.',
             'inputSchema':{'type':'object','properties':{'operation':{'type':'string','enum':sorted(RECIPES)}},
                            'required':['operation'],'additionalProperties':False},
-            'annotations':{'readOnlyHint':True,'openWorldHint':False}}]}
+            'annotations':{'readOnlyHint':True,'destructiveHint':False,
+                           'idempotentHint':True,'openWorldHint':False}}]}
     elif method=='tools/call' and params.get('name')=='axivor_recipe':
         args=params.get('arguments',{})
         good=isinstance(args,dict) and set(args)=={'operation'} and isinstance(args['operation'],str) and args['operation'] in RECIPES

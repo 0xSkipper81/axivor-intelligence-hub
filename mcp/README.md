@@ -27,3 +27,5 @@ python3 -c 'import hashlib, pathlib; print(hashlib.sha256(pathlib.Path("axivor-r
 ```
 
 The published 1.0.0 bundle uses the archived recipes-v1.0.0.json for reproducibility. Use the current [Developer Kit](../axivor-kit/README.md) for updated Web snapshot inputs and report examples. The archived bundle is offline and does not execute commercial operations.
+
+Current source declares all four MCP hints. The tool reads bundled examples, makes no changes, returns the same example on repeat calls and never contacts an external service. These hints apply only to the local recipe lookup. To preserve the published 1.0.0 checksum, the release builder uses the original source archived in recipes_mcp-v1.0.0.py.txt alongside the frozen data.

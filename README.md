@@ -12,6 +12,7 @@
 ![MCP](https://img.shields.io/badge/protocol-MCP-333333)
 ![x402](https://img.shields.io/badge/payments-x402%20%2F%20USDC-2775CA)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![M8ven Score](https://m8ven.ai/badge/mcp/0xskipper81-axivor-intelligence-hub-vfcpku?v=0a12f05603d3c9aa5c1ef6a703edf295)](https://m8ven.ai/mcp/0xskipper81-axivor-intelligence-hub-vfcpku?s=readme)
 
 Axivor Intelligence comprises six analytical suites for AI agents, developers and teams. Use a narrow check when you have one question, or an integrated workflow when you need an evidence-linked decision. Every operation in this repository has a synthetic request and expected result you can inspect before purchasing.
 

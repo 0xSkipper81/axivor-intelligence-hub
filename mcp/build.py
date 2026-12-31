@@ -9,7 +9,7 @@ root = Path(__file__).resolve().parents[1]
 files = {
     'LICENSE': 'LICENSE',
     'manifest.json': 'mcp/manifest.json',
-    'server/recipes_mcp.py': 'axivor-kit/recipes_mcp.py',
+    'server/recipes_mcp.py': 'mcp/recipes_mcp-v1.0.0.py.txt',
     'server/recipes.json': 'mcp/recipes-v1.0.0.json',
 }
 target = Path(sys.argv[1])
