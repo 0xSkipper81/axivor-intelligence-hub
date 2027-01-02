@@ -1,6 +1,24 @@
 # Axivor Utilities
 
-Commercial Utilities are separate from the six Intelligence suites and their offline MCP tool. The native portfolio has 163 operations with 324 offers. The 161 Intelligence operations have CDP and PayAI paths. Both Utilities use CDP only.
+Commercial Utilities are separate from the six Intelligence suites and their offline MCP tool. The native portfolio has 164 operations with 325 offers. The 161 Intelligence operations have CDP and PayAI paths. All three Utilities use CDP only.
+
+## Receiving Labels
+
+<img src="u18.png" width="100" alt="Axivor receiving labels">
+
+[Example JSON](u18.json)
+
+Turn goods receipt lines into a vector Code 128 barcode PDF with an allocation manifest. Use A4-21, LETTER-30 or LETTER-10. Count the first available slot from 1, left to right and then down. Send 1–25 lines, at most 100 labels and 16 KiB of JSON. Keep barcodes as strings to preserve leading zeros. Use single_sheet to refuse overflow. Output is bounded to 256 KiB. No device control or stock updates. Check alignment on plain paper before printing.
+
+POST https://ax-x201-vgd7cd74bq-ew.a.run.app/v1/receiving-labels with Content-Type application/json. [Synthetic request and expected result](https://ax-x201-vgd7cd74bq-ew.a.run.app/developers/u18.json) · [Schemas](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json)
+
+An unsigned POST returns a free 402 quote. For a purchase use an x402 v2 exact client with explicit buyer consent. Verify the canonical URL, Base USDC, recipient and 0.081 USDC (81,000 atoms) via Coinbase CDP. Protect the authorization. It does not sign the body. The gateway checks the completed job before attempting settlement. Save the original receipt and result. Never retry an uncertain payment. There is no result replay. Capacity is shared through the review boundary on 1 February 2027 at 00:00 UTC.
+
+For the sample, send only the body object. Decode pdf_base64 locally and compare the SHA-256 of those bytes to manifest.sha256. Match line IDs, barcodes, copies, pages and slots before use. The example begins at slot 4 and uses five labels on one US Letter sheet with three skipped slots and 22 unused.
+
+```sh
+curl -sS -X POST -D - -o /dev/null https://ax-x201-vgd7cd74bq-ew.a.run.app/v1/receiving-labels
+```
 
 ## Supplier Stock Import Guard
 

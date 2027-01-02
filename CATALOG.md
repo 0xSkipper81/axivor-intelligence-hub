@@ -1,5 +1,7 @@
 # Operation catalog
 
+[Receiving Labels](utilities/README.md#receiving-labels) turns goods receipts into A4 or US Letter Code 128 barcode PDFs. Continue a partial sheet and trace each label to its source. A completed validated job costs 0.081 USDC on Base via CDP. [Five-label example](utilities/u18.json)
+
 [Supplier Stock Import Guard](utilities/README.md#supplier-stock-import-guard) checks inventory CSV or JSON for stale counts and missing or repeated SKU/location pairs. One completed review costs 0.08 USDC on Base via CDP. [Synthetic request and report](utilities/u19.json)
 
 [Utility · Batch Pick List](utilities/README.md) · 0.06 USDC per completed validated batch on Base, CDP only. [Synthetic pair](utilities/u17.json).
