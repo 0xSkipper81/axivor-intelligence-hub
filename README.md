@@ -6,7 +6,7 @@
 
 [Axivor](https://axivor.eu) · [Live tool catalog](https://ax-x201-vgd7cd74bq-ew.a.run.app/) · [Developer quickstart](axivor-kit/README.md) · [Nevermined contracts and unsigned quote](NEVERMINED.md) · [OpenAPI](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json)
 
-![165 native operations](https://img.shields.io/badge/native_operations-165-00BCD4)
+![166 native operations](https://img.shields.io/badge/native_operations-166-00BCD4)
 ![36 workflows](https://img.shields.io/badge/workflows-36-8B5CF6)
 ![REST](https://img.shields.io/badge/API-REST-1677FF)
 ![MCP](https://img.shields.io/badge/protocol-MCP-333333)
@@ -15,6 +15,8 @@
 [![M8ven Score](https://m8ven.ai/badge/mcp/0xskipper81-axivor-intelligence-hub-vfcpku?v=0a12f05603d3c9aa5c1ef6a703edf295)](https://m8ven.ai/mcp/0xskipper81-axivor-intelligence-hub-vfcpku?s=readme)
 
 [Receiving Labels](utilities/README.md#receiving-labels) turns goods receipts into A4 or US Letter Code 128 barcode PDFs. Continue a partial sheet and trace each label to its source. A completed validated job costs 0.081 USDC on Base via CDP. [Five-label example](utilities/u18.json)
+
+[CSV & JSON to Excel](utilities/README.md#csv-json-to-excel) creates a typed XLSX workbook that keeps identifiers like 00017 intact. One validated conversion costs 0.025 USDC on Base via CDP. [CSV](utilities/u14.json) · [JSON](utilities/u14-json.json)
 
 [Web Scraper](utilities/README.md#web-scraper) turns one permitted static webpage into Markdown, text, HTML and structured data for 0.003 USDC on Base via CDP. No JavaScript rendering.
 

@@ -1,0 +1,69 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "filename": {
+          "enum": [
+            "export-1.xlsx"
+          ]
+        },
+        "mime": {
+          "enum": [
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 1500000
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "request_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "precision_as_text": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50000
+        }
+      },
+      "required": [
+        "filename",
+        "mime",
+        "bytes",
+        "sha256",
+        "request_sha256",
+        "rows",
+        "columns",
+        "precision_as_text"
+      ]
+    },
+    "xlsx_base64": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000000
+    }
+  },
+  "required": [
+    "manifest",
+    "xlsx_base64"
+  ]
+}

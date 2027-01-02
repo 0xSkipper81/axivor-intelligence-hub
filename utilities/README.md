@@ -1,6 +1,6 @@
 # Axivor Utilities
 
-Commercial Utilities are separate from the six Intelligence suites and their offline MCP tool. The native portfolio has 165 operations with 326 offers. The 161 Intelligence operations have CDP and PayAI paths. All four Utilities use CDP only.
+Commercial Utilities are separate from the six Intelligence suites and their offline MCP tool. The native portfolio has 166 operations with 327 offers. The 161 Intelligence operations have CDP and PayAI paths. All five Utilities use CDP only.
 
 ## Receiving Labels
 
@@ -84,3 +84,29 @@ POST https://ax-x201-vgd7cd74bq-ew.a.run.app/v1/web-scrape with application/json
 One standard page costs 0.003 USDC on Base via CDP. Check the unpaid 402 quote before explicitly authorizing a purchase. One authorization per page. No automatic retries. If delivery is uncertain preserve the payment reference, stop and reconcile. Identical authorization cannot retrieve an earlier result.
 
 ASCII URLs up to 2,048 characters on default HTTP/S ports, 4 KiB request, up to three redirects. UTF-8 static HTML only, identity encoding, 2 MiB per response, 512 KiB result, 12-second fetch and extraction deadline. Restrictive robots, inaccessible pages, dynamic shells, unsupported hosts or oversized data can be refused. No guarantee that every public page works. Capacity is shared and finite. Review before 1 February 2027 UTC.
+
+
+<a id="csv-json-to-excel"></a>
+<img src="u14.png" width="100" alt="Axivor CSV and JSON to XLSX">
+## CSV & JSON to Excel
+
+Turn a CSV export or a flat JSON array into a typed XLSX workbook for reporting and automation. Send one JSON object with format, content and schema. Supply the original UTF-8 data as a string, including for JSON, so large numeric tokens survive transport. Quote identifiers in the source. Never submit personal data, secrets, URLs for fetching or unauthorized files.
+
+Use schema version 1 with a one-character delimiter and 1–50 ordered columns. Each column has a unique source and label, a type and a required boolean. Choose identifier or text for strings, integer, decimal with optional scale 0–15, date (YYYY-MM-DD), timestamp or boolean. Precision-sensitive numbers can become exact text. Formula-looking text stays literal. No inferred types, OCR or PDF conversion.
+
+One Data worksheet per job. Limit 1–1,000 data rows, 1 MiB request, 64 KiB serialized schema and 1,500,000 workbook bytes. Base64 adds about one third on JSON channels. Output is capped at 2 MiB. Keep the original result. Reconcile an interrupted job before any new request. No automatic replay.
+
+POST https://ax-x201-vgd7cd74bq-ew.a.run.app/v1/csv-json-to-excel with application/json. [Request and full result](https://ax-x201-vgd7cd74bq-ew.a.run.app/developers/u14.json) · [OpenAPI](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json). Send only the body. The unsigned 402 quote shows a manifest preview. The full XLSX is in the successful response. Verify the exact URL, payer authorization, merchant, amount and network before consenting. An x402 v2 exact Base USDC purchase via Coinbase CDP costs 0.025 USDC per completed validated workbook. Authorizations do not sign the body. Keep them private.
+
+Save the response as result.json and run `python3 decode.py result.json export.xlsx` using the developer kit. Compare the SHA-256 with that same response. Timestamps may vary. The sample preserves 00017 and the 18-digit ID as strings, the second decimal as exact text and =1+1 as literal text. Never retry an uncertain payment. Review boundary 1 February 2027 UTC.
+
+[CSV pair](u14.json) · [JSON pair](u14-json.json) · [Request schema](u14-input.schema.json) · [Response schema](u14-output.schema.json) · [Decoder](decode.py)
+
+Try the example locally from this directory. No account or payment is needed.
+
+```sh
+python3 -c 'import json; print(json.dumps(json.load(open("u14.json"))["expected"]))' > result.json
+python3 decode.py result.json export.xlsx
+```
+
+The native offer is live. API.market is in draft and the Apify Actor is private. No paid delivery claim.

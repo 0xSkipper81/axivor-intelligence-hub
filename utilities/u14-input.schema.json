@@ -1,0 +1,94 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "type": "string",
+      "enum": [
+        "csv",
+        "json"
+      ]
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1,
+      "description": "UTF-8 CSV with header or an array of flat JSON objects encoded as a string."
+    },
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "enum": [
+            1
+          ]
+        },
+        "delimiter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "identifier",
+                  "text",
+                  "integer",
+                  "decimal",
+                  "date",
+                  "timestamp",
+                  "boolean"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "format": {
+                "enum": [
+                  "YYYY-MM-DD"
+                ]
+              },
+              "scale": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 15
+              }
+            },
+            "required": [
+              "source",
+              "label",
+              "type",
+              "required"
+            ]
+          }
+        }
+      },
+      "required": [
+        "version",
+        "delimiter",
+        "columns"
+      ]
+    }
+  },
+  "required": [
+    "format",
+    "content",
+    "schema"
+  ]
+}
