@@ -4,6 +4,10 @@
 
 This repository includes synthetic request/response examples. Inspect them before buying. The local MCP server is offline and does not execute commercial operations. A quote is not a paid result. Never submit secrets or unauthorized data. Obtain explicit buyer consent before a real payment and reconcile uncertain delivery before retrying.
 
+## Utility · supplier stock preflight
+
+POST https://ax-x201-vgd7cd74bq-ew.a.run.app/v1/supplier-stock-import-guard via CDP only. 0.08 USDC on Base per completed review including blocked pairs. Up to 500 SKU/location comparisons across three comparable absolute on-hand snapshots. Read-only. Enforce current count at write time. No automatic retries. Example https://ax-x201-vgd7cd74bq-ew.a.run.app/developers/u19.json
+
 ## Utility · warehouse picking
 
 POST https://ax-x201-vgd7cd74bq-ew.a.run.app/v1/batch-pick-list via CDP only, 0.06 USDC per completed validated batch on Base. Remaining order lines, flat kits and SKU bins in, ordered picks and allocations out. No inventory writes or cached result replay. https://github.com/0xSkipper81/axivor-intelligence-hub/tree/main/utilities

@@ -1,0 +1,47 @@
+{
+  "expected": {
+    "snapshot": "expected-01",
+    "basis": "absolute_on_hand",
+    "scope": "partial",
+    "unit": "each",
+    "columns": {
+      "sku": "SKU",
+      "location": "Location",
+      "on_hand": "On hand (current)"
+    },
+    "delimiter": ",",
+    "csv": "﻿SKU,Location,On hand (current),Note\r\n007,North,8,\"Stock, \"\"reserved\"\"\nnotes\"\r\n007,South,8,\"Stock, \"\"reserved\"\"\nnotes\"\r\n001,East,0,test\r\n"
+  },
+  "observed": {
+    "snapshot": "observed-01",
+    "basis": "absolute_on_hand",
+    "scope": "partial",
+    "unit": "each",
+    "columns": {
+      "sku": "SKU",
+      "location": "Location",
+      "on_hand": "On hand (current)"
+    },
+    "delimiter": ",",
+    "csv": "﻿SKU,Location,On hand (current),Note\r\n007,North,6,\"Stock, \"\"reserved\"\"\nnotes\"\r\n007,South,8,\"Stock, \"\"reserved\"\"\nnotes\"\r\n001,East,0,test\r\n"
+  },
+  "supplier": {
+    "snapshot": "supplier-01",
+    "basis": "absolute_on_hand",
+    "scope": "partial",
+    "unit": "each",
+    "columns": {
+      "sku": "Part No",
+      "location": "Depot",
+      "on_hand": "Count"
+    },
+    "delimiter": ";",
+    "csv": "﻿Part No;Depot;Count;Note\r\n007;North;11;\"Stock, \"\"reserved\"\"\nnotes\"\r\n007;South;11;\"Stock, \"\"reserved\"\"\nnotes\"\r\n001;East;0;test\r\n001;East;0;test\r\n008;West;2;test\r\n"
+  },
+  "confirm": {
+    "same_unit": true,
+    "same_location_mapping": true,
+    "same_ownership": true,
+    "independent_observation": true
+  }
+}

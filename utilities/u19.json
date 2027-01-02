@@ -1,0 +1,159 @@
+{
+  "operation": "supplier_stock_import_guard",
+  "url": "https://ax-x201-vgd7cd74bq-ew.a.run.app/v1/supplier-stock-import-guard",
+  "synthetic": true,
+  "body": {
+    "expected": {
+      "snapshot": "expected-01",
+      "basis": "absolute_on_hand",
+      "scope": "partial",
+      "unit": "each",
+      "rows": [
+        {
+          "sku": "007",
+          "location": "North",
+          "on_hand": 8
+        },
+        {
+          "sku": "007",
+          "location": "South",
+          "on_hand": 8
+        }
+      ]
+    },
+    "observed": {
+      "snapshot": "observed-01",
+      "basis": "absolute_on_hand",
+      "scope": "partial",
+      "unit": "each",
+      "rows": [
+        {
+          "sku": "007",
+          "location": "North",
+          "on_hand": 6
+        },
+        {
+          "sku": "007",
+          "location": "South",
+          "on_hand": 8
+        }
+      ]
+    },
+    "supplier": {
+      "snapshot": "supplier-01",
+      "basis": "absolute_on_hand",
+      "scope": "partial",
+      "unit": "each",
+      "rows": [
+        {
+          "sku": "007",
+          "location": "North",
+          "on_hand": 11
+        },
+        {
+          "sku": "007",
+          "location": "South",
+          "on_hand": 11
+        }
+      ]
+    },
+    "confirm": {
+      "same_unit": true,
+      "same_location_mapping": true,
+      "same_ownership": true,
+      "independent_observation": true
+    }
+  },
+  "expected": {
+    "comparisons": [
+      {
+        "evidence": {
+          "expected": [
+            {
+              "on_hand": 8,
+              "row": 1
+            }
+          ],
+          "observed": [
+            {
+              "on_hand": 6,
+              "row": 1
+            }
+          ],
+          "supplier": [
+            {
+              "on_hand": 11,
+              "row": 1
+            }
+          ]
+        },
+        "location": "North",
+        "reasons": [
+          "stale_snapshot"
+        ],
+        "sku": "007",
+        "status": "blocked"
+      },
+      {
+        "evidence": {
+          "expected": [
+            {
+              "on_hand": 8,
+              "row": 2
+            }
+          ],
+          "observed": [
+            {
+              "on_hand": 8,
+              "row": 2
+            }
+          ],
+          "supplier": [
+            {
+              "on_hand": 11,
+              "row": 2
+            }
+          ]
+        },
+        "location": "South",
+        "proposal": {
+          "delta": 3,
+          "new_on_hand": 11,
+          "required_current_on_hand": 8
+        },
+        "reasons": [],
+        "sku": "007",
+        "status": "proposed"
+      }
+    ],
+    "preview_only": true,
+    "request_sha256": "f1f786ccbc140268fbacb2866d1b24a8ceea18eb0ef79762fd1ec70761703f5b",
+    "review_csv": "comparison,status,reasons,required_current_on_hand,new_on_hand,delta\r\n1,blocked,stale_snapshot,,,\r\n2,proposed,,8,11,3\r\n",
+    "sources": {
+      "expected": {
+        "basis": "absolute_on_hand",
+        "scope": "partial",
+        "snapshot": "expected-01",
+        "unit": "each"
+      },
+      "observed": {
+        "basis": "absolute_on_hand",
+        "scope": "partial",
+        "snapshot": "observed-01",
+        "unit": "each"
+      },
+      "supplier": {
+        "basis": "absolute_on_hand",
+        "scope": "partial",
+        "snapshot": "supplier-01",
+        "unit": "each"
+      }
+    },
+    "status": "complete",
+    "summary": {
+      "blocked": 1,
+      "proposed": 1,
+      "unchanged": 0
+    }
+  }
+}

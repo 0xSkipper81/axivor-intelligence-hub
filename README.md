@@ -6,13 +6,15 @@
 
 [Axivor](https://axivor.eu) · [Live tool catalog](https://ax-x201-vgd7cd74bq-ew.a.run.app/) · [Developer quickstart](axivor-kit/README.md) · [Nevermined contracts and unsigned quote](NEVERMINED.md) · [OpenAPI](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json)
 
-![162 native operations](https://img.shields.io/badge/native_operations-162-00BCD4)
+![163 native operations](https://img.shields.io/badge/native_operations-163-00BCD4)
 ![36 workflows](https://img.shields.io/badge/workflows-36-8B5CF6)
 ![REST](https://img.shields.io/badge/API-REST-1677FF)
 ![MCP](https://img.shields.io/badge/protocol-MCP-333333)
 ![x402](https://img.shields.io/badge/payments-x402%20%2F%20USDC-2775CA)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![M8ven Score](https://m8ven.ai/badge/mcp/0xskipper81-axivor-intelligence-hub-vfcpku?v=0a12f05603d3c9aa5c1ef6a703edf295)](https://m8ven.ai/mcp/0xskipper81-axivor-intelligence-hub-vfcpku?s=readme)
+
+[Supplier Stock Import Guard](utilities/README.md#supplier-stock-import-guard) checks inventory CSV or JSON for stale counts and missing or repeated SKU/location pairs. One completed review costs 0.08 USDC on Base via CDP. [Synthetic request and report](utilities/u19.json)
 
 **[Axivor Utilities · Batch Pick List](utilities/README.md)** turns order lines, flat kits and SKU bins into a warehouse pick list for 0.06 USDC per completed validated batch via CDP on Base. [Synthetic JSON](utilities/u17.json) · [Live catalog](https://ax-x201-vgd7cd74bq-ew.a.run.app/#batch-pick-list)
 

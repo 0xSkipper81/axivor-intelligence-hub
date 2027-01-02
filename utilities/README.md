@@ -1,6 +1,25 @@
 # Axivor Utilities
 
-Commercial Utilities are separate from the six Intelligence suites and their offline MCP tool. The native portfolio has 162 operations with 323 offers. The 161 Intelligence operations have CDP and PayAI paths. The first Utility uses CDP only.
+Commercial Utilities are separate from the six Intelligence suites and their offline MCP tool. The native portfolio has 163 operations with 324 offers. The 161 Intelligence operations have CDP and PayAI paths. Both Utilities use CDP only.
+
+## Supplier Stock Import Guard
+
+<img src="u19.png" width="100" alt="Axivor inventory review">
+
+Before you import a supplier file, check what changed since the baseline. In the [synthetic example](u19.json), SKU 007 at North dropped from 8 to 6. The review blocks a replacement with 11. South still has 8, so the proposed 11 requires the importer to check for 8 again when writing. No store connection or inventory mutation.
+
+1. Inspect the JSON pair. Send only its `body` as UTF-8 JSON, or use the [CSV envelope](u19-csv.json). The latter also flags a duplicate and missing counterparts.
+2. Provide distinct snapshot names for expected, independently observed and proposed absolute on-hand stock. Confirm identical stock ownership, units and SKU/location mapping. Never substitute available stock, a vendor's own supply, deltas or unrelated warehouses. Freshness is your responsibility.
+3. For each CSV declare a delimiter (comma, semicolon or tab) and exact column names. Identifiers are case sensitive. Preserve zeroes. Supply integer counts from 0 to 2147483647. Limits are 500 rows per source, 500 distinct pairs and 512 KiB total. Missing is never zero.
+4. Read `comparisons` in sorted order. The review CSV uses one-based comparison numbers. Evidence rows count data records, excluding headers. This file is for review only. A blocked pair has no proposal.
+
+**Unsigned quote only** · No wallet required. Expect HTTP 402 and stop.
+
+```sh
+curl -sS -X POST -D - -o /dev/null https://ax-x201-vgd7cd74bq-ew.a.run.app/v1/supplier-stock-import-guard
+```
+
+One completed review including exceptions costs 0.08 USDC on Base via CDP. Invalid inputs do not settle. Use a standard x402 v2 client only with explicit payment approval. Confirm URL, amount and recipient. Never reuse a signature for another request. Retain the report and receipt. After a disconnect reconcile the original payment before any new authorization. No automatic retries or result replay. Capacity review before 1 February 2027 UTC.
 
 ## Batch Pick List · Warehouse and kit fulfillment
 
