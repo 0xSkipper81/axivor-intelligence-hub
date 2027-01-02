@@ -68,3 +68,17 @@ For your own authorized data, adapt the body in a local copy of recipes.json and
 ## Web snapshots and absolute URLs
 
 Set `request.origin` to the site, for example `https://axivor.eu`. For workflows, use `sample.request.origin`. Supply only the scheme, host and optional port. A page may instead carry a matching absolute `url` alongside its path, or an absolute URL in `path`. Use a separate snapshot per origin. A different scheme, port or subdomain is external. Without a site origin, relative links still resolve and absolute links remain unresolved. No URL is fetched. For synthetic report demonstrations only, set top-level `synthetic_demo` to true.
+
+## U17 · Warehouse batch picking
+
+[Axivor Batch Pick List](https://ax-x201-vgd7cd74bq-ew.a.run.app/#batch-pick-list) is a separate CDP-only Utility alongside the 161 Intelligence recipes. One completed validated batch costs 0.06 USDC on Base. The public [synthetic example](https://ax-x201-vgd7cd74bq-ew.a.run.app/developers/u17.json) includes both input and expected output.
+
+For a free quote, send one unsigned POST. This example uses no wallet and stops at HTTP 402.
+
+```sh
+curl -sS -o /dev/null -w '%{http_code}\n' -X POST https://ax-x201-vgd7cd74bq-ew.a.run.app/v1/batch-pick-list
+```
+
+For an integration, check the exact JSON contract in [OpenAPI](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json). Use remaining, unexpanded lines for one warehouse, flat kits and SKU bins. Two sample kits and a loose item become seven units in two picks with three allocations. Nested kits and inventory writes are outside scope. Use authorized nonconfidential data only.
+
+A purchase requires a separate x402 v2 client and buyer consent. Verify the canonical URL, Base USDC, amount and recipient before signing. Protect the authorization like a bearer token. Transfer signatures do not cover the batch body. U17 verifies payment authorization, completes planning and then attempts settlement. Save the original receipt and result. No cached result replay. Reconcile any uncertain outcome before another purchase. Capacity is shared and the current service period ends at 00:00 UTC on 1 February 2027 unless renewed.

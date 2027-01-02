@@ -6,13 +6,15 @@
 
 [Axivor](https://axivor.eu) · [Live tool catalog](https://ax-x201-vgd7cd74bq-ew.a.run.app/) · [Developer quickstart](axivor-kit/README.md) · [Nevermined contracts and unsigned quote](NEVERMINED.md) · [OpenAPI](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json)
 
-![161 operations](https://img.shields.io/badge/operations-161-00BCD4)
+![162 native operations](https://img.shields.io/badge/native_operations-162-00BCD4)
 ![36 workflows](https://img.shields.io/badge/workflows-36-8B5CF6)
 ![REST](https://img.shields.io/badge/API-REST-1677FF)
 ![MCP](https://img.shields.io/badge/protocol-MCP-333333)
 ![x402](https://img.shields.io/badge/payments-x402%20%2F%20USDC-2775CA)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![M8ven Score](https://m8ven.ai/badge/mcp/0xskipper81-axivor-intelligence-hub-vfcpku?v=0a12f05603d3c9aa5c1ef6a703edf295)](https://m8ven.ai/mcp/0xskipper81-axivor-intelligence-hub-vfcpku?s=readme)
+
+**[Axivor Utilities · Batch Pick List](utilities/README.md)** turns order lines, flat kits and SKU bins into a warehouse pick list for 0.06 USDC per completed validated batch via CDP on Base. [Synthetic JSON](utilities/u17.json) · [Live catalog](https://ax-x201-vgd7cd74bq-ew.a.run.app/#batch-pick-list)
 
 Axivor Intelligence comprises six analytical suites for AI agents, developers and teams. Use a narrow check when you have one question, or an integrated workflow when you need an evidence-linked decision. Every operation in this repository has a synthetic request and expected result you can inspect before purchasing.
 
@@ -63,7 +65,7 @@ Only run a printed quote command if you agree to send the synthetic sample. For 
 | [Commerce](CATALOG.md#commerce-intelligence) | 22 | 6 | Why did product margin fall? |
 | [Crypto](CATALOG.md#crypto-intelligence) | 19 | 5 | What changed in a portfolio or payment history? |
 | [Research](CATALOG.md#research-intelligence) | 33 | 9 | What does the available evidence support? |
-| **Total** | **161** | **36** | |
+| **Intelligence total** | **161** | **36** | |
 
 See the [full catalog](CATALOG.md) for all operations and indicative CDP/PayAI prices. The current live quote is authoritative.
 
