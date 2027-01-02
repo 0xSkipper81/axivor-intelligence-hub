@@ -87,3 +87,7 @@ A purchase requires a separate x402 v2 client and buyer consent. Verify the cano
 ## U19 · Supplier stock preflight
 
 [Supplier Stock Import Guard](../utilities/README.md#supplier-stock-import-guard) checks inventory CSV or JSON for stale counts and missing or repeated SKU/location pairs. One completed review costs 0.08 USDC on Base via CDP. [Synthetic request and report](../utilities/u19.json) No store updates. Read the guide before authorizing payment.
+
+## U35 · Web Scraper
+
+[Web Scraper](../utilities/README.md#web-scraper) turns one permitted static webpage into Markdown, text, HTML and structured data for 0.003 USDC on Base via CDP. No JavaScript rendering.

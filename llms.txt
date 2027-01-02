@@ -4,6 +4,10 @@
 
 This repository includes synthetic request/response examples. Inspect them before buying. The local MCP server is offline and does not execute commercial operations. A quote is not a paid result. Never submit secrets or unauthorized data. Obtain explicit buyer consent before a real payment and reconcile uncertain delivery before retrying.
 
+## Utility · web scraper
+
+POST https://ax-x201-vgd7cd74bq-ew.a.run.app/v1/web-scrape via CDP on Base. 0.003 USDC per completed public static page. Requires authorization for the page. No browser rendering or automatic retries. Synthetic example https://ax-x201-vgd7cd74bq-ew.a.run.app/developers/u35.json
+
 ## Utility · receiving labels
 
 POST https://ax-x201-vgd7cd74bq-ew.a.run.app/v1/receiving-labels via CDP only. 0.081 USDC on Base per completed validated job. Up to 100 Code 128 labels on A4 or US Letter. Verify the PDF checksum and allocation manifest. Physical alignment is unverified. No automatic retries. Example https://ax-x201-vgd7cd74bq-ew.a.run.app/developers/u18.json

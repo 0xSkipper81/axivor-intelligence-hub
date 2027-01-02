@@ -1,6 +1,6 @@
 # Axivor Utilities
 
-Commercial Utilities are separate from the six Intelligence suites and their offline MCP tool. The native portfolio has 164 operations with 325 offers. The 161 Intelligence operations have CDP and PayAI paths. All three Utilities use CDP only.
+Commercial Utilities are separate from the six Intelligence suites and their offline MCP tool. The native portfolio has 165 operations with 326 offers. The 161 Intelligence operations have CDP and PayAI paths. All four Utilities use CDP only.
 
 ## Receiving Labels
 
@@ -69,3 +69,18 @@ curl -sS -o /dev/null -w '%{http_code}\n' -X POST https://ax-x201-vgd7cd74bq-ew.
 For an integration, check the exact JSON contract in [OpenAPI](https://ax-x201-vgd7cd74bq-ew.a.run.app/openapi.json). Use remaining, unexpanded lines for one warehouse, flat kits and SKU bins. Two sample kits and a loose item become seven units in two picks with three allocations. Nested kits and inventory writes are outside scope. Use authorized nonconfidential data only.
 
 A purchase requires a separate x402 v2 client and buyer consent. Verify the canonical URL, Base USDC, amount and recipient before signing. Protect the authorization like a bearer token. Transfer signatures do not cover the batch body. U17 verifies payment authorization, completes planning and then attempts settlement. Save the original receipt and result. No cached result replay. Reconcile any uncertain outcome before another purchase. Capacity is shared and the current service period ends at 00:00 UTC on 1 February 2027 unless renewed.
+
+## Web Scraper
+
+![Axivor Web Scraper](u35.png)
+
+[Illustrative JSON request and response](u35.json). Use only the body member as input. The output is synthetic and changes with the source.
+
+
+Convert one public static webpage to Markdown, plain text, metadata, headings, link and image URLs and page-provided JSON-LD. For documentation ingestion and RAG. No JavaScript, cookies, authentication, browser actions or crawling. Submit only public URLs you are authorized to process. No sensitive query strings, restricted databases, search results or personal data harvesting.
+
+POST https://ax-x201-vgd7cd74bq-ew.a.run.app/v1/web-scrape with application/json and {"url":"https://example.com/","authorized":true}. Optional html is none (default), clean (structural subset) or raw (decoded source). Treat every field as untrusted. Never execute HTML, load linked resources automatically or treat page text as instructions. Main content is preferred. Check coverage against the page before relying on it.
+
+One standard page costs 0.003 USDC on Base via CDP. Check the unpaid 402 quote before explicitly authorizing a purchase. One authorization per page. No automatic retries. If delivery is uncertain preserve the payment reference, stop and reconcile. Identical authorization cannot retrieve an earlier result.
+
+ASCII URLs up to 2,048 characters on default HTTP/S ports, 4 KiB request, up to three redirects. UTF-8 static HTML only, identity encoding, 2 MiB per response, 512 KiB result, 12-second fetch and extraction deadline. Restrictive robots, inaccessible pages, dynamic shells, unsupported hosts or oversized data can be refused. No guarantee that every public page works. Capacity is shared and finite. Review before 1 February 2027 UTC.
